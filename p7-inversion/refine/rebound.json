@@ -1,0 +1,602 @@
+[
+  {
+    "roof_damping": 9000.0,
+    "ixx": 670.0,
+    "bevel": 0.615,
+    "scale": 1.0,
+    "n": 2,
+    "mu": 0.2,
+    "tag": 0,
+    "ok": false,
+    "curb_impulse_ns": 7538.503675833691,
+    "roof_impulse_ns": 18160.937418053843,
+    "curb_roll_angular_impulse_nms": -2596.7024922581636,
+    "first_trip_point_world_m": [
+      63.816009349975694,
+      -0.7109650149719874,
+      0.1336570774674274
+    ],
+    "first_roof_point_world_m": [
+      83.97772976731405,
+      4.361241802519869,
+      -0.0012572759578735049
+    ],
+    "minimum_shell_z_m": -0.043776533409631724,
+    "minimum_corrected_roof_z_m": -0.06981520243154762,
+    "first_car_load_s": 0.88,
+    "first_curb_load_s": 1.5425,
+    "first_roof_load_s": 2.471666667,
+    "maximum_absolute_euler_deg": {
+      "yaw": 10.227985495438157,
+      "pitch": 6.349164708920596,
+      "roll": 133.948757806395
+    },
+    "final_roll_deg": -113.20345403797225,
+    "peak_roof_set_m": 0.03536057157142856,
+    "peak_roof_load_n": 81725.87857658998,
+    "peak_curb_load_n": 439521.13930033444,
+    "final_speed_m_s": 18.215111501330462,
+    "last_0_7_s_minimum_roof_load_n": 0.0,
+    "last_0_7_s_travel_m": 13.450574334749668
+  },
+  {
+    "roof_damping": 9000.0,
+    "ixx": 670.0,
+    "bevel": 0.615,
+    "scale": 1.0,
+    "n": 4,
+    "mu": 0.2,
+    "tag": 0,
+    "ok": false,
+    "curb_impulse_ns": 7536.856715873465,
+    "roof_impulse_ns": 25086.64261532396,
+    "curb_roll_angular_impulse_nms": -2622.15630744401,
+    "first_trip_point_world_m": [
+      63.81600410072842,
+      -0.7109764810436819,
+      0.1336640864122263
+    ],
+    "first_roof_point_world_m": [
+      83.74817561935261,
+      4.277731494596805,
+      -7.971496307657144e-05
+    ],
+    "minimum_shell_z_m": -0.03607522338174696,
+    "minimum_corrected_roof_z_m": -0.06917848750808261,
+    "first_car_load_s": 0.88,
+    "first_curb_load_s": 1.5425,
+    "first_roof_load_s": 2.46,
+    "maximum_absolute_euler_deg": {
+      "yaw": 15.513665805392222,
+      "pitch": 7.277754251229601,
+      "roll": 183.59746958411966
+    },
+    "final_roll_deg": -179.91386192061333,
+    "peak_roof_set_m": 0.033562788258115615,
+    "peak_roof_load_n": 80840.07124102295,
+    "peak_curb_load_n": 439621.42607077846,
+    "final_speed_m_s": 18.726256625933765,
+    "last_0_7_s_minimum_roof_load_n": 0.0,
+    "last_0_7_s_travel_m": 13.61818915397198
+  },
+  {
+    "roof_damping": 9000.0,
+    "ixx": 670.0,
+    "bevel": 0.615,
+    "scale": 1.0,
+    "n": 8,
+    "mu": 0.2,
+    "tag": 0,
+    "ok": false,
+    "curb_impulse_ns": 7535.413506905567,
+    "roof_impulse_ns": 25061.795600378864,
+    "curb_roll_angular_impulse_nms": -2634.266938203509,
+    "first_trip_point_world_m": [
+      63.81600148693802,
+      -0.7109822037419792,
+      0.13366759163029332
+    ],
+    "first_roof_point_world_m": [
+      83.66276330934473,
+      4.240628039292248,
+      -0.0003013566119677291
+    ],
+    "minimum_shell_z_m": -0.03665410027416027,
+    "minimum_corrected_roof_z_m": -0.07011991720133781,
+    "first_car_load_s": 0.88,
+    "first_curb_load_s": 1.5425,
+    "first_roof_load_s": 2.455,
+    "maximum_absolute_euler_deg": {
+      "yaw": 17.634121278566386,
+      "pitch": 8.120787134463386,
+      "roll": 183.67906777532556
+    },
+    "final_roll_deg": -180.02255059364842,
+    "peak_roof_set_m": 0.03622094268613028,
+    "peak_roof_load_n": 80377.8764819588,
+    "peak_curb_load_n": 439674.6509638202,
+    "final_speed_m_s": 18.719743852284378,
+    "last_0_7_s_minimum_roof_load_n": 0.0,
+    "last_0_7_s_travel_m": 13.61155975470228
+  },
+  {
+    "roof_damping": 12000.0,
+    "ixx": 670.0,
+    "bevel": 0.615,
+    "scale": 1.0,
+    "n": 2,
+    "mu": 0.2,
+    "tag": 0,
+    "ok": false,
+    "curb_impulse_ns": 7538.503675833691,
+    "roof_impulse_ns": 16752.26155559269,
+    "curb_roll_angular_impulse_nms": -2596.7024922581636,
+    "first_trip_point_world_m": [
+      63.816009349975694,
+      -0.7109650149719874,
+      0.1336570774674274
+    ],
+    "first_roof_point_world_m": [
+      83.97772976731405,
+      4.361241802519869,
+      -0.0012572759578735049
+    ],
+    "minimum_shell_z_m": -0.0439193642598279,
+    "minimum_corrected_roof_z_m": -0.06632231091795204,
+    "first_car_load_s": 0.88,
+    "first_curb_load_s": 1.5425,
+    "first_roof_load_s": 2.471666667,
+    "maximum_absolute_euler_deg": {
+      "yaw": 11.282965894726281,
+      "pitch": 5.585900152149048,
+      "roll": 131.4417936552574
+    },
+    "final_roll_deg": -113.90043317219367,
+    "peak_roof_set_m": 0.025498289650688125,
+    "peak_roof_load_n": 86713.59574424074,
+    "peak_curb_load_n": 439521.13930033444,
+    "final_speed_m_s": 18.142390969078825,
+    "last_0_7_s_minimum_roof_load_n": 0.0,
+    "last_0_7_s_travel_m": 13.342456926775288
+  },
+  {
+    "roof_damping": 12000.0,
+    "ixx": 670.0,
+    "bevel": 0.615,
+    "scale": 1.0,
+    "n": 4,
+    "mu": 0.2,
+    "tag": 0,
+    "ok": true,
+    "curb_impulse_ns": 7536.856715873465,
+    "roof_impulse_ns": 25112.47731247277,
+    "curb_roll_angular_impulse_nms": -2622.15630744401,
+    "first_trip_point_world_m": [
+      63.81600410072842,
+      -0.7109764810436819,
+      0.1336640864122263
+    ],
+    "first_roof_point_world_m": [
+      83.74817561935261,
+      4.277731494596805,
+      -7.971496307657144e-05
+    ],
+    "minimum_shell_z_m": -0.03607522338174696,
+    "minimum_corrected_roof_z_m": -0.06578160345590651,
+    "first_car_load_s": 0.88,
+    "first_curb_load_s": 1.5425,
+    "first_roof_load_s": 2.46,
+    "maximum_absolute_euler_deg": {
+      "yaw": 15.103123780272892,
+      "pitch": 5.771426400834296,
+      "roll": 182.48029130999987
+    },
+    "final_roll_deg": -179.62102906095416,
+    "peak_roof_set_m": 0.023971586228441914,
+    "peak_roof_load_n": 85255.67643994045,
+    "peak_curb_load_n": 439621.42607077846,
+    "final_speed_m_s": 18.72428858807353,
+    "last_0_7_s_minimum_roof_load_n": 537.5026005811492,
+    "last_0_7_s_travel_m": 13.629596986239768
+  },
+  {
+    "roof_damping": 12000.0,
+    "ixx": 670.0,
+    "bevel": 0.615,
+    "scale": 1.0,
+    "n": 8,
+    "mu": 0.2,
+    "tag": 0,
+    "ok": true,
+    "curb_impulse_ns": 7535.413506905567,
+    "roof_impulse_ns": 25142.645166471204,
+    "curb_roll_angular_impulse_nms": -2634.266938203509,
+    "first_trip_point_world_m": [
+      63.81600148693802,
+      -0.7109822037419792,
+      0.13366759163029332
+    ],
+    "first_roof_point_world_m": [
+      83.66276330934473,
+      4.240628039292248,
+      -0.0003013566119677291
+    ],
+    "minimum_shell_z_m": -0.03665410027416027,
+    "minimum_corrected_roof_z_m": -0.0658660185534375,
+    "first_car_load_s": 0.88,
+    "first_curb_load_s": 1.5425,
+    "first_roof_load_s": 2.455,
+    "maximum_absolute_euler_deg": {
+      "yaw": 16.585956114598375,
+      "pitch": 5.8497826261543056,
+      "roll": 182.8314341558674
+    },
+    "final_roll_deg": -179.9585060841383,
+    "peak_roof_set_m": 0.024209934739117634,
+    "peak_roof_load_n": 84841.39212250471,
+    "peak_curb_load_n": 439674.6509638202,
+    "final_speed_m_s": 18.710507347514067,
+    "last_0_7_s_minimum_roof_load_n": 1489.145524130351,
+    "last_0_7_s_travel_m": 13.600551089379799
+  },
+  {
+    "roof_damping": 15000.0,
+    "ixx": 670.0,
+    "bevel": 0.615,
+    "scale": 1.0,
+    "n": 2,
+    "mu": 0.2,
+    "tag": 0,
+    "ok": false,
+    "curb_impulse_ns": 7538.503675833691,
+    "roof_impulse_ns": 16138.402621089846,
+    "curb_roll_angular_impulse_nms": -2596.7024922581636,
+    "first_trip_point_world_m": [
+      63.816009349975694,
+      -0.7109650149719874,
+      0.1336570774674274
+    ],
+    "first_roof_point_world_m": [
+      83.97772976731405,
+      4.361241802519869,
+      -0.0012572759578735049
+    ],
+    "minimum_shell_z_m": -0.04422551908431227,
+    "minimum_corrected_roof_z_m": -0.06347315701174508,
+    "first_car_load_s": 0.88,
+    "first_curb_load_s": 1.5425,
+    "first_roof_load_s": 2.471666667,
+    "maximum_absolute_euler_deg": {
+      "yaw": 11.887520843126314,
+      "pitch": 5.585900152149048,
+      "roll": 130.10445857623526
+    },
+    "final_roll_deg": -113.49657990332267,
+    "peak_roof_set_m": 0.017453619797868466,
+    "peak_roof_load_n": 100917.02834156185,
+    "peak_curb_load_n": 439521.13930033444,
+    "final_speed_m_s": 18.098962320630115,
+    "last_0_7_s_minimum_roof_load_n": 0.0,
+    "last_0_7_s_travel_m": 13.319560319968879
+  },
+  {
+    "roof_damping": 15000.0,
+    "ixx": 670.0,
+    "bevel": 0.615,
+    "scale": 1.0,
+    "n": 4,
+    "mu": 0.2,
+    "tag": 0,
+    "ok": true,
+    "curb_impulse_ns": 7536.856715873465,
+    "roof_impulse_ns": 25151.802957968142,
+    "curb_roll_angular_impulse_nms": -2622.15630744401,
+    "first_trip_point_world_m": [
+      63.81600410072842,
+      -0.7109764810436819,
+      0.1336640864122263
+    ],
+    "first_roof_point_world_m": [
+      83.74817561935261,
+      4.277731494596805,
+      -7.971496307657144e-05
+    ],
+    "minimum_shell_z_m": -0.03607522338174696,
+    "minimum_corrected_roof_z_m": -0.06304241155757234,
+    "first_car_load_s": 0.88,
+    "first_curb_load_s": 1.5425,
+    "first_roof_load_s": 2.46,
+    "maximum_absolute_euler_deg": {
+      "yaw": 14.520228855317168,
+      "pitch": 5.771426400834296,
+      "roll": 181.99073656496336
+    },
+    "final_roll_deg": -179.74699060334754,
+    "peak_roof_set_m": 0.016237397339027786,
+    "peak_roof_load_n": 99800.56338870889,
+    "peak_curb_load_n": 439621.42607077846,
+    "final_speed_m_s": 18.720038834287205,
+    "last_0_7_s_minimum_roof_load_n": 3824.448172144521,
+    "last_0_7_s_travel_m": 13.640316924284303
+  },
+  {
+    "roof_damping": 15000.0,
+    "ixx": 670.0,
+    "bevel": 0.615,
+    "scale": 1.0,
+    "n": 8,
+    "mu": 0.2,
+    "tag": 0,
+    "ok": true,
+    "curb_impulse_ns": 7535.413506905567,
+    "roof_impulse_ns": 25153.751272872734,
+    "curb_roll_angular_impulse_nms": -2634.266938203509,
+    "first_trip_point_world_m": [
+      63.81600148693802,
+      -0.7109822037419792,
+      0.13366759163029332
+    ],
+    "first_roof_point_world_m": [
+      83.66276330934473,
+      4.240628039292248,
+      -0.0003013566119677291
+    ],
+    "minimum_shell_z_m": -0.03665410027416027,
+    "minimum_corrected_roof_z_m": -0.0631370344615908,
+    "first_car_load_s": 0.88,
+    "first_curb_load_s": 1.5425,
+    "first_roof_load_s": 2.455,
+    "maximum_absolute_euler_deg": {
+      "yaw": 16.488966844803933,
+      "pitch": 5.8497826261543056,
+      "roll": 182.19619233897325
+    },
+    "final_roll_deg": -179.7994253532868,
+    "peak_roof_set_m": 0.01650456789155052,
+    "peak_roof_load_n": 98968.25046111483,
+    "peak_curb_load_n": 439674.6509638202,
+    "final_speed_m_s": 18.70975943916828,
+    "last_0_7_s_minimum_roof_load_n": 7626.085575675654,
+    "last_0_7_s_travel_m": 13.60002884917197
+  },
+  {
+    "roof_damping": 18000.0,
+    "ixx": 670.0,
+    "bevel": 0.615,
+    "scale": 1.0,
+    "n": 2,
+    "mu": 0.2,
+    "tag": 0,
+    "ok": false,
+    "curb_impulse_ns": 7538.503675833691,
+    "roof_impulse_ns": 15733.106784498645,
+    "curb_roll_angular_impulse_nms": -2596.7024922581636,
+    "first_trip_point_world_m": [
+      63.816009349975694,
+      -0.7109650149719874,
+      0.1336570774674274
+    ],
+    "first_roof_point_world_m": [
+      83.97772976731405,
+      4.361241802519869,
+      -0.0012572759578735049
+    ],
+    "minimum_shell_z_m": -0.04171778232811596,
+    "minimum_corrected_roof_z_m": -0.06106906569098716,
+    "first_car_load_s": 0.88,
+    "first_curb_load_s": 1.5425,
+    "first_roof_load_s": 2.471666667,
+    "maximum_absolute_euler_deg": {
+      "yaw": 11.983118807761148,
+      "pitch": 5.585900152149048,
+      "roll": 129.15529239340285
+    },
+    "final_roll_deg": -113.35870995815836,
+    "peak_roof_set_m": 0.010665597245140232,
+    "peak_roof_load_n": 117716.51722929443,
+    "peak_curb_load_n": 439521.13930033444,
+    "final_speed_m_s": 18.07017093061751,
+    "last_0_7_s_minimum_roof_load_n": 0.0,
+    "last_0_7_s_travel_m": 13.304325044141738
+  },
+  {
+    "roof_damping": 18000.0,
+    "ixx": 670.0,
+    "bevel": 0.615,
+    "scale": 1.0,
+    "n": 4,
+    "mu": 0.2,
+    "tag": 0,
+    "ok": true,
+    "curb_impulse_ns": 7536.856715873465,
+    "roof_impulse_ns": 25218.37212443926,
+    "curb_roll_angular_impulse_nms": -2622.15630744401,
+    "first_trip_point_world_m": [
+      63.81600410072842,
+      -0.7109764810436819,
+      0.1336640864122263
+    ],
+    "first_roof_point_world_m": [
+      83.74817561935261,
+      4.277731494596805,
+      -7.971496307657144e-05
+    ],
+    "minimum_shell_z_m": -0.03607522338174696,
+    "minimum_corrected_roof_z_m": -0.060698962003622015,
+    "first_car_load_s": 0.88,
+    "first_curb_load_s": 1.5425,
+    "first_roof_load_s": 2.46,
+    "maximum_absolute_euler_deg": {
+      "yaw": 14.306675198929526,
+      "pitch": 5.771426400834296,
+      "roll": 181.9389919149642
+    },
+    "final_roll_deg": -179.93449769268724,
+    "peak_roof_set_m": 0.009620598598462158,
+    "peak_roof_load_n": 117132.01873977955,
+    "peak_curb_load_n": 439621.42607077846,
+    "final_speed_m_s": 18.712224100659185,
+    "last_0_7_s_minimum_roof_load_n": 4170.7103424142315,
+    "last_0_7_s_travel_m": 13.645469992206262
+  },
+  {
+    "roof_damping": 18000.0,
+    "ixx": 670.0,
+    "bevel": 0.615,
+    "scale": 1.0,
+    "n": 8,
+    "mu": 0.2,
+    "tag": 0,
+    "ok": true,
+    "curb_impulse_ns": 7535.413506905567,
+    "roof_impulse_ns": 25151.960501081823,
+    "curb_roll_angular_impulse_nms": -2634.266938203509,
+    "first_trip_point_world_m": [
+      63.81600148693802,
+      -0.7109822037419792,
+      0.13366759163029332
+    ],
+    "first_roof_point_world_m": [
+      83.66276330934473,
+      4.240628039292248,
+      -0.0003013566119677291
+    ],
+    "minimum_shell_z_m": -0.03665410027416027,
+    "minimum_corrected_roof_z_m": -0.06082983075180775,
+    "first_car_load_s": 0.88,
+    "first_curb_load_s": 1.5425,
+    "first_roof_load_s": 2.455,
+    "maximum_absolute_euler_deg": {
+      "yaw": 16.057544673916016,
+      "pitch": 5.8497826261543056,
+      "roll": 182.02091196099985
+    },
+    "final_roll_deg": -179.85519399130084,
+    "peak_roof_set_m": 0.009990110358045406,
+    "peak_roof_load_n": 115994.46421466551,
+    "peak_curb_load_n": 439674.6509638202,
+    "final_speed_m_s": 18.710779940034374,
+    "last_0_7_s_minimum_roof_load_n": 4121.23482610248,
+    "last_0_7_s_travel_m": 13.607529680176087
+  },
+  {
+    "roof_damping": 24000.0,
+    "ixx": 670.0,
+    "bevel": 0.615,
+    "scale": 1.0,
+    "n": 2,
+    "mu": 0.2,
+    "tag": 0,
+    "ok": false,
+    "curb_impulse_ns": 7538.503675833691,
+    "roof_impulse_ns": 15190.40035356536,
+    "curb_roll_angular_impulse_nms": -2596.7024922581636,
+    "first_trip_point_world_m": [
+      63.816009349975694,
+      -0.7109650149719874,
+      0.1336570774674274
+    ],
+    "first_roof_point_world_m": [
+      83.97772976731405,
+      4.361241802519869,
+      -0.0012572759578735049
+    ],
+    "minimum_shell_z_m": -0.04130655209393175,
+    "minimum_corrected_roof_z_m": -0.05725312088884926,
+    "first_car_load_s": 0.88,
+    "first_curb_load_s": 1.5425,
+    "first_roof_load_s": 2.471666667,
+    "maximum_absolute_euler_deg": {
+      "yaw": 11.998478490624693,
+      "pitch": 5.585900152149048,
+      "roll": 127.93980181716364
+    },
+    "final_roll_deg": -113.06590233320411,
+    "peak_roof_set_m": 0.0,
+    "peak_roof_load_n": 149839.55543690006,
+    "peak_curb_load_n": 439521.13930033444,
+    "final_speed_m_s": 18.03249109370444,
+    "last_0_7_s_minimum_roof_load_n": 0.0,
+    "last_0_7_s_travel_m": 13.279322212107362
+  },
+  {
+    "roof_damping": 24000.0,
+    "ixx": 670.0,
+    "bevel": 0.615,
+    "scale": 1.0,
+    "n": 4,
+    "mu": 0.2,
+    "tag": 0,
+    "ok": false,
+    "curb_impulse_ns": 7536.856715873465,
+    "roof_impulse_ns": 19270.331021904945,
+    "curb_roll_angular_impulse_nms": -2622.15630744401,
+    "first_trip_point_world_m": [
+      63.81600410072842,
+      -0.7109764810436819,
+      0.1336640864122263
+    ],
+    "first_roof_point_world_m": [
+      83.74817561935261,
+      4.277731494596805,
+      -7.971496307657144e-05
+    ],
+    "minimum_shell_z_m": -0.044909991143573635,
+    "minimum_corrected_roof_z_m": -0.0566004071447862,
+    "first_car_load_s": 0.88,
+    "first_curb_load_s": 1.5425,
+    "first_roof_load_s": 2.46,
+    "maximum_absolute_euler_deg": {
+      "yaw": 12.226643097563747,
+      "pitch": 5.771426400834296,
+      "roll": 136.40790879046483
+    },
+    "final_roll_deg": -114.0594940515086,
+    "peak_roof_set_m": 0.0,
+    "peak_roof_load_n": 150560.56006121478,
+    "peak_curb_load_n": 439621.42607077846,
+    "final_speed_m_s": 18.32620022104751,
+    "last_0_7_s_minimum_roof_load_n": 0.0,
+    "last_0_7_s_travel_m": 13.506294204243268
+  },
+  {
+    "roof_damping": 24000.0,
+    "ixx": 670.0,
+    "bevel": 0.615,
+    "scale": 1.0,
+    "n": 8,
+    "mu": 0.2,
+    "tag": 0,
+    "ok": true,
+    "curb_impulse_ns": 7535.413506905567,
+    "roof_impulse_ns": 25160.670805009137,
+    "curb_roll_angular_impulse_nms": -2634.266938203509,
+    "first_trip_point_world_m": [
+      63.81600148693802,
+      -0.7109822037419792,
+      0.13366759163029332
+    ],
+    "first_roof_point_world_m": [
+      83.66276330934473,
+      4.240628039292248,
+      -0.0003013566119677291
+    ],
+    "minimum_shell_z_m": -0.03665410027416027,
+    "minimum_corrected_roof_z_m": -0.057041684439431806,
+    "first_car_load_s": 0.88,
+    "first_curb_load_s": 1.5425,
+    "first_roof_load_s": 2.455,
+    "maximum_absolute_euler_deg": {
+      "yaw": 15.797963311702512,
+      "pitch": 5.8497826261543056,
+      "roll": 181.95117378182294
+    },
+    "final_roll_deg": -180.08809026952696,
+    "peak_roof_set_m": 0.0,
+    "peak_roof_load_n": 148721.49756373023,
+    "peak_curb_load_n": 439674.6509638202,
+    "final_speed_m_s": 18.71052541381365,
+    "last_0_7_s_minimum_roof_load_n": 3918.3521790457635,
+    "last_0_7_s_travel_m": 13.62677086261467
+  }
+]
