@@ -55,3 +55,5 @@ cmp data/particles.csv "$work/particles.csv"
 [P5.3 · 旧伤锁定与反例](p5-3/)
 
 [P6.3 钣金与连接失效](p6-3/)
+
+[P7 · 旧伤冻结与车顶四点压溃](p7-inversion/)
