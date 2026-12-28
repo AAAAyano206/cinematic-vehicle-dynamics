@@ -1,0 +1,518 @@
+{
+  "python": "3.15.2",
+  "numpy": "2.5.5",
+  "fixed_stiffness_n_m": 2606356.749002555,
+  "p5_final_yaw_deg": [
+    5.568464797627523,
+    0.6503218797845988
+  ],
+  "p5_final_y_m": [
+    7.679763276,
+    -0.175794274
+  ],
+  "p5_final_normal_impulse_ns": 5240.728190062955,
+  "near_miss_minimum_rigid_clearance_m": 1.06,
+  "normal_impulse_change_ns": 113.42262063560429,
+  "export_elapsed_s": 1.8689827910275199,
+  "audit_elapsed_s": 5.750468541984446,
+  "runs": {
+    "18": {
+      "1200": {
+        "first_load_s": 1.6983333333333335,
+        "last_load_s": 1.7933333333333334,
+        "last_structural_load_s": 1.7933333333333334,
+        "contact_episodes": 1,
+        "loaded_frames_at_120fps": [
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215
+        ],
+        "peak_force_n": 86965.86767789932,
+        "peak_force_time_s": 1.7525000000000002,
+        "peak_structural_force_n": 86965.86767789932,
+        "peak_shortening_m": 0.15636275283715406,
+        "peak_shortening_time_s": 1.7525000000000002,
+        "peak_closure_m": 0.15636275283715406,
+        "normal_impulse_ns": 5313.380708104774,
+        "shear_impulse_ns": 734.0186192361024,
+        "max_pad_slip_while_loaded_m": 0.024312998113218826,
+        "residual_a_b_m": [
+          0.05247752116918485,
+          0.07298501467034792
+        ],
+        "residual_parts_m": {
+          "a_beam": 0.01824602942517362,
+          "a_box": 0.0286659718938255,
+          "a_rail": 0.005565519850185732,
+          "b_beam": 0.023418838162158402,
+          "b_box": 0.04128212076876125,
+          "b_rail": 0.008284055739428269
+        },
+        "max_plastic_drop_m": 0.0,
+        "max_unloaded_shape_drift_m": 0.0,
+        "final_rendered_pad_gap_m": 6.873722741942161,
+        "final_x_a_b_m": [
+          123.81394734981096,
+          112.55285485930158
+        ],
+        "final_y_a_b_m": [
+          7.967193524215501,
+          -0.29656311585662043
+        ],
+        "final_vx_a_b_ms": [
+          32.07439000704611,
+          27.415308080011215
+        ],
+        "peak_abs_pitch_a_b_deg": [
+          1.0348705397281404,
+          0.8487702744508874
+        ],
+        "plastic_work_j": 8219.864295879946,
+        "material_work_minus_plastic_j": -0.41506463256700954,
+        "max_network_closure_error_m": 5.551115123125783e-17,
+        "max_parallel_node_error_m": 4.163336342344337e-17,
+        "max_force_balance_error_n": 0.0,
+        "peak_branch_force_n": [
+          75153.90869188512,
+          11811.958986014202
+        ],
+        "far_branch_share_at_peak_structure_force": 0.135822930322076,
+        "far_only_structure_samples": 20,
+        "max_linear_impulse_error_ns": 2.2026992859258783e-11,
+        "peak_near_far_beam_m": [
+          0.060249820390859465,
+          0.0073534381416039815,
+          0.05692783669361102
+        ],
+        "residual_near_far_beam_m": [
+          0.049566176508189515,
+          0.004484819530714819,
+          0.02624742374292478
+        ],
+        "residual_far_diagonal_box_rail_axial_m": [
+          0.02624742374292478,
+          0.0033081870423696496,
+          0.0011766324883451685
+        ],
+        "clip_transitions_s_and_fraction": [
+          [
+            1.7191666666666667,
+            0.25
+          ],
+          [
+            1.7391666666666667,
+            0.5
+          ]
+        ],
+        "final_clip_fraction": 0.5,
+        "max_unloaded_structure_drift": 0.0,
+        "final_yaw_deg": [
+          5.9593021267882476,
+          0.5014764764791503
+        ],
+        "max_abs_yaw_deg": [
+          9.062926315787287,
+          1.838083391559505
+        ],
+        "minimum_gap_after_network_unloads_m": 0.03177976006324573,
+        "last_positive_feedback_sample": 2152
+      },
+      "2400": {
+        "first_load_s": 1.6983333333333335,
+        "last_load_s": 1.7937500000000002,
+        "last_structural_load_s": 1.7937500000000002,
+        "contact_episodes": 1,
+        "loaded_frames_at_120fps": [
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215
+        ],
+        "peak_force_n": 86968.74269877374,
+        "peak_force_time_s": 1.7520833333333334,
+        "peak_structural_force_n": 86968.74269877374,
+        "peak_shortening_m": 0.15637412708429824,
+        "peak_shortening_time_s": 1.7520833333333334,
+        "peak_closure_m": 0.1563741270842982,
+        "normal_impulse_ns": 5313.184688810333,
+        "shear_impulse_ns": 733.947789366528,
+        "max_pad_slip_while_loaded_m": 0.02424833762961634,
+        "residual_a_b_m": [
+          0.05248260841542371,
+          0.07299029320947055
+        ],
+        "residual_parts_m": {
+          "a_beam": 0.018247279434249454,
+          "a_box": 0.02866847191197717,
+          "a_rail": 0.00556685706919709,
+          "b_beam": 0.023420183672130838,
+          "b_box": 0.04128481178870612,
+          "b_rail": 0.008285297748633595
+        },
+        "max_plastic_drop_m": 0.0,
+        "max_unloaded_shape_drift_m": 0.0,
+        "final_rendered_pad_gap_m": 6.873049681123126,
+        "final_x_a_b_m": [
+          123.81348298717754,
+          112.55311460114189
+        ],
+        "final_y_a_b_m": [
+          7.968583979070819,
+          -0.2962541571885034
+        ],
+        "final_vx_a_b_ms": [
+          32.074128354487925,
+          27.4154176968148
+        ],
+        "peak_abs_pitch_a_b_deg": [
+          1.0348520386731843,
+          0.8487613076466851
+        ],
+        "plastic_work_j": 8220.750595046162,
+        "material_work_minus_plastic_j": 0.172562353176545,
+        "max_network_closure_error_m": 5.551115123125783e-17,
+        "max_parallel_node_error_m": 4.163336342344337e-17,
+        "max_force_balance_error_n": 0.0,
+        "peak_branch_force_n": [
+          75156.33060983551,
+          11812.412088938227
+        ],
+        "far_branch_share_at_peak_structure_force": 0.13582365022628734,
+        "far_only_structure_samples": 41,
+        "max_linear_impulse_error_ns": 2.2026992859258783e-11,
+        "peak_near_far_beam_m": [
+          0.06025409771226731,
+          0.007354458828919109,
+          0.05693117121729432
+        ],
+        "residual_near_far_beam_m": [
+          0.049570109537339715,
+          0.0044857301787483966,
+          0.026249581375896322
+        ],
+        "residual_far_diagonal_box_rail_axial_m": [
+          0.026249581375896322,
+          0.0033087201046332077,
+          0.0011770100741151888
+        ],
+        "clip_transitions_s_and_fraction": [
+          [
+            1.7191666666666667,
+            0.25
+          ],
+          [
+            1.7391666666666667,
+            0.5
+          ]
+        ],
+        "final_clip_fraction": 0.5,
+        "max_unloaded_structure_drift": 0.0,
+        "final_yaw_deg": [
+          5.9616828326045015,
+          0.5020051231226988
+        ],
+        "max_abs_yaw_deg": [
+          9.063495998480954,
+          1.8380162523960888
+        ],
+        "minimum_gap_after_network_unloads_m": 0.03177891088912882,
+        "last_positive_feedback_sample": 4305
+      },
+      "resolution_deltas": {
+        "first_load_delta_s": 0.0,
+        "last_load_delta_s": 0.0004166666666667318,
+        "peak_force_delta_n": 2.875020874416805,
+        "normal_impulse_delta_ns": 0.19601929444161215,
+        "peak_shortening_delta_m": 1.1374247144174676e-05,
+        "max_residual_delta_m": 5.278539122632875e-06,
+        "max_final_x_delta_m": 0.00046436263342286566
+      }
+    },
+    "19": {
+      "1200": {
+        "first_load_s": 1.6983333333333335,
+        "last_load_s": 1.7816666666666667,
+        "last_structural_load_s": 1.7991666666666668,
+        "contact_episodes": 1,
+        "loaded_frames_at_120fps": [
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213
+        ],
+        "peak_force_n": 82442.98574835247,
+        "peak_force_time_s": 1.7550000000000001,
+        "peak_structural_force_n": 89050.69373404776,
+        "peak_shortening_m": 0.16461080662566024,
+        "peak_shortening_time_s": 1.7550000000000001,
+        "peak_closure_m": 0.1646108066256602,
+        "normal_impulse_ns": 5199.95808746917,
+        "shear_impulse_ns": 710.7582416727148,
+        "max_pad_slip_while_loaded_m": 0.023242797147237426,
+        "residual_a_b_m": [
+          0.056166546041034965,
+          0.07681275588754062
+        ],
+        "residual_parts_m": {
+          "a_beam": 0.019152475536542504,
+          "a_box": 0.03047886411656327,
+          "a_rail": 0.0065352063879291905,
+          "b_beam": 0.02439453690379576,
+          "b_box": 0.04323351825203596,
+          "b_rail": 0.009184700731708906
+        },
+        "max_plastic_drop_m": 0.0,
+        "max_unloaded_shape_drift_m": 0.0,
+        "final_rendered_pad_gap_m": 6.644719876196152,
+        "final_x_a_b_m": [
+          123.74533743147713,
+          112.70885069918425
+        ],
+        "final_y_a_b_m": [
+          7.380936836993803,
+          -0.14486243105629537
+        ],
+        "final_vx_a_b_ms": [
+          32.06774305832691,
+          27.47825505977927
+        ],
+        "peak_abs_pitch_a_b_deg": [
+          1.0142150026161547,
+          0.8282178477544316
+        ],
+        "plastic_work_j": 8870.23740654101,
+        "material_work_minus_plastic_j": -0.2623428260030778,
+        "max_network_closure_error_m": 5.551115123125783e-17,
+        "max_parallel_node_error_m": 4.163336342344337e-17,
+        "max_force_balance_error_n": 0.0,
+        "peak_branch_force_n": [
+          76910.16642683237,
+          12140.527307215392
+        ],
+        "far_branch_share_at_peak_structure_force": 0.13633276505934244,
+        "far_only_structure_samples": 22,
+        "max_linear_impulse_error_ns": 1.1014756732929132e-11,
+        "peak_near_far_beam_m": [
+          0.06335152695618673,
+          0.008093591205777642,
+          0.05934587195786221
+        ],
+        "residual_near_far_beam_m": [
+          0.052418218983744866,
+          0.0051451774311681905,
+          0.027812034796263777
+        ],
+        "residual_far_diagonal_box_rail_axial_m": [
+          0.027812034796263777,
+          0.0036947380084886967,
+          0.0014504394226794936
+        ],
+        "clip_transitions_s_and_fraction": [
+          [
+            1.7191666666666667,
+            0.25
+          ],
+          [
+            1.7375,
+            0.5
+          ]
+        ],
+        "final_clip_fraction": 0.5,
+        "max_unloaded_structure_drift": 0.0,
+        "final_yaw_deg": [
+          5.164206539476481,
+          0.6862659546044934
+        ],
+        "max_abs_yaw_deg": [
+          8.738676724539427,
+          1.7242809799272831
+        ],
+        "minimum_gap_after_network_unloads_m": 0.032741032730104924,
+        "last_positive_feedback_sample": 2138
+      },
+      "2400": {
+        "first_load_s": 1.6983333333333335,
+        "last_load_s": 1.7816666666666667,
+        "last_structural_load_s": 1.7991666666666668,
+        "contact_episodes": 1,
+        "loaded_frames_at_120fps": [
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213
+        ],
+        "peak_force_n": 82444.2983927052,
+        "peak_force_time_s": 1.7550000000000001,
+        "peak_structural_force_n": 89052.1295367685,
+        "peak_shortening_m": 0.1646164869931112,
+        "peak_shortening_time_s": 1.7550000000000001,
+        "peak_closure_m": 0.16461648699311127,
+        "normal_impulse_ns": 5200.1849609023075,
+        "shear_impulse_ns": 710.5251089904242,
+        "max_pad_slip_while_loaded_m": 0.023148776621832595,
+        "residual_a_b_m": [
+          0.05616908664241139,
+          0.07681539202173403
+        ],
+        "residual_parts_m": {
+          "a_beam": 0.019153099798595,
+          "a_box": 0.030480112640668255,
+          "a_rail": 0.006535874203148137,
+          "b_beam": 0.024395208859570548,
+          "b_box": 0.04323486216358554,
+          "b_rail": 0.009185320998577943
+        },
+        "max_plastic_drop_m": 0.0,
+        "max_unloaded_shape_drift_m": 0.0,
+        "final_rendered_pad_gap_m": 6.643982301431041,
+        "final_x_a_b_m": [
+          123.74399047828227,
+          112.70854201500593
+        ],
+        "final_y_a_b_m": [
+          7.393105283471366,
+          -0.14255990390498255
+        ],
+        "final_vx_a_b_ms": [
+          32.066788039600894,
+          27.47810756972921
+        ],
+        "peak_abs_pitch_a_b_deg": [
+          1.014265869192861,
+          0.8282714852155612
+        ],
+        "plastic_work_j": 8870.690607671391,
+        "material_work_minus_plastic_j": 0.11739170214241312,
+        "max_network_closure_error_m": 5.551115123125783e-17,
+        "max_parallel_node_error_m": 4.163336342344337e-17,
+        "max_force_balance_error_n": 0.0,
+        "peak_branch_force_n": [
+          76911.37594722699,
+          12140.75358954151
+        ],
+        "far_branch_share_at_peak_structure_force": 0.1363331079525588,
+        "far_only_structure_samples": 44,
+        "max_linear_impulse_error_ns": 2.202749700365332e-11,
+        "peak_near_far_beam_m": [
+          0.06335366307623007,
+          0.008094100943163254,
+          0.05934753723905007
+        ],
+        "residual_near_far_beam_m": [
+          0.052420183162163486,
+          0.005145632214274602,
+          0.02781311233115005
+        ],
+        "residual_far_diagonal_box_rail_axial_m": [
+          0.02781311233115005,
+          0.003695004222990011,
+          0.0014506279912845912
+        ],
+        "clip_transitions_s_and_fraction": [
+          [
+            1.71875,
+            0.25
+          ],
+          [
+            1.7370833333333335,
+            0.5
+          ]
+        ],
+        "final_clip_fraction": 0.5,
+        "max_unloaded_structure_drift": 0.0,
+        "final_yaw_deg": [
+          5.182240019251137,
+          0.6892441376011338
+        ],
+        "max_abs_yaw_deg": [
+          8.744788128722595,
+          1.7228154252645693
+        ],
+        "minimum_gap_after_network_unloads_m": 0.03200835623949083,
+        "last_positive_feedback_sample": 4276
+      },
+      "resolution_deltas": {
+        "first_load_delta_s": 0.0,
+        "last_load_delta_s": 0.0,
+        "peak_force_delta_n": 1.3126443527289666,
+        "normal_impulse_delta_ns": 0.22687343313737074,
+        "peak_shortening_delta_m": 5.68036745096645e-06,
+        "max_residual_delta_m": 2.6361341934066918e-06,
+        "max_final_x_delta_m": 0.00134695319485445
+      }
+    }
+  },
+  "checks": {
+    "18a_format_and_roundtrip": true,
+    "18b_format_and_roundtrip": true,
+    "18pulse_format_and_roundtrip": true,
+    "18structure_format_and_roundtrip": true,
+    "18_same_preimpact_motion_and_zero_damage": true,
+    "18_unloads_once_and_stays_close_to_p5_yaw": true,
+    "18_two_paths_balance_force_and_work": true,
+    "18_permanent_clip_and_structure": true,
+    "18_half_step_convergence": true,
+    "19a_format_and_roundtrip": true,
+    "19b_format_and_roundtrip": true,
+    "19pulse_format_and_roundtrip": true,
+    "19structure_format_and_roundtrip": true,
+    "19_same_preimpact_motion_and_zero_damage": true,
+    "19_unloads_once_and_stays_close_to_p5_yaw": true,
+    "19_two_paths_balance_force_and_work": true,
+    "19_permanent_clip_and_structure": true,
+    "19_half_step_convergence": true,
+    "near_miss_no_force_no_clip_no_deformation": true,
+    "subyield_load_and_unload_without_permanent_damage": true,
+    "control_changes_force_and_motion": true
+  },
+  "output_sha256": {
+    "18a.csv": "906cb8f300053541ddd9f2fdfd34757d67705752933e3b1f4b43d0feecc17fe3",
+    "18b.csv": "19e89a9fd1b5e3621f741c5ba05cb7fe245e2b41fb8ca52da3d6f4eb31372a8b",
+    "18pulse.csv": "7079ccb62c2a08eb6e44ed7709b7840725f5be2b62d29b10962221db5146c885",
+    "18structure.csv": "68e9b7803e7f745bf675d9e103aa38a619b43e443851ca3fb69bfb66db336c64",
+    "19a.csv": "23226e36683044ccd4521a34b185bda13519fe9e33af344c981ec72b178d5db9",
+    "19b.csv": "531766f4e66c7be3c6b32559617d0d8132377263ecaa8fa1f7cb5a374a2b09d2",
+    "19pulse.csv": "a91047f41e05c03b17897432aaeb07ad4223c08c5c0b792a2ae07ca835a33e99",
+    "19structure.csv": "ce04ab3dc92c944a0dac943e63bbcda400ee5b55ba607dbe715d3e08746cc698"
+  },
+  "input_sha256": {
+    "2026-12-28-crush/contact/crush.py": "a53de7d9337f9eb62b8d1a09df1dbeaed9f97fd748b16bde999b76216b481351",
+    "2026-12-28-crush/contact/11a.csv": "d25d7f7c02dbef1aa44a1ec34aea3b3ff338c6036bdacea66cf00787991f4a56",
+    "2026-12-28-crush/contact/11b.csv": "cfcd653814a70ba12cc74c4a31e61346be14ff25bd76bac5b5ceeeaebb4d2238",
+    "2026-12-28-crush/contact/11pulse.csv": "41f6e4f086d8d2200b212f8d8a1caa2d0c9ed80c36304326f6d35dafb15ff4b5",
+    "2026-12-28-tandem/impact/events.json": "14b312527077962f0639a07506b4826c83e122bae4a7df2ea9db4342b33f4d47",
+    "2026-12-28-tandem/impact/generate.py": "1b832a5cea463f5c7b82368d056a906e7e4911cf79a27a3797bac8664ebd3fef",
+    "2026-12-28-tandem/motion/generate.py": "5b7f7a9bd163ffb54e27c1b4e824ca9356c69e1343a4fdf5840b997c51e2c0ae",
+    "2026-12-28-vector/motion/generate.py": "1b9c881d1897b5a5a30f0ad7015660853d537f411d500619ad52f6b4a7aec2de",
+    "2026-12-28-rupture/load/replay.py": "01e3032cf7403d8ce4c3bef568b653006b32a4aaa8da43b18eaa0b8d4c6bee5e"
+  }
+}
