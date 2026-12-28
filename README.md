@@ -41,3 +41,5 @@ python pileup.py --write
 [原始实验与影片](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-14-harbor-cascade) · [并排干预短片](https://github.com/AAAAyano206/epic-scene-replication/blob/main/research/2026-12-14-harbor-cascade/outputs/control.mp4) · [求解器上游](https://github.com/AAAAyano206/epic-scene-replication/tree/main/skills/harbor-cascade)
 
 [P3.3 · 甩尾和反打](p3-3/)
+
+[P4.6 · 偏置追尾与有限时长接触](p4-6/)
