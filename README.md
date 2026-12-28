@@ -49,3 +49,5 @@ cmp data/particles.csv "$work/particles.csv"
 
 - [Rebar 完整实验、源码和数据](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-23-rebar) · [四秒主镜](https://github.com/AAAAyano206/epic-scene-replication/blob/main/research/2026-12-23-rebar/outputs/support.mp4) · [车体检查机位](https://github.com/AAAAyano206/epic-scene-replication/blob/main/research/2026-12-23-rebar/outputs/nested-side-slow.mp4)
 - [部件直接成像与双机位观察](https://github.com/AAAAyano206/epic-scene-replication/blob/main/research/2026-12-23-rebar/physical.md) · [生成重绘失败记录](https://github.com/AAAAyano206/epic-scene-replication/blob/main/research/2026-12-23-rebar/neural.md)
+
+[P5.1 · 部件分区与原片回归](p5-1/)
