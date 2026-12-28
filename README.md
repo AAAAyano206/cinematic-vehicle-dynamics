@@ -55,3 +55,5 @@ Switchyard 在弯中仍有牵引车与金库持续软接触，累计约 **88.0 �
 - [Spindle 完整研究](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-23-spindle) · [有无路墩原速并排](https://github.com/AAAAyano206/epic-scene-replication/blob/main/research/2026-12-23-spindle/free/outputs/kerb.mp4) · [无辅助对照报告](https://github.com/AAAAyano206/epic-scene-replication/blob/main/research/2026-12-23-spindle/free.md)
 
 [P2.2 · 半车悬挂与轮荷](p2-2/)
+
+[P3.1 · 急加速与制停](p3-1/)
