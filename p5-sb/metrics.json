@@ -1,0 +1,204 @@
+{
+  "drivers": {
+    "a": {
+      "x": 3.7,
+      "y": 3.45,
+      "speed": 24.0,
+      "throttle": 0.135,
+      "steering": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          4.0,
+          0.0
+        ]
+      ],
+      "lanes": [
+        [
+          0.6,
+          1.82,
+          1.95
+        ],
+        [
+          1.82,
+          3.12,
+          3.85
+        ]
+      ],
+      "pedal": []
+    },
+    "b": {
+      "x": 0.0,
+      "y": 0.0,
+      "speed": 24.05,
+      "throttle": 0.135,
+      "steering": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          4.0,
+          0.0
+        ]
+      ],
+      "lanes": [
+        [
+          1.55,
+          2.5,
+          -0.7
+        ]
+      ],
+      "pedal": []
+    }
+  },
+  "restitution": 0.45,
+  "p4_restitution": 0.35,
+  "p4_source_sha256": "5b7f7a9bd163ffb54e27c1b4e824ca9356c69e1343a4fdf5840b997c51e2c0ae",
+  "python_version": "3.15.2",
+  "numpy_version": "2.5.5",
+  "pair": {
+    "dx_start_m": 3.7,
+    "dx_end_m": 4.262212352173464,
+    "dx_min_m": 3.4826173492377706,
+    "dx_max_m": 4.262212352173464,
+    "dy_start_m": 3.45,
+    "dy_end_m": 7.097730855330699,
+    "dy_min_m": 1.4158317746220792,
+    "dy_max_m": 7.097730855330699,
+    "t_min_dy_s": 2.1083333333333334,
+    "min_clearance_m": 2.853253618267937e-05,
+    "min_clearance_s": 1.7875,
+    "overlap_sample_count": 0,
+    "b_y_min_m": -3.948185380646743,
+    "b_y_end_m": -2.9411704005600683,
+    "a_y_min_m": -0.0008667771255603484,
+    "a_y_end_m": 4.156560454770631,
+    "t_first_over_6_5_m_s": null,
+    "dy_at_first_over_6_5_m": null,
+    "relative_world_lateral_speed_end_ms": 1.5232350028863815,
+    "contact_count": 1
+  },
+  "contact_disabled": {
+    "dx_start_m": 3.7,
+    "dx_end_m": 2.633797629876895,
+    "dx_min_m": 2.633797629876895,
+    "dx_max_m": 3.7,
+    "dy_start_m": 3.45,
+    "dy_end_m": 5.535910091755278,
+    "dy_min_m": 1.1168100951725541,
+    "dy_max_m": 5.535910091755278,
+    "t_min_dy_s": 2.186666666666667,
+    "min_clearance_m": -0.5790626035417332,
+    "min_clearance_s": 2.231666666666667,
+    "overlap_sample_count": 1146,
+    "b_y_min_m": -1.3184946743029675,
+    "b_y_end_m": -0.11295253330397514,
+    "a_y_min_m": 0.6055252346054182,
+    "a_y_end_m": 5.422957558451303,
+    "t_first_over_6_5_m_s": null,
+    "dy_at_first_over_6_5_m": null,
+    "relative_world_lateral_speed_end_ms": 2.307206913688948,
+    "contact_count": 0
+  },
+  "identical_pre_contact_samples": 2145,
+  "sampled_clearance_by_time": {
+    "1.787475": {
+      "sample_time_s": 1.7875,
+      "cg_lateral_delta_m": 1.7045337646940757,
+      "rounded_body_clearance_m": 2.853253618267937e-05
+    },
+    "2.0": {
+      "sample_time_s": 2.0,
+      "cg_lateral_delta_m": 1.456600278792066,
+      "rounded_body_clearance_m": 0.02527503706502432
+    },
+    "2.25": {
+      "sample_time_s": 2.25,
+      "cg_lateral_delta_m": 1.4933323501516123,
+      "rounded_body_clearance_m": 0.07264583750434989
+    },
+    "2.5": {
+      "sample_time_s": 2.5,
+      "cg_lateral_delta_m": 1.9822543985382226,
+      "rounded_body_clearance_m": 0.45373496379231953
+    },
+    "3.0": {
+      "sample_time_s": 3.0,
+      "cg_lateral_delta_m": 3.645176661177457,
+      "rounded_body_clearance_m": 1.7390138716635128
+    },
+    "4.0": {
+      "sample_time_s": 4.0,
+      "cg_lateral_delta_m": 7.097730855330699,
+      "rounded_body_clearance_m": 4.524487823118682
+    }
+  },
+  "peak_absolute_yaw_deg": [
+    13.037475692151112,
+    10.595877952690348
+  ],
+  "peak_absolute_lateral_slip_deg": [
+    2.497337191483536,
+    4.0174427003294815
+  ],
+  "minimum_forward_speed_ms": [
+    23.999785274581143,
+    24.049783835181902
+  ],
+  "minimum_wheel_load_n": [
+    2062.012257302179,
+    1968.6003783850358
+  ],
+  "half_step": {
+    "contact_count": 1,
+    "event_time_error_s": 1.112620035659262e-06,
+    "impulse_error_ns": 0.0036337775477477408,
+    "peak_position_error_m": 4.3703994967124015e-05
+  },
+  "damage_proxy": {
+    "load_time_s": 0.065,
+    "unload_time_s": 0.125,
+    "peak_depths_m": [
+      0.075,
+      0.18
+    ],
+    "residual_depths_m": [
+      0.056,
+      0.135
+    ]
+  },
+  "files": {
+    "13a.csv": {
+      "sha256": "b73d6d16059cb8fb033e2e6e5cbc4f225f3b7f04c4531df8c5621dc5e975ca75",
+      "validation": {
+        "p3_header_and_shape": true,
+        "csv_numeric_roundtrip": true,
+        "finite_and_inclusive_1200_hz": true,
+        "forward_and_monotonic_wheels": true,
+        "positive_load_and_tire_envelope": true,
+        "vertical_load_balance": true
+      }
+    },
+    "13b.csv": {
+      "sha256": "f4a1bd4276fa9e972624aff51bc7d3f008721fe272ea7ab873a860799badf239",
+      "validation": {
+        "p3_header_and_shape": true,
+        "csv_numeric_roundtrip": true,
+        "finite_and_inclusive_1200_hz": true,
+        "forward_and_monotonic_wheels": true,
+        "positive_load_and_tire_envelope": true,
+        "vertical_load_balance": true
+      }
+    },
+    "13pulse.csv": {
+      "sha256": "fcd3bcc0201d8f3915ef76ee9ac2364211f5c3bc4cce6e51a9e63f3b766964f6"
+    },
+    "events.json": {
+      "sha256": "ccfd8c22bf04a3a03aec25b300ef27af8af711e0e200e3e632931ef433d8ae05"
+    }
+  },
+  "execution_seconds": 3.959
+}
