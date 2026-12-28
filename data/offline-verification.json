@@ -1,0 +1,19 @@
+{
+  "geometry_fixture": {
+    "fixture_vertices": 12,
+    "frozen_ticks": 396,
+    "final_door_m": 0.19860763735726641,
+    "final_roof_plastic_m": 0.11968277551354263
+  },
+  "archive": {
+    "archived_vertices": 3839,
+    "archived_frozen_ticks": 396,
+    "main_camera_hidden_frames": 66,
+    "historical_right_inset_mm": 291.78950199999997
+  },
+  "particles": {
+    "recomputed_births": 1355,
+    "first_birth_tick": 198,
+    "unloaded_births": 0
+  }
+}
