@@ -1,0 +1,70 @@
+{
+  "system": "Darwin",
+  "python": "3.11.15",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "mujoco": "4.2.0",
+  "switchyard": {
+    "checks_passed": 14,
+    "check_count": 14,
+    "replay_sha256": {
+      "state": "6d303033d513b1d1308f9b28d89bbfd83ff69358ba7fa5176c5320efbfd121c5",
+      "events": "6cf236a74faf414c1042132b69677da5fb4a900765c55aeffdee8120ab3afe5f",
+      "audit": "606b235e3ad9eb124af61b932a8d4574107a485cbdcbf31a7c191ca6c71727f9"
+    }
+  },
+  "spindle_csv_comparison": {
+    "active": {
+      "states": "byte-identical",
+      "contacts": "byte-identical",
+      "yield": "byte-identical"
+    },
+    "without-kerb": {
+      "states": "byte-identical",
+      "contacts": "byte-identical",
+      "yield": "byte-identical"
+    }
+  },
+  "spindle_metrics": {
+    "active": {
+      "side": [
+        12.0,
+        15.2
+      ],
+      "trip": [
+        13.2,
+        28.2
+      ],
+      "roof": [
+        39.6,
+        95.8
+      ],
+      "final_roll_deg": 184.05958202988924,
+      "door_mm": 198.6076373572664,
+      "roof_plastic_mm": [
+        112.64570062300392,
+        10.371597965778133,
+        119.68277551354264,
+        13.516616258282825
+      ],
+      "longitudinal_travel_m_ticks_240_to_475": 18.230119664293447
+    },
+    "without_kerb": {
+      "side": [
+        12.0,
+        14.4
+      ],
+      "trip": [],
+      "roof": [],
+      "final_roll_deg": 0.010961873131160373,
+      "door_mm": 193.16206648478808,
+      "roof_plastic_mm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "longitudinal_travel_m_ticks_240_to_475": 32.27387959324855
+    }
+  }
+}
