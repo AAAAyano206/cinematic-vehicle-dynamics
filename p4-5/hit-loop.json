@@ -1,0 +1,42 @@
+[
+  {
+    "azimuth": 139.0,
+    "eye_m": 3.1,
+    "at_event": 11.0,
+    "min_edge": 10.0,
+    "min_frame": 225,
+    "start": 147.0,
+    "end": 240.0,
+    "min_show": [
+      1.0,
+      1.0
+    ],
+    "bronze_px_min": 6586,
+    "grey_delta_min": 3.1865625,
+    "residual": 19.0,
+    "loss": 19.0,
+    "pass_image_proxy": false,
+    "name": "hit-0",
+    "improved": true
+  },
+  {
+    "azimuth": 125.0,
+    "eye_m": 3.1,
+    "at_event": -3.0,
+    "min_edge": -4.0,
+    "min_frame": 236,
+    "start": 91.0,
+    "end": 174.0,
+    "min_show": [
+      1.0,
+      0.997949416314227
+    ],
+    "bronze_px_min": 6164,
+    "grey_delta_min": 3.3323177083333335,
+    "residual": 5.0,
+    "loss": 5.0,
+    "pass_image_proxy": true,
+    "name": "hit-1",
+    "improved": true
+  }
+]
