@@ -1,0 +1,169 @@
+{
+  "16": {
+    "event_count": 1,
+    "force_interval_s": [
+      1.7721343898773194,
+      1.9912500000000002
+    ],
+    "initial_patch_normal_impulse_share": 0.9807762252788733,
+    "force_peak_n": 11238.041086312674,
+    "peak_travel_m": [
+      0.04120087579017159,
+      0.06572368473062032,
+      0.022444542989906387,
+      0.018462446652987515
+    ],
+    "end_travel_m": [
+      0.01802511161250492,
+      0.03112370744925761,
+      0.00807556919975305,
+      0.00664280692237751
+    ],
+    "end_door_plastic_work_j": 133.68826780448993,
+    "plastic_work_by_branch_j": {
+      "beam": 83.06192748061133,
+      "pillar": 28.491575366346737,
+      "sill": 22.13476495753185,
+      "corner": 188.49094179100794,
+      "rail": 50.2653871568037
+    },
+    "post_unload_travel_span_m": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "minimum_undeformed_contact_clearance_m": -0.10692456052079191,
+    "end_geometric_clearance_m": 8.717908102486215,
+    "end_lateral_cg_gap_m": 11.031024738916097,
+    "max_abs_yaw_deg": [
+      12.398565835707696,
+      14.040152225545635
+    ],
+    "minimum_wheel_load_n": [
+      2077.5904562622,
+      1761.3224042844045
+    ],
+    "loaded_stations_min_m": [
+      [
+        -1.9201874906199825,
+        0.8765362573792285
+      ],
+      [
+        1.0510906486116756,
+        -0.9283047565423522
+      ]
+    ],
+    "loaded_stations_max_m": [
+      [
+        -0.7262847352279763,
+        0.9295253821090935
+      ],
+      [
+        2.271117669889687,
+        -0.8762224225449842
+      ]
+    ],
+    "files": {
+      "16a.csv": "dd178fc87170a0f3a27d37b26d12704159a56eacabe733c67131213b17ef6a77",
+      "16b.csv": "8277a61a823dd552e05953f5222f372e80102c4d8952e07c2971dfef72cd4321",
+      "16pulse.csv": "b7602a85f8328a5359722a0039efb0dc0bcdbe06d424659285e3ec2aba29d35b",
+      "16structure.csv": "d1316abe8b9eaf833ce932780e2137604be59cbae59b5c1278a5c12e792da5a6"
+    },
+    "pre_contact_samples_equal_to_15": 2127,
+    "half_step": {
+      "event_time_error_s": 1.0681152344815814e-06,
+      "normal_impulse_error_ns": 0.29187692296750356,
+      "peak_position_error_m": 0.0057357220277860325
+    }
+  },
+  "17": {
+    "event_count": 1,
+    "force_interval_s": [
+      1.7721343898773194,
+      1.9245833333333335
+    ],
+    "initial_patch_normal_impulse_share": 0.9996580990255847,
+    "force_peak_n": 15800.62966239367,
+    "peak_travel_m": [
+      0.03525374753406429,
+      0.05737596683155955,
+      0.018757323471119858,
+      0.015429411242372787
+    ],
+    "end_travel_m": [
+      0.013527926762409576,
+      0.02538394760236356,
+      0.005287314592693936,
+      0.0043492426488288835
+    ],
+    "end_door_plastic_work_j": 93.62828246327007,
+    "plastic_work_by_branch_j": {
+      "beam": 61.146117298456005,
+      "pillar": 18.4886416374078,
+      "sill": 13.993523527406262,
+      "corner": 146.44500400461303,
+      "rail": 37.64975073872155
+    },
+    "post_unload_travel_span_m": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "minimum_undeformed_contact_clearance_m": -0.09262971436562384,
+    "end_geometric_clearance_m": 12.250028189346494,
+    "end_lateral_cg_gap_m": 14.281748481538417,
+    "max_abs_yaw_deg": [
+      12.520525799400287,
+      18.00519479877602
+    ],
+    "minimum_wheel_load_n": [
+      2075.424247873749,
+      1571.6285555794727
+    ],
+    "loaded_stations_min_m": [
+      [
+        -1.9129643740960376,
+        0.883684572997195
+      ],
+      [
+        1.0555245335764185,
+        -0.9299643397161352
+      ]
+    ],
+    "loaded_stations_max_m": [
+      [
+        -0.7216421064252236,
+        0.9299622256874082
+      ],
+      [
+        2.271117669889687,
+        -0.8832286331314163
+      ]
+    ],
+    "files": {
+      "17a.csv": "d6ccad2fb30947c29eae9ae312ba69d8cfd673260c26cf230a28c5a43b1591e2",
+      "17b.csv": "be83405f50a1c02ca56e0156feb72f8a1b2c65b7cf83d34b77c536e64106d71b",
+      "17pulse.csv": "768ed47dfbd37b6d366c54a2277c0c07b4c1b3372633fda3443dccc1acf50e54",
+      "17structure.csv": "7fe849387509dc41846496995c99f09a506d9fbd5619e74ad0dac3fb5ef5c2b0"
+    },
+    "pre_contact_samples_equal_to_15": 2127,
+    "half_step": {
+      "event_time_error_s": 1.0681152344815814e-06,
+      "normal_impulse_error_ns": 0.5335780203715785,
+      "peak_position_error_m": 0.008493779290236503
+    }
+  },
+  "python_version": "3.15.2",
+  "numpy_version": "2.5.5",
+  "runtime_s": 7.789,
+  "inputs_sha256": {
+    "15a.csv": "85f68e501d9c3bf5c47940f5d53cd9a17a97eb2d56ac732121d5117a924d6226",
+    "15b.csv": "d64d6df8f600fda0ebdda9232441f8468d0a21687212ec49870a7075c9f7c9c6",
+    "15pulse.csv": "4b388064435a277fb666a9a71aee3f5d2e9044da8d222181bbeabbf802a3ee8b",
+    "strike.json": "b95ebc53b3facfb3b8a6ce46a34cc7fd48c3630c2c61a3f1d652b3537cef8534"
+  }
+}
