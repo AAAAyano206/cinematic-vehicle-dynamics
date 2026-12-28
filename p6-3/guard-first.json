@@ -1,0 +1,72 @@
+{
+  "hang": {
+    "camera_clip": [],
+    "ground": [
+      221,
+      222
+    ],
+    "release": null,
+    "visible": 273,
+    "rerender": true
+  },
+  "drop": {
+    "camera_clip": [],
+    "ground": [],
+    "release": 208,
+    "visible": 66,
+    "rerender": false
+  },
+  "hook": {
+    "camera_clip": [],
+    "ground": [
+      221,
+      222
+    ],
+    "release": null,
+    "visible": 273,
+    "rerender": true
+  },
+  "free": {
+    "camera_clip": [],
+    "ground": [],
+    "release": 208,
+    "visible": 53,
+    "rerender": false
+  },
+  "flank": {
+    "camera_clip": [],
+    "ground": [
+      221,
+      222
+    ],
+    "release": null,
+    "visible": 273,
+    "rerender": true
+  },
+  "fling": {
+    "camera_clip": [
+      434
+    ],
+    "ground": [],
+    "release": 208,
+    "visible": 78,
+    "rerender": true
+  },
+  "catch": {
+    "camera_clip": [],
+    "ground": [],
+    "release": 208,
+    "visible": 65,
+    "rerender": false
+  },
+  "skirt": {
+    "camera_clip": [],
+    "ground": [
+      221,
+      222
+    ],
+    "release": null,
+    "visible": 273,
+    "rerender": true
+  }
+}

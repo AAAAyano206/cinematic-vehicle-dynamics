@@ -53,3 +53,5 @@ cmp data/particles.csv "$work/particles.csv"
 [P5.1 · 部件分区与原片回归](p5-1/)
 
 [P5.3 · 旧伤锁定与反例](p5-3/)
+
+[P6.3 钣金与连接失效](p6-3/)
