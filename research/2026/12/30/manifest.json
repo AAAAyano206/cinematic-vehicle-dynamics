@@ -238,6 +238,12 @@
       "local": "research/2026/12/30/recall",
       "summary": "受控扫描区分历史峰值与第53和106步回声，冻结差分预测",
       "release": false
+    },
+    "受控留出": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-recall",
+      "local": "research/2026/12/30/recall",
+      "summary": "峰值和延迟分离只在受控范围内成立，预登记跨窗口和离面反证",
+      "release": false
     }
   }
 }
