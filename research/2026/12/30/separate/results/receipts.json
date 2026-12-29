@@ -1,0 +1,43 @@
+{
+  "policy.py": [
+    "7bc2cad9",
+    "816294aabea190d8718ac4b6cd4e3fd22427050b9ec8080897c67cb544b4900e"
+  ],
+  "freeze.py": [
+    "7bc2cad9",
+    "97cffcd06131b337141d650741bf690e610068572317c1751028d172939529ce"
+  ],
+  "results/frozen.json": [
+    "7bc2cad9",
+    "7388b3bd01247572265ac1553637085b24f1e7c66dcaf33ea86d9136f61d33dd"
+  ],
+  "score.py": [
+    "6125e409",
+    "2dc6051062c0d3c93fb85ea7498ead5579a7ea746686a20d7429a3f195dc3cd3"
+  ],
+  "report.py": [
+    "6125e409",
+    "1704c8cb907a34ebe24b72c88f78206cdc18479af8c75615981fdb75270b6a87"
+  ],
+  "results/test.json": [
+    "6125e409",
+    "ec4e9fb995e051b4e2c0bc43d0324451931b9e34efed242202e8397941570b4d"
+  ],
+  "active.py": [
+    "11d1c9da",
+    "55a402ed4dab822b53713d1806492b91fe5c1d0dc581882601269e1f3d35b89d"
+  ],
+  "summary.py": [
+    "11d1c9da",
+    "5c02fc05aff734304164760bf6e46e1818f0db7614123e37cd9d856832ff27ca"
+  ],
+  "results/active.json": [
+    "11d1c9da",
+    "0f9a7f399e68fb0dfe2ef865452a782b64fa0b7a9e64798dd172328da21b0295"
+  ],
+  "research/2026-12-30-onset/results/physical.json": "a8316fc8605294cf64d6b9ad9719dc61c9e3be15162dd4ed80937b278ef7c342",
+  "research/2026-12-30-onset/results/adaptive.json": "87d5574bef8bad105d7fda76a3933515fe10173dfdd5f54ccd78e853dab33881",
+  "research/2026-12-30-onset/results/onset.json": "62a21996debb5074dd6db541b6e625d4f2664facc9401f319bab49924e1c5677",
+  "research/2026-12-29-counter/results/local.json": "a0d312a45b4d83bb3061ba9ecef942d52619743457348443a6e309715acbbae7",
+  "research/2026-12-30-separate/plan.md": "2d587afdc54b6150f5c7363f893ab1a470433657bea880f6833c80d4bfaa3f44"
+}
