@@ -467,6 +467,12 @@
         "local": "research/2026/12/30/aliasing",
         "summary": "时刻与测点正交对照，锁定跨频率分离和有界重拟合",
         "release": false
+      },
+      "频率锁定": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-aliasing",
+        "local": "research/2026/12/30/aliasing",
+        "summary": "冲击与测点分离，四条件开发主动测点获益，冻结有界频率搜索",
+        "release": false
       }
     }
   },
