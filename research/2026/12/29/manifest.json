@@ -52,5 +52,12 @@
     "limitation": "右前轮偏移均超 519 mm，原始 Spring 只作时序对照。",
     "evidence": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-reframe/gate/spring.json",
     "release": false
+  },
+  "reframe_h3": {
+    "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-reframe",
+    "experiment": "将 Spring 的 F184 前轮受力和 F309 顶载同输出对时",
+    "limitation": "H3 的墩与胎投影相交在参考受力之后，禁止用画面重合替代力学验证。",
+    "evidence": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-reframe/gate/spring.json",
+    "release": false
   }
 }
