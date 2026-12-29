@@ -206,6 +206,12 @@
         "local": "research/2026/12/29/counter",
         "summary": "公开回归3072题中仅3题改善，第三代输给同亲代切断，96格无严格收益",
         "release": false
+      },
+      "独立否决": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-counter",
+        "local": "research/2026/12/29/counter",
+        "summary": "局部改写在7200个开发探测点仍有1条限幅，末代退步且未胜切断，保留原基线",
+        "release": false
       }
     }
   }
