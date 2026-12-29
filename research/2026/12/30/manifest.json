@@ -213,5 +213,13 @@
       "summary": "离面局部辨识改善，分层正交臂仍有79题退步，下一步区分接触记忆",
       "release": false
     }
+  },
+  "recall": {
+    "预登记": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-recall",
+      "local": "research/2026/12/30/recall",
+      "summary": "从配对干预估计反作用系数，锁定接触记忆及无历史对照",
+      "release": false
+    }
   }
 }
