@@ -16,6 +16,12 @@
       "local": "research/2026/12/30/onset",
       "summary": "冻结7200点与3072题，按首次越界自动选择观测量和条件表达式",
       "release": false
+    },
+    "首轮": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-onset",
+      "local": "research/2026/12/30/onset",
+      "summary": "固定探测限幅清零，事件严胜4格但新增5题方向错误，后两代无候选",
+      "release": false
     }
   }
 }
