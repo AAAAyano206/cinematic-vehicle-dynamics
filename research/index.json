@@ -3,13 +3,13 @@
     "date": "2026-12-30",
     "timezone": "Asia/Shanghai",
     "engine": "cinematic-vehicle-dynamics",
-    "goal": "",
-    "limitations": "",
-    "next": "",
+    "goal": "首次越界归因和局部表达式合成",
+    "limitations": "清空与切断复现部署，未证明连续严格收益。",
+    "next": "区分正常轨迹的有益变化与真实退步，验证复合条件能否避免负迁移。",
     "source": {},
     "media": "",
     "film_sha256": "",
-    "stage": "",
+    "stage": "RSI",
     "passed": false,
     "onset": {
       "预登记": {
@@ -28,6 +28,12 @@
         "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-onset",
         "local": "research/2026/12/30/onset",
         "summary": "候选改变但未胜切断，卸载力误差从40191降至5596牛，另两包全部回退",
+        "release": false
+      },
+      "独立否决": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-onset",
+        "local": "research/2026/12/30/onset",
+        "summary": "卸载力越界消除，原查询零退步但零严格收益，切断和清空均复现部署",
         "release": false
       }
     }

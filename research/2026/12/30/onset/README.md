@@ -36,4 +36,10 @@ python3 -B report.py --adaptive
 python3 -B physical.py
 ```
 
+## 结论与重开
+
+[A5 追加独立判决](review/second.md)否决晋级。历史改变了提案，尚未使实际部署优于清空或切断。保留卸载力修复作候选，不覆盖基线。两批全新系统仍封存，跨模板待验证。
+
+下一次应当直接检验“未告警轨迹变化就意味着退步”这个假设。用已复算的开发真值区分受益与受损的轨迹，把反例及安全邻居交给程序，要求它自动合成能隔开两者的复合条件。另留整包检查迁移，不可将同点回代记作独立验证。
+
 [主仓完整依赖与历史](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-onset)。执行请使用主仓相对路径。
