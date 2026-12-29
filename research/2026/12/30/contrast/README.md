@@ -46,4 +46,27 @@ A0 实现与集成，A1 对齐，A2 可辨识性，A3 研究记忆，A4 前缀�
 
 [因果对齐](review/alignment.md) · [可辨识性](review/identifiability.md) · [历史对照](review/history.md) · [首步边界](review/prefix.md) · [归档核查](review/provenance.md)
 
+## 复跑
+
+主仓本目录，Python 3.15.2、NumPy 2.5.5、C++17，单机 CPU。只读检查运行 `python3 -B verify.py`。下列命令在独立副本顺序运行，计时和派生文件摘要会随复跑变化。首轮每包两组各 54 次方程试算，追加每包 54 次，共 324 次，含重复式。未使用视频生成、远端训练或外部材料。
+
+```sh
+python3 -B contrast.py
+python3 -B judge-pulse.py
+python3 -B report.py
+python3 -B reweight.py
+python3 -B second.py
+python3 -B paired.py
+python3 -B guard.py
+python3 -B verify.py
+```
+
+## 独立否决与重开条件
+
+[首轮核查](review/verdict.md) · [追加核查](review/second.md)
+
+程序确实根据历史改变候选，第二代的变化造成了可量化的负迁移。第三代切断也从同一个已改变的亲代开始，因此同轨不表明损害已经恢复。两轮均未获得连续严格收益。保留原基线，不启用新物理系统双批盲测，不推进影片。算法表达空间、正负脉冲及权重更新方法仍由代理提供，程序尚未证明能独立修正研究方法。
+
+下一轮优先改变候选的作用范围。用物理事件和因果状态生成局部残差方程，保持未触发段的原始动力学。干预应把位移与速度的作用拆开，先验证扰动方向是否独立，再拟合跨历史的恢复项。开发期直接惩罚逐题损害，保留全拒参照。跨模板待验证。
+
 [主仓完整依赖与历史](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-contrast)。执行请使用主仓相对路径。
