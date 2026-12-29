@@ -13,3 +13,5 @@
 [四秒簧下质量与接触](../../../../experimental/suspension/)。三档频率末帧滚转趋同，前轮仍穿入，研究分支被否决。
 
 [四秒悬架实验](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-suspension) · 四个有质量的轮组、弹塑性支座、轮辋限位与车顶反馈。副车仅平面增量，前轮穿入，转向留出未全部满足滑行要求。首轮与第二轮使用本仓实验内核，第二轮加记子步受力时间。
+
+[四秒全程双车实验](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-register) · 八个惯性轮心、两车全程自由刚体与扫描顶盖承力。第二轮加局部接触、横向限位与频率复测。轮心仍偏出 544 mm。单轴冲量探针未用于出片。 P1 退回，跨模板待验证。

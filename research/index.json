@@ -18,6 +18,12 @@
       "experiment": "四个有质量的轮组、弹塑性支座、轮辋限位与车顶反馈",
       "limitation": "副车仅平面增量，前轮穿入，转向留出未全部满足滑行要求。首轮与第二轮使用本仓实验内核，第二轮加记子步受力时间。",
       "release": false
+    },
+    "register": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-register",
+      "experiment": "八个惯性轮心、两车全程自由刚体与扫描顶盖承力",
+      "limitation": "第二轮加局部接触、横向限位与频率复测。轮心仍偏出 544 mm。单轴冲量探针未用于出片。",
+      "release": false
     }
   }
 ]

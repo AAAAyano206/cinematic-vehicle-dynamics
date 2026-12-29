@@ -76,6 +76,7 @@ struct Car{
    // Hardening bush travel, radial displacement measured from the actual carrier.
    V lateral={e.x,e.y,0},dir=lateral.unit();
    double bump=drag(lateral.norm()-.105,-dir.dot(v),par[15],par[15]>0?8800:0.);
+   if(par[30]>0)bump+=drag(lateral.norm()-.064,-dir.dot(v),par[30],13000,.012);
    V spring=a(dir)*bump+a({arm*bend.x+4800*v.x,arm*bend.y+4800*v.y,preload+k*e.z+cs*v.z+stop});
    apply(r,spring);
    V fw=grav*mw-spring;
@@ -112,6 +113,16 @@ struct Car{
      if(par[13]>0)force+=drag(-gap-.046,(h.v+w.cross(pt)).dot(n),par[13],17000,.02);
      // Progressive tyre bottom-out before the undeformable alloy radius.
      if(par[14]>0)force+=drag(-gap-.064,(h.v+w.cross(pt)).dot(n),par[14],13500,.01);
+     if(par[28]>0)force+=drag(-gap-.092,(h.v+w.cross(pt)).dot(n),par[28],34000,.008);
+     // Normal-only inelastic velocity bound. Cancel closing speed without
+     // converting the position residual to rebound velocity.
+     if(par[32]>0 && -gap>par[32]-.012){
+      double vn=(h.v+w.cross(pt)).dot(n);
+      V jt=a.local(pt.cross(n));
+      double inv=1/mw+jt.x*jt.x/I.x+jt.y*jt.y/I.y+jt.z*jt.z/I.z;
+      double allow=max(0.,gap+par[32])/dt;
+      force=max(force,(-allow-vn)/(dt*inv));
+     }
      fw=fw+n*force;T=T+pt.cross(n*force);
      peak[0]=max(peak[0],force);peak[4]=max(peak[4],-gap);
     }
@@ -139,7 +150,7 @@ struct Car{
   if(par[23]>0 && a.z.z<0){
    // Windshield header / scuttle and rear deck stops provide pitch support.
    for(double x:{-1.37,.74})for(double y:{-.65,.65}){
-    V r=a({x,y,x>0?.60:.56}),v=vel+w.cross(r);
+    V r=a({x,y,x>0?.60+par[29]:.56}),v=vel+w.cross(r);
     double fn=drag(-p.z-r.z,v.z,par[23],18000);
     belly+=fn;apply(r,Z*fn+friction(v,fn,mu));
    }
