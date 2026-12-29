@@ -132,6 +132,14 @@
         "summary": "两条旧反例速度改善，仍有70题退步，18次方程选择与切断一致",
         "release": false
       }
+    },
+    "contrast": {
+      "预登记": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-contrast",
+        "local": "research/2026/12/30/contrast",
+        "summary": "锁定成对差分约束、同语法切断、清空和未见干预检查",
+        "release": false
+      }
     }
   },
   {
