@@ -59,4 +59,8 @@ A0 代理设计、实现及汇总，A1 [尺度](review/scale.md)，A2 [算子](r
 
 完整主仓内使用 Python 3、NumPy、C++17 与单线程 CPU。保留前轮依赖。在临时副本中将本目录 results 另存并重建空目录，依次用 python3 -B 执行 switch.py、eval.py、pulse.py、paired.py、verify.py。只校验现存记录时仅运行最后一项。计时字段变化会改变锁摘要。固定回放实际只在 4800 Hz 运行预测并沿用旧裁判的双频目标，单独留出的 32 条才是预测器在两档实际积分。
 
+## 独立否决与阈值补查
+
+[独立复核](review/verdict.md) 指出新积分器的限幅返回值为常量，不能单凭表中零值判通过。新增 [离线补查](limits.py) 和 [逐方程阈值档](results/limits.json)。首次调用旧程序构造器缺少动态库，改为直接读取存档探测点。用 python3 -B limits.py 执行 0.682 秒，无物理系统调用。七种实际部署方程的查询与探测回放共 14 份输出摘要均匹配。由速度差还原的最大加速度 1535.76 m/s²，最大力 22830.31 N，均未触及旧阈值 100000 m/s² 与 1000000 N。此补查仅覆盖固定回放。独立判决仍为失败，**不替换基线，不认定 L4**。
+
 [主仓完整依赖与历史](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-switching)。执行请使用主仓相对路径。

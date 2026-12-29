@@ -289,6 +289,12 @@
         "local": "research/2026/12/30/switching",
         "summary": "双脉冲显露承力开关差异，两档各30条局部获益，连续继承仍未过关",
         "release": false
+      },
+      "独立否决": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-switching",
+        "local": "research/2026/12/30/switching",
+        "summary": "双脉冲验证承力记忆，补核14份轨迹未超阈值，继承门禁仍失败",
+        "release": false
       }
     }
   },
