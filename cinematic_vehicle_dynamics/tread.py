@@ -28,7 +28,10 @@ def planes(curb, coordinates):
 class Envelope:
     """One resultant per tire, from the deepest layer of the undeformed tread."""
     def __init__(self, curb, coordinates, scale=1., angles=96, patch=False, yield_n=0., series=False):
+        self.split = series == "split"
+        self.edge = series == "edge"
         self.series = series
+        self.max_step = 0.
         self.offset = np.zeros((4,3))
         self.yield_n = yield_n
         self.set = np.zeros((4,3))
@@ -40,6 +43,18 @@ class Envelope:
         if curb:
             self.normals, self.offsets = planes(curb, coordinates)
             self.origin = coordinates[0]
+            if self.edge:
+                from .rollover import curb_vertices
+                # Add supporting planes through the upper leading and trailing
+                # edges. Otherwise a tire can be projected against the wrong
+                # side and the net force can flip by 90 degrees in one step.
+                edges = []
+                for j in (0,1):
+                    for x in np.arange(1, 12)/12:
+                        n = x*self.normals[j] + (1.-x)*self.normals[4]
+                        edges.append(n/np.linalg.norm(n))
+                self.normals = np.vstack([self.normals, edges])
+                self.offsets = (curb_vertices(curb) @ self.normals.T).max(0)
 
     def supports(self, pos, R):
         self.R = R
@@ -82,7 +97,36 @@ class Envelope:
         rate = (direction*velocities).sum(-1)
         depth = np.maximum(-gap, 0.)
         k = self.scale*self.curb.stiffness
-        if self.series:
+        if self.split:
+            # Side strike. Resolve compliance along the impact direction into
+            # an elastic casing in series with a crushable wheel carrier.
+            # This is a massless, rate-independent reduction. With a coaxial
+            # spring the change of lever arm does not change moment about CG.
+            nh = direction @ self.R
+            elastic = np.minimum(depth * self.scale / 1.55, .078)
+            stroke = depth - elastic
+            target = nh*np.minimum(stroke, .235)[:,None]
+            if self.max_step:
+                # Bounded extension/compression of the carrier. This reduced
+                # lag enters body moment but has no independent unsprung mass.
+                delta = target-self.offset
+                ratio = np.minimum(1., self.max_step / np.maximum(1e-9, np.linalg.norm(delta,axis=1)))
+                self.offset += delta*ratio[:,None]
+            else:
+                self.offset[:] = target
+            gap += np.minimum(stroke, .235)
+            depth = elastic
+            k = 1.55*self.curb.stiffness
+        elif self.edge:
+            # Closed-form split of equivalent spring compression. Stop after
+            # 155 mm of arm travel. No permanent offset on this branch.
+            nh = direction @ self.R
+            stroke = np.minimum(depth*(1.-self.scale/1.55), .155)
+            self.offset[:] = nh*stroke[:,None]
+            gap += stroke
+            depth -= stroke
+            k = 1.55*self.curb.stiffness
+        elif self.series:
             # Series solution of radial casing and compliant upright. Both see
             # the same normal force. At a stop the casing takes the remainder.
             # The coefficient supplied here is the *combined* tangent stiffness.

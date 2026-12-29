@@ -144,7 +144,7 @@ def summarize(track, structure, ledger):
     }
 
 
-def integrate(source, case, substeps=1, handoff=HANDOFF, roof_damping=15000.0, tread_scale=0., patch=False, yield_n=0., mounts=None, series=False):
+def integrate(source, case, substeps=1, handoff=HANDOFF, roof_damping=15000.0, tread_scale=0., patch=False, yield_n=0., mounts=None, series=False, block=None, block_mass=0., mount_speed=0.):
     result = source["a"].copy()
     count = len(result)
     structure = np.column_stack((source["structure"], np.zeros((count, 12))))
@@ -168,12 +168,16 @@ def integrate(source, case, substeps=1, handoff=HANDOFF, roof_damping=15000.0, t
     wheel_rate = (after[8:12] - before[8:12]) * RATE / 2
     if case_curb is not None:
         origin, normal, tangent = curb_geometry(case_curb)
+    displacement = np.zeros(3)
+    block_v = np.zeros(3)
     surface = None
     if tread_scale:
         from .tread import Envelope
         surface = Envelope(case_curb, curb_geometry(case_curb) if case_curb else None, tread_scale, patch=patch, yield_n=yield_n, series=series)
     roof_set = np.zeros(len(ROOF))
     dt = 1 / (RATE * substeps)
+    if surface:
+        surface.max_step = dt*mount_speed
     ledger = np.zeros(3)
     first_trip_point = None
     first_roof_point = None
@@ -187,7 +191,7 @@ def integrate(source, case, substeps=1, handoff=HANDOFF, roof_damping=15000.0, t
         roof_points[:, 2] -= roof_set
         arms = np.vstack((TIRES, SHELL, roof_points, TRIP_POINTS)) @ orientation.T
         if surface:
-            arms[:4], arms[16:] = surface.supports(pos, orientation)
+            arms[:4], arms[16:] = surface.supports(pos-displacement, orientation)
         points = arms + pos
         speeds = velocity + np.cross(omega, arms)
 
@@ -231,7 +235,7 @@ def integrate(source, case, substeps=1, handoff=HANDOFF, roof_damping=15000.0, t
 
         trip_points = points[16:]
         if surface and case_curb is not None:
-            trip_load, directions, distance = surface.reaction(trip_points, speeds[16:])
+            trip_load, directions, distance = surface.reaction(trip_points-displacement, speeds[16:]-block_v)
         elif case_curb is not None:
             trip_load, directions, distance = curb_contact(
                 trip_points, speeds[16:], case_curb, origin, normal, tangent
@@ -240,6 +244,10 @@ def integrate(source, case, substeps=1, handoff=HANDOFF, roof_damping=15000.0, t
             trip_load, directions = np.zeros(4), np.zeros((4, 3))
         trip_force = trip_load[:, None] * directions
 
+        if mount_speed:
+            # Include only transverse arm correction: along-normal compression
+            # has identically zero moment about the contact normal.
+            arms[16:] += surface.offset @ orientation.T
         forces = np.vstack((tire_force, shell_force, roof_force, trip_force))
         torques = np.cross(arms, forces)
         roof_slip = (
@@ -255,6 +263,8 @@ def integrate(source, case, substeps=1, handoff=HANDOFF, roof_damping=15000.0, t
 
         if step % substeps == 0:
             i = start + step // substeps
+            if block is not None:
+                block[i] = displacement
             if surface and mounts is not None:
                 mounts[i] = surface.offset if series else surface.set
             yaw = degrees_continuous(yaw, atan2(orientation[1, 0], orientation[0, 0]))
@@ -287,6 +297,14 @@ def integrate(source, case, substeps=1, handoff=HANDOFF, roof_damping=15000.0, t
         drag = -0.43 * np.linalg.norm(velocity[:2]) * np.r_[velocity[:2], 0.0]
         velocity += dt * (forces.sum(axis=0) + GRAVITY_FORCE + drag) / MASS
         pos += dt * velocity
+        if block_mass:
+            # Translation on the road only. Equal and opposite impulse before
+            # projected Coulomb friction. Never let friction reverse the block.
+            push = -trip_force.sum(0)
+            block_v[:2] += push[:2] * dt/block_mass
+            budget = .67 * max(0., GRAVITY - push[2]/block_mass) * dt
+            block_v *= max(0., 1. - budget/max(np.linalg.norm(block_v), 1.e-12))
+            displacement += dt * block_v
         momentum += dt * torques.sum(axis=0)
         omega = orientation @ ((orientation.T @ momentum) / INERTIA)
         wx, wy, wz = omega

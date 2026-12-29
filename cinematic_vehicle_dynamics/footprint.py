@@ -35,7 +35,7 @@ def rubber(raw, hubs, axle, flex=True):
     return out
 
 
-def tread_world(row, flex=True):
+def tread_world(row, flex=True, mount=0.):
     mat,center=pose(row)
-    hubs=HUB @ mat.T + center
+    hubs=(HUB+mount) @ mat.T + center
     return rubber(PROFILE @ mat.T + hubs[:,None],hubs[:,None],mat[:,1],flex)
