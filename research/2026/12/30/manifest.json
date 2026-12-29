@@ -340,6 +340,12 @@
       "local": "research/2026/12/30/retention",
       "summary": "按干预响应选择非延迟台架，锁定峰值表示与分离后记忆检验",
       "release": false
+    },
+    "方程锁定": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-retention",
+      "local": "research/2026/12/30/retention",
+      "summary": "公开响应选中峰值台架，锁定三种表示、分层干预和三代等预算候选",
+      "release": false
     }
   }
 }
