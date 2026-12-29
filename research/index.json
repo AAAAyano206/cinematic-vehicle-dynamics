@@ -601,6 +601,12 @@
         "local": "research/2026/12/30/frontier",
         "summary": "56种单环境替换仅一处出现方法分歧，组合式让两批损失同时增加",
         "release": false
+      },
+      "独立否决": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-frontier",
+        "local": "research/2026/12/30/frontier",
+        "summary": "凌晨14项实验、67条执行记录，双通道切断复现全部432次决策，未达L4",
+        "release": false
       }
     }
   },
