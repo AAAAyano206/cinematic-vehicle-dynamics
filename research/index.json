@@ -517,6 +517,12 @@
         "local": "research/2026/12/30/frontier",
         "summary": "开发轨迹扰动改写提案，主线仍仅一次替换，冻结同父直接校正对照",
         "release": false
+      },
+      "轨迹诊断": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-frontier",
+        "local": "research/2026/12/30/frontier",
+        "summary": "三种条件下直接校正优于重新测量，锁定跨条件学习修正位置",
+        "release": false
       }
     }
   },
