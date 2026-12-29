@@ -571,6 +571,12 @@
         "local": "research/2026/12/30/frontier",
         "summary": "偏差下固定亲代九次全胜，触发可观测残差组合与主动取样",
         "release": false
+      },
+      "表达式锁定": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-frontier",
+        "local": "research/2026/12/30/frontier",
+        "summary": "三代主动采样产生43个唯一重测中心，规则历史与切断同选基础特征",
+        "release": false
       }
     }
   },
