@@ -540,6 +540,12 @@
       "local": "research/2026/12/30/frontier",
       "summary": "rho 分支规则迁移至公开 psi，自动选择恰与固定代次重合，冻结独立试算",
       "release": false
+    },
+    "时序反证": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-frontier",
+      "local": "research/2026/12/30/frontier",
+      "summary": "迁移规则与原时序完全重合，登记含延迟记忆的闭环微分与参数子集实验",
+      "release": false
     }
   }
 }
