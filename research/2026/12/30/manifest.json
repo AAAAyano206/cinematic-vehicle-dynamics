@@ -422,6 +422,12 @@
       "local": "research/2026/12/30/abstain",
       "summary": "冻结稀疏测点和主动脉冲，检验历史拒绝能否防止测量漂移造成负迁移",
       "release": false
+    },
+    "观测锁定": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-abstain",
+      "local": "research/2026/12/30/abstain",
+      "summary": "稀疏测量下自动拒绝首代漂移，两档权重锁定，随机测点开发更优",
+      "release": false
     }
   }
 }
