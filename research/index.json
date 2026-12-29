@@ -460,6 +460,14 @@
         "summary": "同步独立复核补充稿，保持原登记摘要与四仓证据一致",
         "release": false
       }
+    },
+    "aliasing": {
+      "预登记": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-aliasing",
+        "local": "research/2026/12/30/aliasing",
+        "summary": "时刻与测点正交对照，锁定跨频率分离和有界重拟合",
+        "release": false
+      }
     }
   },
   {
