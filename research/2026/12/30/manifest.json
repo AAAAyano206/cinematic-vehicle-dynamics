@@ -522,6 +522,12 @@
       "local": "research/2026/12/30/frontier",
       "summary": "三种条件下直接校正优于重新测量，锁定跨条件学习修正位置",
       "release": false
+    },
+    "规则冻结": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-frontier",
+      "local": "research/2026/12/30/frontier",
+      "summary": "留一开发日志自动生成校正位置规则，无偏两条件连续部署三代，待固定复测",
+      "release": false
     }
   }
 }
