@@ -106,6 +106,12 @@
       "local": "research/2026/12/30/flight",
       "summary": "冻结成对脉冲与因果记忆消融，直接生成离面加速度方程",
       "release": false
+    },
+    "方程锁定": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-flight",
+      "local": "research/2026/12/30/flight",
+      "summary": "48对离面脉冲生成新方程，一包三代接纳，另一包完整臂全部回退",
+      "release": false
     }
   }
 }
