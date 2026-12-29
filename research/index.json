@@ -93,6 +93,12 @@
         "local": "research/2026/12/30/branching",
         "summary": "32条路径中学习和切断均仅9条安全且有严胜，固定两轨安全上界2格",
         "release": false
+      },
+      "独立否决": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-branching",
+        "local": "research/2026/12/30/branching",
+        "summary": "连续通过0/32，固定响应安全上界仅2格，转向离面动力学辨识",
+        "release": false
       }
     }
   },
