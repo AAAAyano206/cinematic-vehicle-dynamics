@@ -145,6 +145,12 @@
       "local": "research/2026/12/29/adapt",
       "summary": "同一先导下让程序逐次合成探测公式并驱动物理预测，保留距离与随机对照",
       "release": false
+    },
+    "独立封存": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-adapt",
+      "local": "research/2026/12/29/adapt",
+      "summary": "三代开发严格通过均0/24，保留未见系统诊断",
+      "release": false
     }
   }
 }
