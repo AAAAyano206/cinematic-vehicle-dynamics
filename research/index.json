@@ -36,6 +36,14 @@
         "summary": "卸载力越界消除，原查询零退步但零严格收益，切断和清空均复现部署",
         "release": false
       }
+    },
+    "separate": {
+      "预登记": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-separate",
+        "local": "research/2026/12/30/separate",
+        "summary": "锁定两套干预，跨机制检验学习条件能否区分受益和受损",
+        "release": false
+      }
     }
   },
   {
