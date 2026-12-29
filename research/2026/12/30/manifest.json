@@ -528,6 +528,12 @@
       "local": "research/2026/12/30/frontier",
       "summary": "留一开发日志自动生成校正位置规则，无偏两条件连续部署三代，待固定复测",
       "release": false
+    },
+    "规则复测": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-frontier",
+      "local": "research/2026/12/30/frontier",
+      "summary": "两条件解除停滞但切断旧测量同样获益，登记跨机制影子反证",
+      "release": false
     }
   }
 }
