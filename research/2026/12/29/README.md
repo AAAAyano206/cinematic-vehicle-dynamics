@@ -1,5 +1,7 @@
 # 车辆运动与接触 · 12 月 29 日
 
+[主动干预 · 开发方案](probe/)　冻结主动干预与随机对照，试验观测响应能否指导新状态生成
+
 [六系统接触事件研究](events/)　卸载、分离、回弹和再接触逐格核验。三种提案均未通过连续继承验证，不替换物理基线。
 
 [实测](summary.md) · [决策](decisions.md) · [接力](next.md) · [输入与版本](manifest.json) · [跨仓记录](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026/12/29)

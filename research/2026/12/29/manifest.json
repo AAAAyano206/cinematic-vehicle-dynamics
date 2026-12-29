@@ -94,5 +94,13 @@
     "limitation": "刚性轮辋通过局部复测，柔性胎面与车顶仍有几何重叠。",
     "evidence": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled/yield/normal.mp4",
     "release": false
+  },
+  "probe": {
+    "开发方案": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-probe",
+      "local": "research/2026/12/29/probe",
+      "summary": "冻结主动干预与随机对照，试验观测响应能否指导新状态生成",
+      "release": false
+    }
   }
 }

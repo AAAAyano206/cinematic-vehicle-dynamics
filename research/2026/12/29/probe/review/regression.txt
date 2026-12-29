@@ -1,0 +1,41 @@
+事件研究三套封存重放回归
+
+结论　3/3 套退出码为 0 且返回 exact。12/12 个系统批次的封存预测收据与真值逐值一致。
+累计比较 304 条模型级预测收据及其 q/v/f 原始轨迹摘要。封存实现允许在同一批次复用相同模型的轨迹。
+每套覆盖 512 条查询工况与两档频率，合计 1,536 条查询工况及 3,072 条事件记录，每条 7 列。
+
+工作目录以 research/2026-12-29-events 为根。用原封存入口，每次只运行一套，子进程顺序执行。
+运行环境　Python 3.15.2，NumPy 2.5.5，Apple clang version 21.0.0 (clang-2100.5.3.3)，C++17。
+线程上限　OPENBLAS_NUM_THREADS、OMP_NUM_THREADS、MKL_NUM_THREADS、VECLIB_MAXIMUM_THREADS、
+BLIS_NUM_THREADS、NUMEXPR_NUM_THREADS 均为 1。Python 禁止生成字节码。
+
+顺序 | 入口（相对事件研究目录） | 系统 | 收据数 | 内部秒数 | 进程墙钟秒数 | 退出码
+1 | python3 -B code/trial.py replay | alpha / beta | 96 | 6.528 | 6.589 | 0
+2 | python3 -B extension/run.py replay | gamma / delta | 104 | 12.021 | 12.088 | 0
+3 | python3 -B latent/run.py replay | omega / sigma | 104 | 10.418 | 10.485 | 0
+三套进程墙钟合计 29.162 秒。
+
+限幅复现　第一套和第三套均无。第二套第一批 gamma 的 raw 有 6 条、第一批 delta 的 raw3 有 2 条。
+两项均为封存的关闭保护诊断分支，主线没有限幅。
+
+另将当前源文件逐项与封存清单比对，将 seal.json、predictions.json 与预测锁比对，并核对 truth.json 引用的预测锁。
+执行前后共核对 84 个不同冻结文件的 SHA-256，全部一致。已归档评分文件包含在前后哈希检查中。
+原 replay 在真值比对后退出，评分程序未在本次重算。回归通过表示封存证据可重现，历史实验的资格裁决沿用原记录。
+
+第 1 套　封存源码条目 18 个
+  seal.json SHA-256        3871ed5530d9b65e595cc59fa0aa00fe11b43e330bd5a460549c7f7f3a5056f4
+  predictions.json SHA-256 715b31a04b15796fd5041fdc4d73495dd3110b6352d261e59fc3e6974ffa4def
+  truth.json SHA-256       06908722f727d8b6691206fdc93ed36960c300107def198240c4aea6d1f16e88
+  scores.json SHA-256      795c5a4d327093b3ac08e1b7720681f053be9daf298bec694e1552222e6528d3
+
+第 2 套　封存源码条目 25 个
+  seal.json SHA-256        0a6f8b1ab6264411ea86246962405b7d39a322d3b93dfd18e03e8ea17e1c6248
+  predictions.json SHA-256 a7e10cf1adb8c7cbcbbaf1b0f1d49f6626c3970ed522524ec3bb117d0c6ce3f2
+  truth.json SHA-256       1ed01de41cbe61e948494333c52a7dd4908a8cf7aacfac0e9564de1caddc3570
+  scores.json SHA-256      2912ae329bf46770208aca786f3cf8cec7895821703daa57be13d95afbb52fab
+
+第 3 套　封存源码条目 28 个
+  seal.json SHA-256        a9cab743140d67e2d1c2beb45fad7eda44d1b79f829874c7fb4d5173ffd870b4
+  predictions.json SHA-256 9e3ffc44ed39db5731a1a2005ea4689b12b3d117f723993913b53b7101cb55f4
+  truth.json SHA-256       6659c8aba058304890e67229ece9ce9934f9abf62e98294da18aff461dd10172
+  scores.json SHA-256      6d19bb9749b2cb0afa7b72344140088dee55778c759a5499f940ca34ae32d5c6
