@@ -189,6 +189,12 @@
         "local": "research/2026/12/30/tangent",
         "summary": "固定查询仅改10题却损伤8题，锁定离面区间分层和旧项抵消对照",
         "release": false
+      },
+      "分层冻结": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-tangent",
+        "local": "research/2026/12/30/tangent",
+        "summary": "144组状态分层重拟合，中心臂出现互补门控，锁定后复核真实作用范围",
+        "release": false
       }
     }
   },
