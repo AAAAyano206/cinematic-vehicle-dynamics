@@ -63,4 +63,6 @@ A0 设计实现与裁判，A1 测点，A2 [假设](review/hypothesis.md)，A3 [�
 
 [独立判决](review/verdict.md)覆盖首轮。漂移下第二代拒绝历史将平均固定力误差从强制合并的 288.751 N 降至 6.692 N，仍有 1 条查询和 2 个探测点退步。八组噪声返工由程序复核，未另行独立签署。
 
+[复核补充稿](review/addendum.md)与登记版分别保留，原判决哈希不变。
+
 [主仓完整依赖与历史](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-abstain)。执行请使用主仓相对路径。
