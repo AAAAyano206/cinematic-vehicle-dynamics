@@ -52,6 +52,13 @@
       "limitation": "轮辋实体仍入墩，未标定材料。",
       "evidence": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled/audit/solid.md",
       "release": false
+    },
+    "coupled_field": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled",
+      "experiment": "硬限位与渐进胎壁实测",
+      "limitation": "第三档翻不到底，保留频率反例。",
+      "evidence": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled/search/log22.jsonl",
+      "release": false
     }
   }
 ]

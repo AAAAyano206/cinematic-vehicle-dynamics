@@ -23,3 +23,5 @@
 [四秒摄影纠偏 · Timing](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-reframe)　对照右前轮与四顶点投影和原始合力时钟。原运动仍有 520 mm 轮心偏差，最低支点只是估计，未证明各角载荷或接触位置。 [配套证据](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-reframe/gate/events.json)。P1 退回，跨模板待验证。
 
 [四秒轮端与顶载 · Joint](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled)　轮端与顶载耦合，四频倒扣承重位移 22.327–22.328 米。轮辋实体仍入墩，未标定材料。 [配套证据](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled/audit/solid.md)。P1 退回，跨模板待验证。
+
+[四秒轮端与顶载 · Field](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled)　硬限位与渐进胎壁实测。第三档翻不到底，保留频率反例。 [配套证据](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled/search/log22.jsonl)。P1 退回，跨模板待验证。
