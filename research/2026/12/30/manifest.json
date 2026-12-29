@@ -320,6 +320,12 @@
       "local": "research/2026/12/30/interrogate",
       "summary": "旧触发条件不成立，单列已提名未采用短式的探索试验",
       "release": false
+    },
+    "短式锁定": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-interrogate",
+      "local": "research/2026/12/30/interrogate",
+      "summary": "子集内层重拟合压缩到两项，三臂开发误差同时接近数值精度",
+      "release": false
     }
   }
 }
