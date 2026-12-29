@@ -441,6 +441,12 @@
         "local": "research/2026/12/30/abstain",
         "summary": "八组漂移均拒绝历史，无偏开发三胜五平，主动测点未稳定超越随机",
         "release": false
+      },
+      "返工否决": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-abstain",
+        "local": "research/2026/12/30/abstain",
+        "summary": "配对噪声复测仍有逐题退步，四组固定门禁全部否决",
+        "release": false
       }
     }
   },
