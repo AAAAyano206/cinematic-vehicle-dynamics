@@ -504,6 +504,14 @@
         "summary": "首轮旧投影归因已复核，双版修正仍未通过，拒绝推进",
         "release": false
       }
+    },
+    "frontier": {
+      "预登记": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-frontier",
+        "local": "research/2026/12/30/frontier",
+        "summary": "保护停滞后改用闭环扰动生成提案，锁定等预算与无测量诊断",
+        "release": false
+      }
     }
   },
   {
