@@ -370,6 +370,12 @@
       "local": "research/2026/12/30/retention",
       "summary": "独立核对峰值记忆及强对照，确认第二代回归，保留反例不晋级",
       "release": false
+    },
+    "复核补充": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-retention",
+      "local": "research/2026/12/30/retention",
+      "summary": "补存独立审查澄清稿，保持原判决与证据摘要",
+      "release": false
     }
   }
 }

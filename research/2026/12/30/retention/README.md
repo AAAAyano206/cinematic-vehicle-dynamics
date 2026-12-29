@@ -59,4 +59,6 @@ A0 设计实现和汇总，A1 [干预可辨识性](review/design.md)，A2 [表�
 
 [独立审查](review/verdict.md)覆盖第一轮，单项投影返工由程序复测。两轮均不晋级。
 
+[独立复核补充版](review/addendum.md) 澄清逐点绝对误差上界和三组固定对照，保留原登记判决摘要。
+
 [主仓完整依赖与历史](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-retention)。执行请使用主仓相对路径。
