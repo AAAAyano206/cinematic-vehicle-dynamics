@@ -265,6 +265,12 @@
         "local": "research/2026/12/30/switching",
         "summary": "锁定正压入卸载干预及三代残差搜索，检验延迟在自由闭环中的作用",
         "release": false
+      },
+      "方程冻结": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-switching",
+        "local": "research/2026/12/30/switching",
+        "summary": "正压入时也会失载反号，自动采用承力开关，三代开发候选冻结",
+        "release": false
       }
     }
   },
