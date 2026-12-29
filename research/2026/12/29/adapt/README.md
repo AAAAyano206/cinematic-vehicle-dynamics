@@ -8,4 +8,21 @@
 
 [候选封存](https://github.com/AAAAyano206/epic-scene-replication/commit/efe92908)之后接收[独立台架](holdout/physics.md)。[开发](results/development.json)在三个已知系统、两个批次、材料和频率四格中三代均为 0/24 严格通过，未触发数值限幅。停止本方法晋级，仅按预登记执行诊断。上一轮两套机制[回归复演](review/regression.txt)。七角色分工中 A0 集成与裁决，A1 独立编题，A2 奖励复核，A3 设计审计，A4 回归，A5 种子保管和独立验算，A6 登记。
 
+## 揭晓与判决
+
+[源锁](https://github.com/AAAAyano206/epic-scene-replication/commit/0c80ddad) → [预测锁](https://github.com/AAAAyano206/epic-scene-replication/commit/15c520f5) → [真值](results/truth.json) → [评分](results/scores.json) → [重放](review/replay.txt)。两批全新系统，iota 为排气气垫，zeta 为跳变屈曲与恢复。各 64 对材料配对，合计 512 工况，4800 和 9600 Hz 共 1024 行。预测统一 4800 Hz。各包均有再接触和窗内无再接触的对照。
+
+|末代|可测力响应|峰值误差 mm|综合事件误差|4800 Hz 漏报／误报|
+|---|---:|---:|---:|---:|
+|逐次学习|34/48|1.332369|0.050514|16／10|
+|纯距离|28/48|1.403389|0.049770|16／10|
+|随机|18/48|1.213187|0.052088|18／9|
+|无干预|无|1.353537|0.051799|16／10|
+
+[逐题复核](review/check.txt)与[严格格对照](review/contrast.md)显示，三代相对亲代严格通过 2、2、0 格。末代对纯距离、随机、同亲代切断、冻结与等预算清空分别严胜 0 格。相对清空反输 3 格。主动探测在所有四包都比纯距离和随机更经常激起力响应，仍未在任何一格同时实现相对这两项对照的双均值改善。停止复用最大力差作为唯一奖励。L4 未通过。
+
+[事后分析](review/bottleneck.txt)定位到第二批 zeta。每代六份提案相对距离和随机均改变，但三个策略三次决策均为 0，全部保留亲代，最终观测值没有变化。[响应重算](review/response.txt)依次给出有效次数、各轨迹力差均方根均值、减去静态力模型后的差分残差均方根均值，单位 N。静态模型逐臂排除了被探测轨迹，拟合子集不同，后两列只定位问题，不解释为已发现内部状态。未用事后分析改动部署。
+
+Python 3、NumPy、C++17。本轮开发 72.94 秒，解盲约 31.17 秒，重放约 22.68 秒，未计入推送。主仓根目录运行 python3 -B research/2026-12-29-adapt/run.py replay。旧版反馈与本轮测试按不同题面分报，跨模板待验证。
+
 [主仓完整依赖与历史](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-adapt)。执行请使用主仓相对路径。

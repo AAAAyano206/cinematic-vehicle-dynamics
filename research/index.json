@@ -136,6 +136,12 @@
         "local": "research/2026/12/29/adapt",
         "summary": "两批全部主动、随机、被动和切断分支预测锁定，尚未生成查询真值",
         "release": false
+      },
+      "双批揭晓": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-adapt",
+        "local": "research/2026/12/29/adapt",
+        "summary": "逐次学习获34/48个可测响应，末代相对距离与随机严格胜出均0格，未晋级",
+        "release": false
       }
     }
   }

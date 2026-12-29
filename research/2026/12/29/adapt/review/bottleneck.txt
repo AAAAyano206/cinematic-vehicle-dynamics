@@ -1,0 +1,32 @@
+iota distance mode cosine [0.9998 0.9917 0.9918]
+first candidate changes 6 decisions 1 1 deploy changes 1 obs changes 128
+second candidate changes 6 decisions 1 1 deploy changes 1 obs changes 128
+third candidate changes 6 decisions 4 5 deploy changes 2 obs changes 128
+iota random mode cosine [0.9997 0.9992 0.9994]
+first candidate changes 6 decisions 1 5 deploy changes 2 obs changes 128
+second candidate changes 6 decisions 1 9 deploy changes 3 obs changes 128
+third candidate changes 6 decisions 4 0 deploy changes 3 obs changes 128
+zeta distance mode cosine [0.9984 0.8635 0.8651]
+first candidate changes 6 decisions 4 15 deploy changes 4 obs changes 128
+second candidate changes 6 decisions 11 4 deploy changes 4 obs changes 128
+third candidate changes 6 decisions 4 4 deploy changes 4 obs changes 128
+zeta random mode cosine [0.9981 0.2081 0.2097]
+first candidate changes 6 decisions 4 4 deploy changes 1 obs changes 55
+second candidate changes 6 decisions 11 0 deploy changes 4 obs changes 128
+third candidate changes 6 decisions 4 3 deploy changes 4 obs changes 128
+iota distance mode cosine [0.9999 0.9938 0.9939]
+first candidate changes 6 decisions 3 3 deploy changes 2 obs changes 128
+second candidate changes 6 decisions 0 0 deploy changes 2 obs changes 128
+third candidate changes 6 decisions 0 0 deploy changes 2 obs changes 128
+iota random mode cosine [0.9997 0.9978 0.9981]
+first candidate changes 6 decisions 3 16 deploy changes 4 obs changes 128
+second candidate changes 6 decisions 0 19 deploy changes 4 obs changes 128
+third candidate changes 6 decisions 0 11 deploy changes 4 obs changes 128
+zeta distance mode cosine [0.9992 0.9728 0.9733]
+first candidate changes 6 decisions 0 0 deploy changes 0 obs changes 0
+second candidate changes 6 decisions 0 0 deploy changes 0 obs changes 0
+third candidate changes 6 decisions 0 0 deploy changes 0 obs changes 0
+zeta random mode cosine [0.9978 0.261  0.2632]
+first candidate changes 6 decisions 0 0 deploy changes 0 obs changes 0
+second candidate changes 6 decisions 0 0 deploy changes 0 obs changes 0
+third candidate changes 6 decisions 0 0 deploy changes 0 obs changes 0

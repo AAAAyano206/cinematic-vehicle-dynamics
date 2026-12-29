@@ -1,0 +1,12 @@
+iota active 7 273.821 17.798
+iota distance 5 173.05 8.102
+iota random 3 114.654 7.699
+zeta active 10 573.656 617.844
+zeta distance 8 306.339 195.051
+zeta random 6 206.249 81.755
+iota active 7 271.472 15.346
+iota distance 6 227.908 12.068
+iota random 3 106.428 8.481
+zeta active 10 648.349 535.456
+zeta distance 9 429.075 218.101
+zeta random 6 190.713 77.803
