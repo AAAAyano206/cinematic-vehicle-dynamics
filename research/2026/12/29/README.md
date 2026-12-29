@@ -5,3 +5,5 @@
 双车求解器产生 480 个采样时刻和接触记录。车顶塑性最大约 16 毫米，尚无同车实测标定。
 
 ![检视帧](eight.jpg)
+
+[绊轮几何复查](wheel_gap.py) · [主仓同刻画面与数值](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-refit/preflight)。先按主仓复跑说明取出实际胎面，固定轨迹比较原坐标与仅改轮轴纵坐标两种摆放。求解器和历史成片未改动。
