@@ -385,6 +385,12 @@
         "local": "research/2026/12/30/truststep",
         "summary": "冻结残差驱动打分式生长和无历史自适应强对照，附离面脉冲",
         "release": false
+      },
+      "打分式冻结": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-truststep",
+        "local": "research/2026/12/30/truststep",
+        "summary": "两次生成打分新项但开发赢家未变，主动与随机日程重合，冻结全枚举",
+        "release": false
       }
     }
   },
