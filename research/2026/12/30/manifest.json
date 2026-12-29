@@ -226,6 +226,12 @@
       "local": "research/2026/12/30/recall",
       "summary": "从历史差估计反作用并试算216项，新增延迟候选未通过开发筛选",
       "release": false
+    },
+    "回放": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-recall",
+      "local": "research/2026/12/30/recall",
+      "summary": "力差误差下降仍未学到接触记忆，固定回归53题退步；锁定独立扫描",
+      "release": false
     }
   }
 }
