@@ -54,6 +54,12 @@
       "local": "research/2026/12/30/separate",
       "summary": "训练零误收，跨机制却误收84条；预登记小样本主动辨识对照",
       "release": false
+    },
+    "主动观察": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-separate",
+      "local": "research/2026/12/30/separate",
+      "summary": "主动采样在剩余58点误收为零，固定查询仍有2条末速方向退步",
+      "release": false
     }
   }
 }
