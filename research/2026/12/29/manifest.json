@@ -125,6 +125,12 @@
       "local": "research/2026/12/29/probe",
       "summary": "两批全部主动、随机、被动和切断分支预测锁定，尚未生成查询真值",
       "release": false
+    },
+    "揭晓": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-probe",
+      "local": "research/2026/12/29/probe",
+      "summary": "主动策略仅1/48次激起可测正面力变化，随机17/48，方法改写未实现连续收益",
+      "release": false
     }
   }
 }

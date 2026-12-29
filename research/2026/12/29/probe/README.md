@@ -16,4 +16,20 @@ A0 负责实验定义与整合，A1 保管未知系统，A2 做可辨识性检�
 
 [最终开发](results/development.json)的三代主线限幅降到 0，关闭保护的末代有一条越界。三代仍然均为 0/24，主动末代综合损失 0.017945，被动 0.016571。该路线不具晋级资格，后续仅执行预登记的独立诊断。候选程序先在 fdfa2d1f 推送，之后才接收[独立台架](holdout/physics.md)。[代码锁](seal.json)及[随机承诺](commit.sha256)保留。
 
+## 第四轮　新系统双批诊断失败
+
+[程序与题源](https://github.com/AAAAyano206/epic-scene-replication/commit/bbad0537) → [锁定全部预测](https://github.com/AAAAyano206/epic-scene-replication/commit/4992d974) → [评分](results/scores.json) → [复演](review/replay.txt)。每系统两批，合计 256 对基础与单材料外推工况，每条用两档时钟评价。下表前两列平均全部 16 格，漏报误报仅按 4800 Hz 的 512 条计算，其中 317 条再接触。
+
+|方法|峰值平均绝对误差 mm|事件损失|漏报／误报|
+|---|---:|---:|---:|
+|共同起点|0.153618|0.069354|53／3|
+|主动末代|0.165471|0.057256|31／3|
+|随机末代|0.136173|0.044230|25／1|
+|被动末代|0.152565|0.067602|51／2|
+|同亲代切断|0.165471|0.057361|33／2|
+
+[逐格重算](review/check.txt)显示相对亲代三次严格通过 0、1、0 格。二三代相对切断严格胜出均为零。[仅关掉效用梯度](review/ablate.py)，同亲代四个批次的候选均改变，但第二代只有一组部署变化，第三代有两组。两代双向严格优势都为 0/16。[干预档案](results/ablation.json)仅作事后归因。程序实际生成投影组合与一至三次效用项，搜索与求导规则由外部作者实现，未证明开放式自主发明。
+
+[完整干预窗口重算](review/coverage.txt)发现 48 次主动探测只有 1 次在后续 384 步改变了正面力超过 0.000001 N，随机为 17 次。位置和速度仍可变化。这个诊断未预登记，不能用于重选盲题结果。[固定七系统](review/seven.txt)及[前六种机制](review/regression.txt)均精确重放。七系统最初误用 trial.py replay 报入口错误，改用 validation/replay.py 成功。Python 3.15、NumPy、C++17，单线程。新题预测及解盲耗时见相应 JSON，独立重放约 18 秒。主仓根目录执行 python3 research/2026-12-29-probe/run.py replay。所有结果限于合成物理系统。
+
 [主仓完整依赖与历史](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-probe)。执行请使用主仓相对路径。

@@ -1,0 +1,5 @@
+0 belt 30 116
+1 pillar 30 106
+2 belt 30 109
+3 pillar 30 101
+replay exact 8.091861625027377

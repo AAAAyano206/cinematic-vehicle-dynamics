@@ -1,0 +1,8 @@
+rho active steps 107 126 force response > 1e-6 N 0 of 12
+rho random steps 53 849 force response > 1e-6 N 4 of 12
+tau active steps 105 125 force response > 1e-6 N 0 of 12
+tau random steps 53 849 force response > 1e-6 N 4 of 12
+rho active steps 101 120 force response > 1e-6 N 0 of 12
+rho random steps 53 849 force response > 1e-6 N 4 of 12
+tau active steps 1 133 force response > 1e-6 N 1 of 12
+tau random steps 53 849 force response > 1e-6 N 5 of 12
