@@ -1,0 +1,55 @@
+{
+  "mode": "clean",
+  "stage": 9,
+  "driver": "NVIDIA GeForce RTX 5090",
+  "torch": "2.14.1+cu130",
+  "seconds": 12.522550462046638,
+  "view": 3,
+  "az": 91.0,
+  "height": 1.51,
+  "fill": 0.94,
+  "exposure": 0.00168,
+  "name": "replay",
+  "frames": 480,
+  "sha256": "5a7cb0200de8a56c7eff8758273466a549df1d9567a039651fd27fc31f8276a3",
+  "min_visible": [
+    1.0,
+    0.9968936186037628
+  ],
+  "min_visible_frame": [
+    0,
+    215
+  ],
+  "copper_min_px": 678,
+  "min_motion": 2.853431712962963,
+  "max_motion": 6.655596064814815,
+  "edge_px_max": 0.0,
+  "wheel_alignment": {
+    "a0": {
+      "samples": 480,
+      "median": 0.9479090301953055,
+      "p05": 0.9417589119117222
+    },
+    "a1": {
+      "samples": 480,
+      "median": 0.9475358518657493,
+      "p05": 0.940551976126329
+    },
+    "b0": {
+      "samples": 480,
+      "median": 0.9428936404093673,
+      "p05": 0.9289178979252829
+    },
+    "b1": {
+      "samples": 480,
+      "median": 0.9409732455655729,
+      "p05": 0.9302836622749823
+    }
+  },
+  "screen_gap": [
+    593.0,
+    -7.0,
+    215,
+    510.0
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "renewed": {
+    "camera_clip": [],
+    "ground": [],
+    "release": null,
+    "visible": 273,
+    "rerender": false
+  },
+  "joints": {
+    "camera_clip": [],
+    "ground": [],
+    "release": null,
+    "visible": 273,
+    "rerender": false
+  },
+  "release": {
+    "camera_clip": [],
+    "ground": [],
+    "release": 208,
+    "visible": 53,
+    "rerender": false
+  },
+  "repair": {
+    "camera_clip": [],
+    "ground": [],
+    "release": 208,
+    "visible": 74,
+    "rerender": false
+  }
+}
