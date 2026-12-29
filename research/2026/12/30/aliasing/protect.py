@@ -7,7 +7,7 @@ def trigger0():
                for cases0 in d['extra']['tests'].values() for t in cases0.values())
 
 def rewrite():
-    src0=inspect.getsource(observe.train)
+    src0=inspect.getsource(train)
     pattern="            winner=min([heads[arm] if arm=='reset' else start]+trials,key=cost.get)"
     assert src0.count(pattern)==1
     src0=src0.replace('    archive=',"    per={root:scores(roll(base,val)[0],truth)}\n    archive=")
@@ -17,9 +17,14 @@ def rewrite():
             winner=min([incumbent]+admissible,key=cost.get)
             diag.update(incumbent=incumbent,admissible=admissible,
                         regressions=[int((per[h]>per[incumbent]).any(1).sum()) for h in trials])''')
-    scope=dict(vars(observe),vote=vote0,propose=propose0)
+    scope=dict(train.__globals__,vote=vote0,propose=propose0)
     exec(src0,scope)
-    return scope['train'],src0
+    protected=scope['train']
+    plain_scope=dict(train.__globals__,vote=vote0,propose=propose0)
+    exec(inspect.getsource(train),plain_scope)
+    for f in (plain_scope['train'],protected):
+        assert f.__globals__['propose'] is propose0 and f.__globals__['vote'] is vote0
+    return plain_scope['train'],protected,src0
 
 def sensitivity(data):
     out=[]
@@ -40,13 +45,18 @@ if __name__=='__main__':
     data=read(DEST/'lock.json')['data']
     val=np.array(flight['validation'])
     truth=plant().trace(task,val,HZ)
-    fit,code=rewrite()
-    result={t+'-'+k:fit(d,k=='drift',val,truth)for t,d in data.items()for k in ('clean','drift')}
+    plain,fit,code=rewrite()
+    result={mode+'-'+t+'-'+k:fn(d,k=='drift',val,truth)for mode,fn in [('plain',plain),('guard',fit)]
+            for t,d in data.items()for k in ('clean','drift')}
+    for name,r in result.items():
+        assert all('minima' in a['diag'] for a in r[key]['runs'])
+        assert all(('admissible' in a['diag'])==name.startswith('guard') for a in r[key]['runs'])
     stats=sensitivity(data)
     write(DEST/'protect.json',dict(rows=result,source=code,sensitivity=stats,parent=sha(DEST/'lock.json'),
                                  code=sha(U/'protect.py'),seconds=time.monotonic()-start))
     print(read(DEST/'protect.json')['seconds'])
     for k,r in result.items():
+        if k.startswith('plain'):continue
         print(k,[(l['g'],len(l['diag']['admissible']),l['diag']['incumbent']!=l['winner'])for l in r[key]['runs']if l['arm']=='learn'])
     for t in ('24','88'):
         e=abs(np.array([s['results'][t]for s in stats])-5)
