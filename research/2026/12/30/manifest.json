@@ -182,6 +182,12 @@
       "local": "research/2026/12/30/tangent",
       "summary": "48组正交干预仅采纳一个局部方程，按原门槛进入固定回放",
       "release": false
+    },
+    "局部残差": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-tangent",
+      "local": "research/2026/12/30/tangent",
+      "summary": "固定查询仅改10题却损伤8题，锁定离面区间分层和旧项抵消对照",
+      "release": false
     }
   }
 }
