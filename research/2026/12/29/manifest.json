@@ -131,6 +131,12 @@
       "local": "research/2026/12/29/probe",
       "summary": "主动策略仅1/48次激起可测正面力变化，随机17/48，方法改写未实现连续收益",
       "release": false
+    },
+    "独立否决": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-probe",
+      "local": "research/2026/12/29/probe",
+      "summary": "新系统三代严格通过0、1、0格。逐次学习在已开题诊断中取得29/48次力响应，未获晋级",
+      "release": false
     }
   }
 }
