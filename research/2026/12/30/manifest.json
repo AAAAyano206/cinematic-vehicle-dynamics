@@ -156,6 +156,12 @@
       "local": "research/2026/12/30/contrast",
       "summary": "方向重拟合第二代与同亲代切断首次出现部署差异，冻结后验证方向",
       "release": false
+    },
+    "负迁移": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-contrast",
+      "local": "research/2026/12/30/contrast",
+      "summary": "历史首次改变部署，第二代比切断多损伤99题中的部分指标，29题纯获益",
+      "release": false
     }
   }
 }
