@@ -202,5 +202,13 @@
       "summary": "首代离面发散，末代相对冻结和随机严胜均为零；保留反例，不晋级",
       "release": false
     }
+  },
+  "counter": {
+    "预登记": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-counter",
+      "local": "research/2026/12/29/counter",
+      "summary": "十二系统闭环回归，自动寻找离面反例并按异常功生成改写",
+      "release": false
+    }
   }
 }
