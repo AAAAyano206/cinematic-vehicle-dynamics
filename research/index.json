@@ -170,6 +170,14 @@
         "summary": "历史改变第二代方程，相对切断29题纯获益、99题退步，保留原基线",
         "release": false
       }
+    },
+    "tangent": {
+      "预登记": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-tangent",
+        "local": "research/2026/12/30/tangent",
+        "summary": "分离位移与速度干预，锁定事件局部残差和逐题损害惩罚",
+        "release": false
+      }
     }
   },
   {
