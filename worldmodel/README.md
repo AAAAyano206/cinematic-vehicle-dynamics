@@ -1,5 +1,9 @@
 # 车辆世界模型 · 先看它在哪一帧算错
 
+**整车外壳绑定**　[上下屏](scan/coupled/normal.mp4) · [慢放](scan/coupled/slow.mp4) · [四屏失败对照](scan/counterexample/normal.mp4) · [慢放](scan/counterexample/slow.mp4) · [独立复核](eyes.md) · [三维绑定实现和 214 机位来源](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-world/scan)
+
+同一 3DRealCar 采集 2024_07_05_16_24_36 的外观经三维重建、形变、物理运动与分屏合成，见 [Apache 2.0](scan/LICENSE-2.0.txt)。物理参数未经该实车校准，车底没有扫描。上下屏分别为引擎和预测。四屏从左上开始逐行是引擎、第一批网络、加宽训练域、额外监督结局。未达生产条件。
+
 **第二批 · [全新工况与两个反例](second/README.md)**　[原速](second/fresh/normal.mp4) · [失败慢放](second/edge/slow.mp4)。区间外末态错判从 41 降到 17，区间内从 26 升到 32，拒绝替换。
 
 [有无路缘，原速](pair/normal.mp4) · [五倍慢放](pair/slow.mp4) · [最差外推，原速](stress/normal.mp4) · [失败慢放](stress/slow.mp4) · [网络对照，原速](compare/normal.mp4) · [五倍慢放](compare/slow.mp4)
