@@ -139,6 +139,12 @@
         "local": "research/2026/12/30/contrast",
         "summary": "锁定成对差分约束、同语法切断、清空和未见干预检查",
         "release": false
+      },
+      "方程冻结": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-contrast",
+        "local": "research/2026/12/30/contrast",
+        "summary": "两代各改变一项试算，最终部署仍与同亲代切断相同，锁定未见干预",
+        "release": false
       }
     }
   },
