@@ -68,6 +68,14 @@
         "summary": "跨机制误收84条，主动校准仍有2条末速反向，未通过连续收益门槛",
         "release": false
       }
+    },
+    "branching": {
+      "预登记": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-branching",
+        "local": "research/2026/12/30/branching",
+        "summary": "锁定事件级距离和同语法切断，验证研究记忆能否减少末速错误",
+        "release": false
+      }
     }
   },
   {
