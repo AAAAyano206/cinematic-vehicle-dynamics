@@ -1,0 +1,5 @@
+0 omega limits []
+1 sigma limits []
+2 omega limits []
+3 sigma limits []
+exact 9.744865999964532

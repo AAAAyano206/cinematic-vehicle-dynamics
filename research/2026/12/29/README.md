@@ -1,5 +1,7 @@
 # 车辆运动与接触 · 12 月 29 日
 
+[六系统接触事件研究](events/)　卸载、分离、回弹和再接触逐格核验。三种提案均未通过连续继承验证，不替换物理基线。
+
 [实测](summary.md) · [决策](decisions.md) · [接力](next.md) · [输入与版本](manifest.json) · [跨仓记录](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026/12/29)
 
 双车求解器产生 480 个采样时刻和接触记录。车顶塑性最大约 16 毫米，尚无同车实测标定。

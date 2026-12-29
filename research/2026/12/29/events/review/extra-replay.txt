@@ -1,0 +1,5 @@
+0 gamma limits [('raw', 6)]
+1 delta limits [('raw3', 2)]
+2 gamma limits []
+3 delta limits []
+exact 11.218835624982603

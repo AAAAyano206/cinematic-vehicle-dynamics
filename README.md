@@ -1,5 +1,7 @@
 # Cinematic Vehicle Dynamics
 
+[六系统接触事件研究](research/2026/12/29/events/)　卸载、分离、回弹和再接触逐格核验。三种提案均未通过连续继承验证，不替换物理基线。
+
 **第二批 · [全新工况与两个反例](worldmodel/second/README.md)**　[原速](worldmodel/second/fresh/normal.mp4) · [失败慢放](worldmodel/second/edge/slow.mp4)。区间外末态错判从 41 降到 17，区间内从 26 升到 32，拒绝替换。
 
 <!-- world29 -->
