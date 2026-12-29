@@ -220,6 +220,12 @@
       "local": "research/2026/12/30/recall",
       "summary": "从配对干预估计反作用系数，锁定接触记忆及无历史对照",
       "release": false
+    },
+    "方程冻结": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-recall",
+      "local": "research/2026/12/30/recall",
+      "summary": "从历史差估计反作用并试算216项，新增延迟候选未通过开发筛选",
+      "release": false
     }
   }
 }
