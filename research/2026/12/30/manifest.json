@@ -346,6 +346,12 @@
       "local": "research/2026/12/30/retention",
       "summary": "公开响应选中峰值台架，锁定三种表示、分层干预和三代等预算候选",
       "release": false
+    },
+    "回归否决": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-retention",
+      "local": "research/2026/12/30/retention",
+      "summary": "旧峰值跨离面后仍生效，末代对切断尚有一个探测点退步，登记跨基函数返工",
+      "release": false
     }
   }
 }
