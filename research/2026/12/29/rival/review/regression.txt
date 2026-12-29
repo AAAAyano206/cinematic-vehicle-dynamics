@@ -1,0 +1,38 @@
+逐次测量与主动干预封存回归
+
+结论　adapt、probe 两套均以退出码 0 返回 exact。8/8 批封存预测收据与真值逐值一致，共核对 268 条模型级预测收据和 2,048 条七列事件记录。
+每套各 512 条查询工况，真值分别在 4,800 和 9,600 Hz 读出。预测收据包含干预观测、搜索记录及 q/v/f 原始轨迹摘要。
+八批均未触发限幅。两套进程按 adapt、probe 顺序串行，总墙钟 39.924 秒。
+
+环境　Python 3.15.2，NumPy 2.5.5，Apple clang version 21.0.0 (clang-2100.5.3.3)，C++17。
+线程上限　OPENBLAS_NUM_THREADS、OMP_NUM_THREADS、MKL_NUM_THREADS、VECLIB_MAXIMUM_THREADS、BLIS_NUM_THREADS、NUMEXPR_NUM_THREADS 均设为 1。
+执行入口　分别在 research/2026-12-29-adapt 与 research/2026-12-29-probe 运行 python3 -B run.py replay。
+
+adapt　墙钟 21.866 秒，140 条模型级预测收据，1,024 条事件记录。
+  0 iota limits []
+  1 zeta limits []
+  2 iota limits []
+  3 zeta limits []
+  exact 21.800101583008654
+
+probe　墙钟 18.059 秒，128 条模型级预测收据，1,024 条事件记录。
+  0 rho limits []
+  1 tau limits []
+  2 rho limits []
+  3 tau limits []
+  exact 17.986808290996123
+
+核对范围　两个封存清单各 30 项，逐项核对源码摘要、预测锁和真值引用。复演前后共 102 个旧档与冻结依赖文件的 SHA-256 一致。
+评分文件仅核对哈希，封存重放在真值比对后退出。
+
+adapt SHA-256
+  seal.json        6a06507735ecb4e83890773c6f6eb37ede3b94b02f0a615cae42b70b135741ff
+  predictions.json 5bb0df54fb11fedbf72e6bacf5b0d85a8486d13f10b6834d1331522e8e210d1a
+  truth.json       36b62198324e6813e29b409122ff6a8518f47a6a08dd19c6a8fd75fb3f3b3153
+  scores.json      12d452b7cc5df2f98bd0141d688c5775c66072475605fc350381e3baf11ae6c2
+
+probe SHA-256
+  seal.json        95b071912c67a92e3343a738e4523f5df7e0e038fda9105ca4bcfe91d492f2e1
+  predictions.json 0cc8d87af8d318b1a2349286cab81bea17985d965d94577283169331cf3aeb90
+  truth.json       31a3221c06ba664938affd0023d681bdbbdbb494dbe045a2bb88b727b3b58327
+  scores.json      eafed3c6c4fcb7bf357cc9448baf94ad66fd49069bf4dca7a89cf5236ca28bf7

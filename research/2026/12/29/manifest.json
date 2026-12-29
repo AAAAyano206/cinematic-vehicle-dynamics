@@ -177,6 +177,12 @@
       "local": "research/2026/12/29/rival",
       "summary": "竞争力学模型分歧选点，自动生成并否决干预效用修正，先锁候选",
       "release": false
+    },
+    "独立封存": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-rival",
+      "local": "research/2026/12/29/rival",
+      "summary": "公开回归成功，竞争机制开发三代均0/24，冻结后仅诊断",
+      "release": false
     }
   }
 }

@@ -6,4 +6,8 @@
 
 七角色参与。A0 集成，A1 编制题源，A2 回退归因，A3 设计审计，A4 固定回归，A5 保管根及复算，A6 登记。CPU 数值模拟，未使用视频。算法结构和奖励由外部作者提供，具体生成的变量项与修正由程序决定。
 
+## 公开回归与诊断封存
+
+[第二批 zeta 回退归因](review/rejection.md) · [旧题重放](review/regression.txt) · [归因范围](review/audit.md)。[程序锁](https://github.com/AAAAyano206/epic-scene-replication/commit/c1053621)早于[题源与清单](seal.json)。[开发](results/development.json)三代均 0/24，主线无越界。末代事件均值 0.018203，弱于被动的 0.016571，未获晋级。只运行预定双批诊断。
+
 [主仓完整依赖与历史](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-rival)。执行请使用主仓相对路径。
