@@ -416,6 +416,14 @@
         "summary": "独立复核三代同轨，保留无历史强对照，拒绝晋级",
         "release": false
       }
+    },
+    "abstain": {
+      "预登记": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-abstain",
+        "local": "research/2026/12/30/abstain",
+        "summary": "冻结稀疏测点和主动脉冲，检验历史拒绝能否防止测量漂移造成负迁移",
+        "release": false
+      }
     }
   },
   {
