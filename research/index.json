@@ -303,6 +303,12 @@
         "local": "research/2026/12/30/interrogate",
         "summary": "冻结按分歧选干预及残差驱动表达式压缩，配平闭环预算",
         "release": false
+      },
+      "方程锁定": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-interrogate",
+        "local": "research/2026/12/30/interrogate",
+        "summary": "锁定48种干预中的最大分歧日程，三代等预算重拟合首代回退",
+        "release": false
       }
     }
   },
