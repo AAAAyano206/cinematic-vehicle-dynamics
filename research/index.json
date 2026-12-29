@@ -497,6 +497,12 @@
         "local": "research/2026/12/30/aliasing",
         "summary": "有界拟合已核实，无偏末代仍有45和48条退步，逐题保护导致停滞",
         "release": false
+      },
+      "独立否决": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-aliasing",
+        "local": "research/2026/12/30/aliasing",
+        "summary": "首轮旧投影归因已复核，双版修正仍未通过，拒绝推进",
+        "release": false
       }
     }
   },

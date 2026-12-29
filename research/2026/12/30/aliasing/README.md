@@ -68,4 +68,6 @@
 
 A0 设计、实现和归因修正，A1 [测量](review/design.md)，A2 [表示](review/space.md)，A3 [时钟](review/timing.md)，A4 [对照](review/control.md)，A5 [前轮复核](review/prior.md)，A6 [边界](review/source.md)。程序根据旧失败选择预编写的测点和搜索方法，按首轮失败触发保护逻辑。代理编写分支和修复模块绑定，不能归为自主发明。全程为合成标量系统，无视频、外部素材、真人验收或新增用户操作，跨模板待验证。
 
+[独立判决](review/verdict.md)确认首轮四条件主动臂在每档 40 条力误差上均改善，但其他指标仍有退步。复核范围为旧投影对照，双版修正结果由程序复测。
+
 [主仓完整依赖与历史](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-aliasing)。执行请使用主仓相对路径。
