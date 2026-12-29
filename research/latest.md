@@ -11,3 +11,5 @@
 [四秒摄影纠偏 · H3](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-reframe)　将 Spring 的 F184 前轮受力和 F309 顶载同输出对时。H3 的墩与胎投影相交在参考受力之后，禁止用画面重合替代力学验证。 [配套证据](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-reframe/gate/spring.json)。P1 退回，跨模板待验证。
 
 [四秒摄影纠偏 · Timing](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-reframe)　对照右前轮与四顶点投影和原始合力时钟。原运动仍有 520 mm 轮心偏差，最低支点只是估计，未证明各角载荷或接触位置。 [配套证据](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-reframe/gate/events.json)。P1 退回，跨模板待验证。
+
+[四秒轮端与顶载 · Joint](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled)　轮端与顶载耦合，四频倒扣承重位移 22.327–22.328 米。轮辋实体仍入墩，未标定材料。 [配套证据](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled/audit/solid.md)。P1 退回，跨模板待验证。

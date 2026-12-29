@@ -45,6 +45,13 @@
       "limitation": "原运动仍有 520 mm 轮心偏差，最低支点只是估计，未证明各角载荷或接触位置。",
       "evidence": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-reframe/gate/events.json",
       "release": false
+    },
+    "coupled_joint": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled",
+      "experiment": "轮端与顶载耦合，四频倒扣承重位移 22.327–22.328 米",
+      "limitation": "轮辋实体仍入墩，未标定材料。",
+      "evidence": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled/audit/solid.md",
+      "release": false
     }
   }
 ]
