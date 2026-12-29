@@ -23,6 +23,12 @@
         "local": "research/2026/12/30/onset",
         "summary": "固定探测限幅清零，事件严胜4格但新增5题方向错误，后两代无候选",
         "release": false
+      },
+      "延迟观察": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-onset",
+        "local": "research/2026/12/30/onset",
+        "summary": "候选改变但未胜切断，卸载力误差从40191降至5596牛，另两包全部回退",
+        "release": false
       }
     }
   },

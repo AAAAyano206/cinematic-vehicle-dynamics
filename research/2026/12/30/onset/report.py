@@ -1,5 +1,5 @@
 from learn import *
-rows=read(HERE/'results/onset.json')['rows']
+rows=read(HERE/'results'/('adaptive.json' if '--adaptive' in sys.argv else 'onset.json'))['rows']
 assert len(rows)==24
 print('# 固定开发回归\n\n父代指前一代实际部署。逐题退步按位置、速度、末速符号错误、比动能依次列出。清空每次从起点重试，报告截至该代最好部署。\n')
 print('|臂|相对|新提案数|限幅|增长比超8|最坏增长|轨迹变化包数|严格胜格|逐题退步|\n|---|---|---:|---:|---:|---:|---:|---:|---|')
