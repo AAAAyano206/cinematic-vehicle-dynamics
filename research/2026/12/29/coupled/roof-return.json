@@ -1,0 +1,86 @@
+[
+ {
+  "hz": 4800,
+  "all_arrays_equal_before_window": 339,
+  "first_pos_diff": 342,
+  "final_sep_m": 0.04477907355098335,
+  "max_sep_m": 0.11339936160894731,
+  "max_roll_diff_deg": 4.903925559907415,
+  "cushion": {
+   "yield_n": 13624.604129222103,
+   "max_set_mm": 93.83167085917226,
+   "slide_m": 22.10092191105838,
+   "plastic_work_j": 5187.8267410469925,
+   "total_vertical_impulse_ns": 17997.417533684606,
+   "peak_node_frame": 341,
+   "peak_node_n": 21135.60280781735,
+   "max_elastic_mm": 19.675753417651986
+  },
+  "elastic": {
+   "yield_n": 1000000000.0,
+   "max_set_mm": 0.0,
+   "slide_m": 0.0,
+   "plastic_work_j": 0.0,
+   "total_vertical_impulse_ns": 15626.556505989021,
+   "peak_node_frame": 343,
+   "peak_node_n": 31596.02447291248,
+   "max_elastic_mm": 37.58707292802283
+  }
+ },
+ {
+  "hz": 9600,
+  "all_arrays_equal_before_window": 339,
+  "first_pos_diff": 342,
+  "final_sep_m": 0.04480774503040239,
+  "max_sep_m": 0.11316112406388798,
+  "max_roll_diff_deg": 4.866209255310604,
+  "cushion": {
+   "yield_n": 13624.604129222103,
+   "max_set_mm": 93.78907519476336,
+   "slide_m": 22.100517283158734,
+   "plastic_work_j": 5191.236493538967,
+   "total_vertical_impulse_ns": 18011.337124439386,
+   "peak_node_frame": 341,
+   "peak_node_n": 21226.064538215473,
+   "max_elastic_mm": 19.686019327301757
+  },
+  "elastic": {
+   "yield_n": 1000000000.0,
+   "max_set_mm": 0.0,
+   "slide_m": 0.0,
+   "plastic_work_j": 0.0,
+   "total_vertical_impulse_ns": 15621.820314751752,
+   "peak_node_frame": 343,
+   "peak_node_n": 31625.368753520266,
+   "max_elastic_mm": 37.61010801928718
+  }
+ },
+ {
+  "hz": 19200,
+  "all_arrays_equal_before_window": 339,
+  "first_pos_diff": 342,
+  "final_sep_m": 0.044814109529199876,
+  "max_sep_m": 0.1130391766231052,
+  "max_roll_diff_deg": 4.846388046339228,
+  "cushion": {
+   "yield_n": 13624.604129222103,
+   "max_set_mm": 93.77564043825281,
+   "slide_m": 22.10078259323995,
+   "plastic_work_j": 5192.9796773220105,
+   "total_vertical_impulse_ns": 18018.96990892387,
+   "peak_node_frame": 341,
+   "peak_node_n": 21302.150636331447,
+   "max_elastic_mm": 19.690671969169003
+  },
+  "elastic": {
+   "yield_n": 1000000000.0,
+   "max_set_mm": 0.0,
+   "slide_m": 0.0,
+   "plastic_work_j": 0.0,
+   "total_vertical_impulse_ns": 15620.415731807312,
+   "peak_node_frame": 343,
+   "peak_node_n": 31638.727387441973,
+   "max_elastic_mm": 37.623501890825274
+  }
+ }
+]

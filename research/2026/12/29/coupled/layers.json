@@ -1,0 +1,318 @@
+{
+ "source": "0b4e50fb8087afcdb332d892fff0f04f564dfdbcba4a77e0b191b18614345d48",
+ "probe": "c87ed04b0b35a2454b8beb8ccd57fe82162a65188d0d3bcdb3c3a15e5fbd1692",
+ "cases": {
+  "cushion": {
+   "hz": 4800,
+   "identical": true,
+   "wheels": {
+    "A.FL": {
+     "road_min_m": 0.09777894583959945,
+     "near_curb_min_support_m": 0.005847386241413233,
+     "road_compliant_ns": 0.0,
+     "road_hard_ns": 0.0,
+     "curb_compliant_ns": 3562.804136743968,
+     "curb_hard_ns": 0.0,
+     "before_update_samples": 1722016
+    },
+    "A.FR": {
+     "road_min_m": 0.0999245623774514,
+     "near_curb_min_support_m": 0.009418003363083294,
+     "road_compliant_ns": 0.0,
+     "road_hard_ns": 0.0,
+     "curb_compliant_ns": 0.0,
+     "curb_hard_ns": 0.0,
+     "before_update_samples": 1722016
+    },
+    "A.RL": {
+     "road_min_m": 0.0971672639582267,
+     "near_curb_min_support_m": 0.3807191054057526,
+     "road_compliant_ns": 0.0,
+     "road_hard_ns": 0.0,
+     "curb_compliant_ns": 0.0,
+     "curb_hard_ns": 0.0,
+     "before_update_samples": 1722016
+    },
+    "A.RR": {
+     "road_min_m": 0.00015000000827444793,
+     "near_curb_min_support_m": 0.00028417941457181684,
+     "road_compliant_ns": 192.90515581171059,
+     "road_hard_ns": 58.58847926791623,
+     "curb_compliant_ns": 5073.343209611159,
+     "curb_hard_ns": 0.0,
+     "before_update_samples": 1722016
+    },
+    "B.FL": {
+     "road_min_m": 0.08313194220912429,
+     "near_curb_min_support_m": null,
+     "road_compliant_ns": 0.0,
+     "road_hard_ns": 0.0,
+     "curb_compliant_ns": 0.0,
+     "curb_hard_ns": 0.0,
+     "before_update_samples": 1722016
+    },
+    "B.FR": {
+     "road_min_m": 0.0992449009194156,
+     "near_curb_min_support_m": 0.6702895059697838,
+     "road_compliant_ns": 0.0,
+     "road_hard_ns": 0.0,
+     "curb_compliant_ns": 0.0,
+     "curb_hard_ns": 0.0,
+     "before_update_samples": 1722016
+    },
+    "B.RL": {
+     "road_min_m": 0.08618523226137723,
+     "near_curb_min_support_m": null,
+     "road_compliant_ns": 0.0,
+     "road_hard_ns": 0.0,
+     "curb_compliant_ns": 0.0,
+     "curb_hard_ns": 0.0,
+     "before_update_samples": 1722016
+    },
+    "B.RR": {
+     "road_min_m": 0.09692525698940996,
+     "near_curb_min_support_m": 0.7146984270292691,
+     "road_compliant_ns": 0.0,
+     "road_hard_ns": 0.0,
+     "curb_compliant_ns": 0.0,
+     "curb_hard_ns": 0.0,
+     "before_update_samples": 1722016
+    }
+   }
+  },
+  "cushionx2": {
+   "hz": 9600,
+   "identical": true,
+   "wheels": {
+    "A.FL": {
+     "road_min_m": 0.0977788401159155,
+     "near_curb_min_support_m": 0.00584708761014241,
+     "road_compliant_ns": 0.0,
+     "road_hard_ns": 0.0,
+     "curb_compliant_ns": 3563.2184564204954,
+     "curb_hard_ns": 0.0,
+     "before_update_samples": 3444032
+    },
+    "A.FR": {
+     "road_min_m": 0.09992456345088141,
+     "near_curb_min_support_m": 0.009413987470952678,
+     "road_compliant_ns": 0.0,
+     "road_hard_ns": 0.0,
+     "curb_compliant_ns": 0.0,
+     "curb_hard_ns": 0.0,
+     "before_update_samples": 3444032
+    },
+    "A.RL": {
+     "road_min_m": 0.09716726157619515,
+     "near_curb_min_support_m": 0.3807549370029406,
+     "road_compliant_ns": 0.0,
+     "road_hard_ns": 0.0,
+     "curb_compliant_ns": 0.0,
+     "curb_hard_ns": 0.0,
+     "before_update_samples": 3444032
+    },
+    "A.RR": {
+     "road_min_m": 0.0001500000020689951,
+     "near_curb_min_support_m": 0.00028366574742477724,
+     "road_compliant_ns": 192.83332387840343,
+     "road_hard_ns": 58.706726581074605,
+     "curb_compliant_ns": 5074.661737184485,
+     "curb_hard_ns": 0.0,
+     "before_update_samples": 3444032
+    },
+    "B.FL": {
+     "road_min_m": 0.08313065255880323,
+     "near_curb_min_support_m": null,
+     "road_compliant_ns": 0.0,
+     "road_hard_ns": 0.0,
+     "curb_compliant_ns": 0.0,
+     "curb_hard_ns": 0.0,
+     "before_update_samples": 3444032
+    },
+    "B.FR": {
+     "road_min_m": 0.09924487287703398,
+     "near_curb_min_support_m": 0.6702931209650984,
+     "road_compliant_ns": 0.0,
+     "road_hard_ns": 0.0,
+     "curb_compliant_ns": 0.0,
+     "curb_hard_ns": 0.0,
+     "before_update_samples": 3444032
+    },
+    "B.RL": {
+     "road_min_m": 0.08618371618289886,
+     "near_curb_min_support_m": null,
+     "road_compliant_ns": 0.0,
+     "road_hard_ns": 0.0,
+     "curb_compliant_ns": 0.0,
+     "curb_hard_ns": 0.0,
+     "before_update_samples": 3444032
+    },
+    "B.RR": {
+     "road_min_m": 0.09692523137734993,
+     "near_curb_min_support_m": 0.7147072240140133,
+     "road_compliant_ns": 0.0,
+     "road_hard_ns": 0.0,
+     "curb_compliant_ns": 0.0,
+     "curb_hard_ns": 0.0,
+     "before_update_samples": 3444032
+    }
+   }
+  },
+  "cushionx4": {
+   "hz": 19200,
+   "identical": true,
+   "wheels": {
+    "A.FL": {
+     "road_min_m": 0.0977789601846398,
+     "near_curb_min_support_m": 0.00584696027521403,
+     "road_compliant_ns": 0.0,
+     "road_hard_ns": 0.0,
+     "curb_compliant_ns": 3563.429257603639,
+     "curb_hard_ns": 0.0,
+     "before_update_samples": 6888064
+    },
+    "A.FR": {
+     "road_min_m": 0.09992456462077073,
+     "near_curb_min_support_m": 0.009411435060231899,
+     "road_compliant_ns": 0.0,
+     "road_hard_ns": 0.0,
+     "curb_compliant_ns": 0.0,
+     "curb_hard_ns": 0.0,
+     "before_update_samples": 6888064
+    },
+    "A.RL": {
+     "road_min_m": 0.09716732781038467,
+     "near_curb_min_support_m": 0.3807510144922084,
+     "road_compliant_ns": 0.0,
+     "road_hard_ns": 0.0,
+     "curb_compliant_ns": 0.0,
+     "curb_hard_ns": 0.0,
+     "before_update_samples": 6888064
+    },
+    "A.RR": {
+     "road_min_m": 0.0001500000005172919,
+     "near_curb_min_support_m": 0.0002833278787501836,
+     "road_compliant_ns": 192.80612869200547,
+     "road_hard_ns": 58.755035888809076,
+     "curb_compliant_ns": 5074.614417338989,
+     "curb_hard_ns": 0.0,
+     "before_update_samples": 6888064
+    },
+    "B.FL": {
+     "road_min_m": 0.08312993181895961,
+     "near_curb_min_support_m": null,
+     "road_compliant_ns": 0.0,
+     "road_hard_ns": 0.0,
+     "curb_compliant_ns": 0.0,
+     "curb_hard_ns": 0.0,
+     "before_update_samples": 6888064
+    },
+    "B.FR": {
+     "road_min_m": 0.0992448594686518,
+     "near_curb_min_support_m": 0.6702954444007574,
+     "road_compliant_ns": 0.0,
+     "road_hard_ns": 0.0,
+     "curb_compliant_ns": 0.0,
+     "curb_hard_ns": 0.0,
+     "before_update_samples": 6888064
+    },
+    "B.RL": {
+     "road_min_m": 0.08618377411570002,
+     "near_curb_min_support_m": null,
+     "road_compliant_ns": 0.0,
+     "road_hard_ns": 0.0,
+     "curb_compliant_ns": 0.0,
+     "curb_hard_ns": 0.0,
+     "before_update_samples": 6888064
+    },
+    "B.RR": {
+     "road_min_m": 0.09692521945944735,
+     "near_curb_min_support_m": 0.7147133227560625,
+     "road_compliant_ns": 0.0,
+     "road_hard_ns": 0.0,
+     "curb_compliant_ns": 0.0,
+     "curb_hard_ns": 0.0,
+     "before_update_samples": 6888064
+    }
+   }
+  },
+  "cushionx8": {
+   "hz": 38400,
+   "identical": true,
+   "wheels": {
+    "A.FL": {
+     "road_min_m": 0.09777893281057778,
+     "near_curb_min_support_m": 0.00584688590489435,
+     "road_compliant_ns": 0.0,
+     "road_hard_ns": 0.0,
+     "curb_compliant_ns": 3563.532683587827,
+     "curb_hard_ns": 0.0,
+     "before_update_samples": 13776128
+    },
+    "A.FR": {
+     "road_min_m": 0.09992456488915144,
+     "near_curb_min_support_m": 0.009410445296714087,
+     "road_compliant_ns": 0.0,
+     "road_hard_ns": 0.0,
+     "curb_compliant_ns": 0.0,
+     "curb_hard_ns": 0.0,
+     "before_update_samples": 13776128
+    },
+    "A.RL": {
+     "road_min_m": 0.09716732597053632,
+     "near_curb_min_support_m": 0.3807543903614352,
+     "road_compliant_ns": 0.0,
+     "road_hard_ns": 0.0,
+     "curb_compliant_ns": 0.0,
+     "curb_hard_ns": 0.0,
+     "before_update_samples": 13776128
+    },
+    "A.RR": {
+     "road_min_m": 0.00015000000012937997,
+     "near_curb_min_support_m": 0.00028289564443184645,
+     "road_compliant_ns": 192.76871532946754,
+     "road_hard_ns": 58.80023798102141,
+     "curb_compliant_ns": 5075.007961764315,
+     "curb_hard_ns": 0.0,
+     "before_update_samples": 13776128
+    },
+    "B.FL": {
+     "road_min_m": 0.08312964989715951,
+     "near_curb_min_support_m": null,
+     "road_compliant_ns": 0.0,
+     "road_hard_ns": 0.0,
+     "curb_compliant_ns": 0.0,
+     "curb_hard_ns": 0.0,
+     "before_update_samples": 13776128
+    },
+    "B.FR": {
+     "road_min_m": 0.09924485236516375,
+     "near_curb_min_support_m": 0.6702966590513881,
+     "road_compliant_ns": 0.0,
+     "road_hard_ns": 0.0,
+     "curb_compliant_ns": 0.0,
+     "curb_hard_ns": 0.0,
+     "before_update_samples": 13776128
+    },
+    "B.RL": {
+     "road_min_m": 0.0861835174266064,
+     "near_curb_min_support_m": null,
+     "road_compliant_ns": 0.0,
+     "road_hard_ns": 0.0,
+     "curb_compliant_ns": 0.0,
+     "curb_hard_ns": 0.0,
+     "before_update_samples": 13776128
+    },
+    "B.RR": {
+     "road_min_m": 0.09692521367562029,
+     "near_curb_min_support_m": 0.7147150564280098,
+     "road_compliant_ns": 0.0,
+     "road_hard_ns": 0.0,
+     "curb_compliant_ns": 0.0,
+     "curb_hard_ns": 0.0,
+     "before_update_samples": 13776128
+    }
+   }
+  }
+ }
+}

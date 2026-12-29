@@ -80,5 +80,12 @@
     "limitation": "第三档翻不到底，保留频率反例。",
     "evidence": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled/search/log22.jsonl",
     "release": false
+  },
+  "coupled_load": {
+    "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled",
+    "experiment": "轮辋硬限位冲量分层与车顶屈服反事实测试",
+    "limitation": "Cushion 倒扣承重 22.10 米，顶框重叠约 38 毫米。",
+    "evidence": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled/evidence/roof-return.json",
+    "release": false
   }
 }

@@ -17,3 +17,5 @@
 [四秒轮端与顶载 · Joint](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled)　轮端与顶载耦合，四频倒扣承重位移 22.327–22.328 米。轮辋实体仍入墩，未标定材料。 [配套证据](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled/audit/solid.md)。P1 退回，跨模板待验证。
 
 [四秒轮端与顶载 · Field](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled)　硬限位与渐进胎壁实测。第三档翻不到底，保留频率反例。 [配套证据](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled/search/log22.jsonl)。P1 退回，跨模板待验证。
+
+[四秒轮端与顶载 · Load](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled)　轮辋硬限位冲量分层与车顶屈服反事实测试。Cushion 倒扣承重 22.10 米，顶框重叠约 38 毫米。 [配套证据](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled/evidence/roof-return.json)。P1 退回，跨模板待验证。
