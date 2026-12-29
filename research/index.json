@@ -200,6 +200,12 @@
         "local": "research/2026/12/29/counter",
         "summary": "低激励能查出离面失稳，全域删项新增56题末速度方向错误，冻结局部作用域对照",
         "release": false
+      },
+      "局部改写": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-counter",
+        "local": "research/2026/12/29/counter",
+        "summary": "公开回归3072题中仅3题改善，第三代输给同亲代切断，96格无严格收益",
+        "release": false
       }
     }
   }

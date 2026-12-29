@@ -48,7 +48,7 @@ def propose(model,a,row,x):
             if work>0:ranking.append((float(work),stage,k))
     return sorted(ranking,reverse=True)[:3]
 
-def research(j,base,xval,yval):
+def research(j,base,xval,yval,edit=None):
     # No access to evaluation coordinates, labels or task names.
     def loss(m):
         a,bad,_=rollout(m,xval)
@@ -63,11 +63,13 @@ def research(j,base,xval,yval):
             for work,stage,term in propose(parent,a,k,x[k]):
                 for factor in (0.,.5):
                     child=copy.deepcopy(parent)
-                    child[stage]['weights'][term][0]*=factor
+                    if edit is None:child[stage]['weights'][term][0]*=factor
+                    else:bound=edit(child,stage,term,factor,xval)
                     _,rate,clips=test(child,x)
                     score=loss(child)
                     info=dict(stage=stage,term=term,expr=parent[stage]['terms'][term],work=work,
                               factor=factor,loss=score,peak=float(rate.max()),clipped=clips)
+                    if edit is not None:info['threshold_mps']=10*bound
                     candidates.append(info)
                     if clips<=bad and rate.max()<r[k] and score<=before and (score,rate.max())<best[:2]:
                         best=(score,float(rate.max()),child,len(candidates)-1)
@@ -92,12 +94,12 @@ def research(j,base,xval,yval):
         models['reset'+str(g)]=models[k]
     return models,logs
 
-def main():
+def main(edit=None):
     output=[]
     for j,(row,x,q,trace,y)in enumerate(cases()):
         base=program(row,'first')
         val=x[3::4]
-        models,logs=research(j,base,val,readout(trace(row['task'],val,4800),4800))
+        models,logs=research(j,base,val,readout(trace(row['task'],val,4800),4800),edit)
         ref=trace(row['task'],q,4800)
         assessed={};names={}
         for k,m in dict(start=base,**models).items():
