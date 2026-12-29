@@ -69,7 +69,8 @@ def summarize(rows):
     line('start','start')
     for g in (1,2,3):
         for b in ('prior' if g==1 else 'learn'+str(g-1),'cut'+str(g),'reset'+str(g)):line('learn'+str(g),b)
-    for b in ('prior','reset','instant'):line('learn3',b)
+    for b in ('prior','reset','instant'):
+        if b in rows[int(key)]['arms']:line('learn3',b)
 
 if __name__=='__main__':
     start=time.monotonic()

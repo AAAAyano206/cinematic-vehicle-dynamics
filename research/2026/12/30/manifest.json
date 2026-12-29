@@ -358,6 +358,12 @@
       "local": "research/2026/12/30/retention",
       "summary": "跨函数族投影可修正单项频率，但继承步幅在第二代再次过冲",
       "release": false
+    },
+    "返工复测": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-retention",
+      "local": "research/2026/12/30/retention",
+      "summary": "投影返工第三代无回归，第二代相对切断128条均退步，不得跨代晋级",
+      "release": false
     }
   }
 }
