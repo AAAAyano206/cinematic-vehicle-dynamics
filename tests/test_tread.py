@@ -64,3 +64,20 @@ class TreadTests(unittest.TestCase):
         a=tread_world(np.zeros(6),False)
         b=tread_world(np.zeros(6),False,offset)
         np.testing.assert_allclose(b-a,np.broadcast_to(offset[:,None],a.shape),atol=1e-10)
+
+    def test_actual_motion_enters_reaction(self):
+        from cinematic_vehicle_dynamics.upright import Upright
+        curb = r.Curb()
+        for limit in (3., 12.):
+            env = Upright(curb, r.curb_geometry(curb), scale=.248, patch=True, dt=1./4800, limit=limit)
+            env.supports(np.zeros(3),np.eye(3))
+            env.patch_gap[:] = -.052
+            force, n, gap = env.reaction(HUB, -5*env.normals[0]+0*HUB)
+            rate = -5+(env.relative*n).sum(-1)
+            expected = np.maximum(0., -env.k*(gap+rate/4800.)-curb.damping*rate)
+            np.testing.assert_allclose(force, expected)
+            self.assertLessEqual(np.linalg.norm(env.offset,axis=1).max(),limit/4800.+1.e-10)
+            if limit == 3.:
+                restricted = force
+            else:
+                self.assertTrue((force < restricted).all())

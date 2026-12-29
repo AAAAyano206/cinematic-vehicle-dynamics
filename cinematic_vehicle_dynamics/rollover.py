@@ -144,7 +144,7 @@ def summarize(track, structure, ledger):
     }
 
 
-def integrate(source, case, substeps=1, handoff=HANDOFF, roof_damping=15000.0, tread_scale=0., patch=False, yield_n=0., mounts=None, series=False, block=None, block_mass=0., mount_speed=0.):
+def integrate(source, case, substeps=1, handoff=HANDOFF, roof_damping=15000.0, tread_scale=0., patch=False, yield_n=0., mounts=None, series=False, block=None, block_mass=0., mount_speed=0., coupled=False):
     result = source["a"].copy()
     count = len(result)
     structure = np.column_stack((source["structure"], np.zeros((count, 12))))
@@ -176,6 +176,10 @@ def integrate(source, case, substeps=1, handoff=HANDOFF, roof_damping=15000.0, t
         surface = Envelope(case_curb, curb_geometry(case_curb) if case_curb else None, tread_scale, patch=patch, yield_n=yield_n, series=series)
     roof_set = np.zeros(len(ROOF))
     dt = 1 / (RATE * substeps)
+    if coupled:
+        from .upright import Upright
+        surface = Upright(case_curb, curb_geometry(case_curb) if case_curb else None,
+                          tread_scale, patch=True, dt=dt, limit=mount_speed)
     if surface:
         surface.max_step = dt*mount_speed
     ledger = np.zeros(3)
@@ -244,7 +248,7 @@ def integrate(source, case, substeps=1, handoff=HANDOFF, roof_damping=15000.0, t
             trip_load, directions = np.zeros(4), np.zeros((4, 3))
         trip_force = trip_load[:, None] * directions
 
-        if mount_speed:
+        if mount_speed and not coupled:
             # Include only transverse arm correction: along-normal compression
             # has identically zero moment about the contact normal.
             arms[16:] += surface.offset @ orientation.T

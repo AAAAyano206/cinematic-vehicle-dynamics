@@ -32,6 +32,7 @@ class Config:
     series: bool = False
     edge: bool = False
     split: bool = False
+    coupled: bool = False
     mount_speed: float = 0.
     curb_angle: float = roll.Curb.angle
     curb_offset: float = 0.
@@ -41,10 +42,12 @@ class Config:
     def __post_init__(self):
         if type(self.substeps) is not int or self.substeps not in (4, 8, 16, 32):
             raise ValueError("substeps must be 4, 8, 16 or 32")
-        if not all(type(x) is bool for x in (self.curb, self.elastic_feedback, self.patch, self.series, self.edge, self.split)):
+        if not all(type(x) is bool for x in (self.curb, self.elastic_feedback, self.patch, self.series, self.edge, self.split, self.coupled)):
             raise ValueError("curb and elastic_feedback must be boolean")
         if self.block_mass_kg and (not self.edge or not self.curb or not 300 <= self.block_mass_kg <= 20000):
             raise ValueError("mobile curb requires an edge tire and a positive effective mass")
+        if self.coupled and not self.mount_speed:
+            raise ValueError("coupled contact needs a speed bound")
         if self.mount_speed and (not self.split or not 1 <= self.mount_speed <= 30):
             raise ValueError("mount_speed requires the split model and a finite bound")
         if self.split and (self.edge or not self.series):
@@ -130,7 +133,7 @@ def simulate(config=Config()):
     a, d, ledger = roll.integrate(
         source, case, substeps=config.substeps, roof_damping=config.roof_damping,
         tread_scale=config.tread_scale, patch=config.patch,
-        mount_speed=config.mount_speed, block=block, block_mass=config.block_mass_kg,
+        coupled=config.coupled, mount_speed=config.mount_speed, block=block, block_mass=config.block_mass_kg,
         yield_n=config.mount_yield_n, mounts=mounts, series="split" if config.split else "edge" if config.edge else config.series,
     )
     # Refine the corner names from positions, in the body frame (+Y is left).
