@@ -282,6 +282,12 @@
       "local": "research/2026/12/30/switching",
       "summary": "单次反向脉冲未提高辨识能力，锁定等时长双脉冲及局部回声误差",
       "release": false
+    },
+    "双脉冲": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-switching",
+      "local": "research/2026/12/30/switching",
+      "summary": "双脉冲显露承力开关差异，两档各30条局部获益，连续继承仍未过关",
+      "release": false
     }
   }
 }
