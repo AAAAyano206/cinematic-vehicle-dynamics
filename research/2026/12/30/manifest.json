@@ -276,6 +276,12 @@
       "local": "research/2026/12/30/switching",
       "summary": "第21包末代128题全部改善但代际回归未过，冻结自然卸载脉冲验证",
       "release": false
+    },
+    "单脉冲否决": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-switching",
+      "local": "research/2026/12/30/switching",
+      "summary": "单次反向脉冲未提高辨识能力，锁定等时长双脉冲及局部回声误差",
+      "release": false
     }
   }
 }
