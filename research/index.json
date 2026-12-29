@@ -119,6 +119,12 @@
         "local": "research/2026/12/30/flight",
         "summary": "告警减少但94题退步，发现初始步混淆，锁定只修正首步的配对重放",
         "release": false
+      },
+      "首步复算": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-flight",
+        "local": "research/2026/12/30/flight",
+        "summary": "保留接触前缀后受损查询从94降至70，响应幅值改善但方向误判增加",
+        "release": false
       }
     }
   },
