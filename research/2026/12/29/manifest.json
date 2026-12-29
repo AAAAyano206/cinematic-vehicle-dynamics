@@ -107,6 +107,12 @@
       "local": "research/2026/12/29/probe",
       "summary": "主动测量未胜被动，周期驱动发生一次限幅，保留失败",
       "release": false
+    },
+    "断点复核": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-probe",
+      "local": "research/2026/12/29/probe",
+      "summary": "时间断点单变量修复仍限幅，记录新效用规则与边界门，先锁定算法",
+      "release": false
     }
   }
 }

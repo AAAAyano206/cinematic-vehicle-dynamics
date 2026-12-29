@@ -52,6 +52,11 @@ def research(x,s,modes,short=False):
         k=digest(p)
         if k not in cache:cache[k]=invent.evaluate(p,xt,truth)
         return cache[k]
+    def stable(program):
+        # Synthetic coordinate boundary checks use no labels or query inputs.
+        corner=np.array([[a,b,e]for a in (.68,1.,1.32)for b in (.68,1.,1.32)
+                         for e in (.1,.33,.65,.97)])
+        return rollout(program,corner)[1]==0
     def accept(a,b):
         return bool(not a['bad'] and a['loss']<b['loss'] and
          (b['bad'] or (a['tail']<=b['tail'] and np.all(np.array(a['miss'])<=b['miss'])
@@ -65,7 +70,7 @@ def research(x,s,modes,short=False):
         # Infer time scale by identifying how long each residual keeps its sign.
         order=np.lexsort((k,i));ii=i[order];kk=k[order]
         z=err[order,np.argmax(np.std(err,0))]
-        breaks=np.r_[0,np.flatnonzero((np.diff(ii)!=0)|(np.diff(np.sign(z))!=0))+1,len(i)]
+        breaks=np.r_[0,np.flatnonzero((np.diff(ii)!=0)|(np.diff(kk)!=1)|(np.diff(np.sign(z))!=0))+1,len(i)]
         span=kk[breaks[1:]-1]-kk[breaks[:-1]]+1
         tau=float(max(2,np.average(span,weights=span)))
         # Estimate which causal lag, source and gate predict the unexplained force.
@@ -103,7 +108,11 @@ def research(x,s,modes,short=False):
                 w=basis[direction]
                 rate=float(np.sqrt(rate*(1-modes[direction]['pole'])))
                 if rule:
-                    w=w+np.array(rule['projection'])*rule['ratio']
+                    correction=np.zeros_like(w)
+                    for keys,c in rule['derived']:
+                        for u,key in enumerate(keys):
+                            correction[key]+=c*np.prod([w[d]for v,d in enumerate(keys)if v!=u])
+                    w=w+np.array(rule['projection'])*rule['ratio']+correction
                     w=w/(np.linalg.norm(w)+1e-9)
             reg=prefix+[(source,rate,gate,tuple(w.tolist()))]
             new,_=design(j,reg)
@@ -114,6 +123,28 @@ def research(x,s,modes,short=False):
             result.append(dict(memory=reg,mod=mods,input=source,width=float(width),gate=gate,
                                scale=tau,strength=strength))
         return result
+    def synthesize(pool,tests,old,fields):
+        # Learn a sparse utility expression from executed trials. Its derivative
+        # becomes a new input transform. No derivative of query loss is used.
+        W=np.array([r['memory'][-1][-1]for r in pool])
+        y=np.array([min((old['mean'][k]-t['score']['mean'][k])/(old['mean'][k]+1.e-7)
+                        for k in fields) for t in tests])
+        err=np.clip(y,-1,1);err-=err.mean()
+        terms={(j,):W[:,j]for j in range(3)}
+        code=[]
+        for step in range(3):
+            if np.linalg.norm(err)<1.e-8:break
+            def utility(key):
+                v=terms[key]-terms[key].mean()
+                return abs(v@err)/(np.linalg.norm(v)+1.e-6)
+            key=max(terms,key=utility)
+            v=terms[key]-terms[key].mean()
+            weight=float(v@err/(v@v+1.e-3))
+            code.append((key,weight))
+            err-=weight*v
+            for j in range(3):terms[tuple(sorted(key+(j,)))]=terms[key]*W[:,j]
+        return code
+
     def cycle(parent,commands,g,mode):
         old=score(parent)
         cut=mode.startswith('cut')
@@ -140,6 +171,13 @@ def research(x,s,modes,short=False):
         win=min([o for o in choices if o[3]]or[(0,old,parent,True)],key=lambda t:t[1]['loss'])
         # Induce a new proposal policy linking successful registers in DIFFERENT phases.
         # Only physical support errors can change direction, time scale and gate.
+        rejected=[]
+        for option in sorted([o for o in choices if o[3]],key=lambda t:t[1]['loss']):
+            if stable(option[2]):
+                win=option
+                break
+            rejected.append(option[0])
+        else:win=(0,old,parent,True)
         editor=[]
         for j,rules in enumerate(pool):
             ops=[]
@@ -153,9 +191,9 @@ def research(x,s,modes,short=False):
                     i,other=max(sources,key=lambda x:x[1]['strength'] if x[0]!=j else -1)
                     ops.append(dict(input=other['input']%9,gate=rule['gate'],width=rule['width'],
                          ratio=float(np.clip(np.sqrt(other['scale']/rule['scale']),.25,4)),
-                         projection=other["memory"][-1][-1],donor=i,source_slot=a,quality=float(quality(t))))
+                         derived=synthesize(rules,tests,old,fields),projection=other["memory"][-1][-1],donor=i,source_slot=a,quality=float(quality(t))))
             editor.append(ops)
-        return dict(result=win[1],guarded=win[2],decision=win[0],prior=old,trials=tests,pool=pool,
+        return dict(result=win[1],guarded=win[2],decision=win[0],corner_rejections=rejected,prior=old,trials=tests,pool=pool,
                 interventions=[(o[0],o[1],o[3])for o in choices],editor=commands,
                 raw=best['program'],rewritten=editor)
     empty=[[]for _ in base]
