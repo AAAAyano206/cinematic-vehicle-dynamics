@@ -510,6 +510,12 @@
       "local": "research/2026/12/30/frontier",
       "summary": "保护停滞后改用闭环扰动生成提案，锁定等预算与无测量诊断",
       "release": false
+    },
+    "扰动冻结": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-frontier",
+      "local": "research/2026/12/30/frontier",
+      "summary": "开发轨迹扰动改写提案，主线仍仅一次替换，冻结同父直接校正对照",
+      "release": false
     }
   }
 }
