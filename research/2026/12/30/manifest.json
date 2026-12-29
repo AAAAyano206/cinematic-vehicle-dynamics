@@ -80,6 +80,12 @@
       "local": "research/2026/12/30/branching",
       "summary": "三代事件距离及同语法切断已冻结，主动抽样在一包前八点没有正例",
       "release": false
+    },
+    "事件距离": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-branching",
+      "local": "research/2026/12/30/branching",
+      "summary": "末速符号保护保住2格严格收益但漏收16条，锁定32条随机路径复核",
+      "release": false
     }
   }
 }
