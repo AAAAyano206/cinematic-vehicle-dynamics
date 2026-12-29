@@ -582,6 +582,12 @@
       "local": "research/2026/12/30/frontier",
       "summary": "同台架两批留出显示交替退步，切断表达式历史重现全部主线结果",
       "release": false
+    },
+    "采样归因设计": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-frontier",
+      "local": "research/2026/12/30/frontier",
+      "summary": "预登记采样与拟合双切断，旧测量仅作事后归因",
+      "release": false
     }
   }
 }
