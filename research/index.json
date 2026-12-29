@@ -201,6 +201,12 @@
         "local": "research/2026/12/30/tangent",
         "summary": "增长告警清零但中心臂90题退步，追加同状态不同历史的辨识诊断",
         "release": false
+      },
+      "同状态诊断": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-tangent",
+        "local": "research/2026/12/30/tangent",
+        "summary": "同状态不同历史的30组对照中，离面无差异，接触力差最高440牛",
+        "release": false
       }
     }
   },
