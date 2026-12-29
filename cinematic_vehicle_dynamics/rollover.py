@@ -144,7 +144,7 @@ def summarize(track, structure, ledger):
     }
 
 
-def integrate(source, case, substeps=1, handoff=HANDOFF, roof_damping=15000.0):
+def integrate(source, case, substeps=1, handoff=HANDOFF, roof_damping=15000.0, tread_scale=0., patch=False, yield_n=0., mounts=None, series=False):
     result = source["a"].copy()
     count = len(result)
     structure = np.column_stack((source["structure"], np.zeros((count, 12))))
@@ -168,6 +168,10 @@ def integrate(source, case, substeps=1, handoff=HANDOFF, roof_damping=15000.0):
     wheel_rate = (after[8:12] - before[8:12]) * RATE / 2
     if case_curb is not None:
         origin, normal, tangent = curb_geometry(case_curb)
+    surface = None
+    if tread_scale:
+        from .tread import Envelope
+        surface = Envelope(case_curb, curb_geometry(case_curb) if case_curb else None, tread_scale, patch=patch, yield_n=yield_n, series=series)
     roof_set = np.zeros(len(ROOF))
     dt = 1 / (RATE * substeps)
     ledger = np.zeros(3)
@@ -182,6 +186,8 @@ def integrate(source, case, substeps=1, handoff=HANDOFF, roof_damping=15000.0):
         # Plastic return mapping uses the current stress-free roof geometry.
         roof_points[:, 2] -= roof_set
         arms = np.vstack((TIRES, SHELL, roof_points, TRIP_POINTS)) @ orientation.T
+        if surface:
+            arms[:4], arms[16:] = surface.supports(pos, orientation)
         points = arms + pos
         speeds = velocity + np.cross(omega, arms)
 
@@ -224,7 +230,9 @@ def integrate(source, case, substeps=1, handoff=HANDOFF, roof_damping=15000.0):
         )
 
         trip_points = points[16:]
-        if case_curb is not None:
+        if surface and case_curb is not None:
+            trip_load, directions, distance = surface.reaction(trip_points, speeds[16:])
+        elif case_curb is not None:
             trip_load, directions, distance = curb_contact(
                 trip_points, speeds[16:], case_curb, origin, normal, tangent
             )
@@ -247,6 +255,8 @@ def integrate(source, case, substeps=1, handoff=HANDOFF, roof_damping=15000.0):
 
         if step % substeps == 0:
             i = start + step // substeps
+            if surface and mounts is not None:
+                mounts[i] = surface.offset if series else surface.set
             yaw = degrees_continuous(yaw, atan2(orientation[1, 0], orientation[0, 0]))
             roll = degrees_continuous(roll, atan2(orientation[2, 1], orientation[2, 2]))
             pitch = atan2(orientation[2, 0], hypot(orientation[0, 0], orientation[1, 0]))

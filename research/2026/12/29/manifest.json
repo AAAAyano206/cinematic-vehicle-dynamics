@@ -24,5 +24,14 @@
       3
     ],
     "released": false
+  },
+  "tread": {
+    "formal_pass": false,
+    "samples_per_wheel": 480,
+    "roles": [
+      "contact",
+      "render"
+    ],
+    "primary_report": "research/2026-12-29-tire"
   }
 }

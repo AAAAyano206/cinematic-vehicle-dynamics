@@ -5,3 +5,5 @@
 [控制与结果](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-refit/shot) · [CPU 联调](https://github.com/AAAAyano206/epic-scene-replication/tree/main/contracts)。原始素材与底层运行条件见主仓。审片属于代理判断。跨模板待验证。
 
 同一轨迹重放，1200 Hz 的输出和主镜 480 个时刻核对通过。原位时右前、右后轮分别有 4、3 个画面采样时刻出现代理点在外、补充胎面点仍在墩内的情况。只校正纵向轮轴坐标后仍有 4、3 个，发生时刻有变化。单个接触点与有体积的胎面覆盖范围不同。未测完整外侧扫描、弹性变形与遮挡，不能据此数穿帮帧。
+
+试验接口从 1.475 秒交接后启用。tread_scale 为零保持原求解。正值采用 96×5 采样，patch 控制点与面支撑。先导两条未翻覆，0.26 候选翻过但车辆投影余量为负。0.24 修正余量，轮胎穿入仍需复核。mount_yield_n 与 series 为未通过的支座试验，禁止用于生产。受力、轮胎材料和底盘没有实车标定。

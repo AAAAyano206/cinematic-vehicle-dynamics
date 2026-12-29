@@ -27,17 +27,25 @@ class Config:
     roof_damping: float = 15000.0
     elastic_feedback: bool = False
     steering_gain: float = 0.38726
+    tread_scale: float = 0.0
+    patch: bool = False
+    series: bool = False
+    mount_yield_n: float = 0.
 
     def __post_init__(self):
         if type(self.substeps) is not int or self.substeps not in (4, 8, 16, 32):
             raise ValueError("substeps must be 4, 8, 16 or 32")
-        if not all(type(x) is bool for x in (self.curb, self.elastic_feedback)):
+        if not all(type(x) is bool for x in (self.curb, self.elastic_feedback, self.patch, self.series)):
             raise ValueError("curb and elastic_feedback must be boolean")
+        if self.series and (not self.patch or not 0 < self.tread_scale < 1.55 or self.mount_yield_n):
+            raise ValueError("series requires a finite patch, 0 < tread_scale < 1.55 and no parallel yield")
         for field, lo, hi in [
             ("roof_mu", 0, 1),
             ("roof_yield_n", 1, 1e9),
             ("roof_damping", 0, 40000),
             ("steering_gain", 0, 0.5),
+            ("tread_scale", 0, 10),
+            ("mount_yield_n", 0, 1e7),
         ]:
             value = getattr(self, field)
             if not math.isfinite(value) or not lo <= value <= hi:
@@ -52,6 +60,7 @@ class Result:
     damage: np.ndarray
     metrics: dict
     impacts: list
+    mounts: np.ndarray | None = None
 
     def save(self, output):
         path = Path(output)
@@ -99,8 +108,11 @@ def simulate(config=Config()):
     if np.any(source["structure"][handoff:, 6] > 0):
         raise ValueError("Pair is still in contact or collides again after handoff")
     case = roll.Case(roll.Curb() if config.curb else None, config.roof_yield_n, config.roof_mu)
+    mounts = np.zeros((len(b),4,3)) if config.mount_yield_n or config.series else None
     a, d, ledger = roll.integrate(
-        source, case, substeps=config.substeps, roof_damping=config.roof_damping
+        source, case, substeps=config.substeps, roof_damping=config.roof_damping,
+        tread_scale=config.tread_scale, patch=config.patch,
+        yield_n=config.mount_yield_n, mounts=mounts, series=config.series,
     )
     # Refine the corner names from positions, in the body frame (+Y is left).
     # Solver order is RR, RL, FR, FL. Expose RL, RR, FL, FR for both channels.
@@ -116,4 +128,4 @@ def simulate(config=Config()):
     )
     if not all(np.isfinite(x).all() for x in (a, b, d)):
         raise ArithmeticError("non-finite state")
-    return Result(config, a, b, d, metrics, events)
+    return Result(config, a, b, d, metrics, events, mounts)
