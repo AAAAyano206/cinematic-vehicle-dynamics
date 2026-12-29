@@ -552,6 +552,12 @@
       "local": "research/2026/12/30/frontier",
       "summary": "延迟槽与受力分支前向微分触发五参数更新，实测跨事件梯度失效",
       "release": false
+    },
+    "微分复测": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-frontier",
+      "local": "research/2026/12/30/frontier",
+      "summary": "五参数闭环辨识精度提高，三代与固定时序相同，锁定交叉归因",
+      "release": false
     }
   }
 }
