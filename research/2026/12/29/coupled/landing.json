@@ -1,0 +1,170 @@
+{
+ "landing": {
+  "phase": "P1",
+  "grants_release": false,
+  "failed": [
+   "reframe.prior.hz4800.roof_contact_and_slide",
+   "reframe.prior.hz9600.roof_contact_and_slide",
+   "reframe.prior.hz19200.roof_contact_and_slide",
+   "reframe.hz4800.roof_inverted_supported_net_progress",
+   "reframe.hz9600.roof_inverted_supported_net_progress",
+   "reframe.hz19200.roof_inverted_supported_net_progress"
+  ],
+  "action": "reject",
+  "measurements": [
+   {
+    "hz": 4800,
+    "sha256": "719142b3631e23e4d703e8e61b8ab75460d9df00a9ae3a89881b20f37f85de14",
+    "solid_intrusion": [],
+    "substep_plane_overlap_m": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "cross_vehicle_candidates_only": [
+     114,
+     115,
+     116,
+     117,
+     118,
+     119,
+     120,
+     121,
+     122,
+     123,
+     124,
+     125,
+     126,
+     127,
+     128,
+     129,
+     130,
+     131,
+     132,
+     133,
+     134,
+     135,
+     136,
+     137,
+     138,
+     139,
+     140,
+     141,
+     142,
+     143
+    ]
+   },
+   {
+    "hz": 9600,
+    "sha256": "b7d0bf37bd5fa7514f7edb466746a8cec9b3f40ab318ceba79651bdb42903ba6",
+    "solid_intrusion": [],
+    "substep_plane_overlap_m": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "cross_vehicle_candidates_only": [
+     114,
+     115,
+     116,
+     117,
+     118,
+     119,
+     120,
+     121,
+     122,
+     123,
+     124,
+     125,
+     126,
+     127,
+     128,
+     129,
+     130,
+     131,
+     132,
+     133,
+     134,
+     135,
+     136,
+     137,
+     138,
+     139,
+     140,
+     141,
+     142,
+     143
+    ]
+   },
+   {
+    "hz": 19200,
+    "sha256": "afb70148c6cee2d59f693fb03e7217e84ffb5519aa94bd6c4070bfcab3c35e6c",
+    "solid_intrusion": [],
+    "substep_plane_overlap_m": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "cross_vehicle_candidates_only": [
+     114,
+     115,
+     116,
+     117,
+     118,
+     119,
+     120,
+     121,
+     122,
+     123,
+     124,
+     125,
+     126,
+     127,
+     128,
+     129,
+     130,
+     131,
+     132,
+     133,
+     134,
+     135,
+     136,
+     137,
+     138,
+     139,
+     140,
+     141,
+     142,
+     143
+    ]
+   }
+  ]
+ }
+}

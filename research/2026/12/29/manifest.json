@@ -87,5 +87,12 @@
     "limitation": "Cushion 倒扣承重 22.10 米，顶框重叠约 38 毫米。",
     "evidence": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled/evidence/roof-return.json",
     "release": false
+  },
+  "coupled_pressure": {
+    "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled",
+    "experiment": "Cushion 同源车顶屈服对照和按帧首核验的八轮净空",
+    "limitation": "刚性轮辋通过局部复测，柔性胎面与车顶仍有几何重叠。",
+    "evidence": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled/yield/normal.mp4",
+    "release": false
   }
 }

@@ -17,3 +17,5 @@
 [四秒轮端与顶载 · Field](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled)　硬限位与渐进胎壁实测。第三档翻不到底，保留频率反例。 [配套证据](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled/search/log22.jsonl)。P1 退回，跨模板待验证。
 
 [四秒轮端与顶载 · Load](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled)　轮辋硬限位冲量分层与车顶屈服反事实测试。Cushion 倒扣承重 22.10 米，顶框重叠约 38 毫米。 [配套证据](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled/evidence/roof-return.json)。P1 退回，跨模板待验证。
+
+[四秒轮端与顶载 · Pressure](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled)　Cushion 同源车顶屈服对照和按帧首核验的八轮净空。刚性轮辋通过局部复测，柔性胎面与车顶仍有几何重叠。 [配套证据](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-coupled/yield/normal.mp4)。P1 退回，跨模板待验证。
