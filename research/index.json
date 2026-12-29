@@ -125,6 +125,12 @@
         "local": "research/2026/12/30/flight",
         "summary": "保留接触前缀后受损查询从94降至70，响应幅值改善但方向误判增加",
         "release": false
+      },
+      "独立否决": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-flight",
+        "local": "research/2026/12/30/flight",
+        "summary": "两条旧反例速度改善，仍有70题退步，18次方程选择与切断一致",
+        "release": false
       }
     }
   },
