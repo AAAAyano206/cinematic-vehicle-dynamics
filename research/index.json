@@ -334,6 +334,14 @@
         "summary": "短式返工128条改善，清空同样接近数值精度，未证明继承优势",
         "release": false
       }
+    },
+    "retention": {
+      "预登记": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-retention",
+        "local": "research/2026/12/30/retention",
+        "summary": "按干预响应选择非延迟台架，锁定峰值表示与分离后记忆检验",
+        "release": false
+      }
     }
   },
   {
