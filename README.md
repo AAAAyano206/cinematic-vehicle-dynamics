@@ -1,5 +1,10 @@
 # Cinematic Vehicle Dynamics
 
+<!-- world29 -->
+**车辆世界模型第一次留出 · 未通过。** [引擎与预测](https://raw.githubusercontent.com/AAAAyano206/cinematic-vehicle-dynamics/main/worldmodel/pair/normal.mp4) · [五倍慢放](https://raw.githubusercontent.com/AAAAyano206/cinematic-vehicle-dynamics/main/worldmodel/pair/slow.mp4) · [失败工况](https://raw.githubusercontent.com/AAAAyano206/cinematic-vehicle-dynamics/main/worldmodel/stress/normal.mp4) · [报告、代码与权重](worldmodel/README.md)
+
+只看前八帧与已知条件，历史算例末帧滚角差 0.23°。转向区间外 23 个有路缘算例有 12 个误判倒扣。P4–P7 离线实验，正式 P1 重验仍为 0/12。
+
 **从双车驾驶输入，重算侧撞、绊轮、翻覆、车顶压溃和倒扣滑行。** 这是面向电影预演的降阶车辆动力学实验。核心只依赖 Python 和 NumPy，可以断网运行。未按实车碰撞试验标定，不用于车辆安全、事故鉴定或伤害预测。
 
 [翻滚原速](https://raw.githubusercontent.com/AAAAyano206/cinematic-vehicle-dynamics/main/media/rollover.mp4) · [五倍慢放](https://raw.githubusercontent.com/AAAAyano206/cinematic-vehicle-dynamics/main/media/rollover-slow.mp4) · [动力学诊断片](https://raw.githubusercontent.com/AAAAyano206/cinematic-vehicle-dynamics/main/media/diagnostic.mp4) · [诊断慢放](https://raw.githubusercontent.com/AAAAyano206/cinematic-vehicle-dynamics/main/media/diagnostic-slow.mp4)
