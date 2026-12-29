@@ -42,6 +42,12 @@
       "local": "research/2026/12/30/separate",
       "summary": "锁定两套干预，跨机制检验学习条件能否区分受益和受损",
       "release": false
+    },
+    "锁定": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-separate",
+      "local": "research/2026/12/30/separate",
+      "summary": "源包分别捕获5和43条纯获益，先冻结全部三代决策再做整包互测",
+      "release": false
     }
   }
 }
