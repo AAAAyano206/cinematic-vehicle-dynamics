@@ -546,6 +546,12 @@
       "local": "research/2026/12/30/frontier",
       "summary": "迁移规则与原时序完全重合，登记含延迟记忆的闭环微分与参数子集实验",
       "release": false
+    },
+    "灵敏度锁定": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-frontier",
+      "local": "research/2026/12/30/frontier",
+      "summary": "延迟槽与受力分支前向微分触发五参数更新，实测跨事件梯度失效",
+      "release": false
     }
   }
 }
