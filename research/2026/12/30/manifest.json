@@ -150,6 +150,12 @@
       "local": "research/2026/12/30/contrast",
       "summary": "差分臂幅值误差下降，固定查询受损84题，另锁定误判驱动重拟合",
       "release": false
+    },
+    "追加冻结": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-contrast",
+      "local": "research/2026/12/30/contrast",
+      "summary": "方向重拟合第二代与同亲代切断首次出现部署差异，冻结后验证方向",
+      "release": false
     }
   }
 }
