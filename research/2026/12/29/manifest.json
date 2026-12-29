@@ -163,6 +163,12 @@
       "local": "research/2026/12/29/adapt",
       "summary": "逐次学习获34/48个可测响应，末代相对距离与随机严格胜出均0格，未晋级",
       "release": false
+    },
+    "独立否决": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-adapt",
+      "local": "research/2026/12/29/adapt",
+      "summary": "35臂复核一致，34/48次力响应未转化为严格事件收益，保留六项对照",
+      "release": false
     }
   }
 }
