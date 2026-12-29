@@ -117,6 +117,14 @@
         "summary": "新系统三代严格通过0、1、0格。逐次学习在已开题诊断中取得29/48次力响应，未获晋级",
         "release": false
       }
+    },
+    "adapt": {
+      "候选封存": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-adapt",
+        "local": "research/2026/12/29/adapt",
+        "summary": "同一先导下让程序逐次合成探测公式并驱动物理预测，保留距离与随机对照",
+        "release": false
+      }
     }
   }
 ]
