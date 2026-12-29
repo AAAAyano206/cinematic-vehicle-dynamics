@@ -149,6 +149,14 @@
         "summary": "35臂复核一致，34/48次力响应未转化为严格事件收益，保留六项对照",
         "release": false
       }
+    },
+    "rival": {
+      "候选封存": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-rival",
+        "local": "research/2026/12/29/rival",
+        "summary": "竞争力学模型分歧选点，自动生成并否决干预效用修正，先锁候选",
+        "release": false
+      }
     }
   }
 ]
