@@ -577,6 +577,12 @@
         "local": "research/2026/12/30/frontier",
         "summary": "三代主动采样产生43个唯一重测中心，规则历史与切断同选基础特征",
         "release": false
+      },
+      "测量留出": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-frontier",
+        "local": "research/2026/12/30/frontier",
+        "summary": "同台架两批留出显示交替退步，切断表达式历史重现全部主线结果",
+        "release": false
       }
     }
   },
