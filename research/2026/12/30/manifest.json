@@ -250,6 +250,12 @@
       "local": "research/2026/12/30/recall",
       "summary": "离面一拍使回声反号，有限卷积最大误差79.8768 N，冻结跨周期递推检验",
       "release": false
+    },
+    "独立否决": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-recall",
+      "local": "research/2026/12/30/recall",
+      "summary": "多次离面递推每档496对受控差分通过，闭环仍有53题退步，拒绝晋级",
+      "release": false
     }
   }
 }
