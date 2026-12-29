@@ -1,5 +1,7 @@
 # 车辆世界模型 · 先看它在哪一帧算错
 
+**第二批 · [全新工况与两个反例](second/README.md)**　[原速](second/fresh/normal.mp4) · [失败慢放](second/edge/slow.mp4)。区间外末态错判从 41 降到 17，区间内从 26 升到 32，拒绝替换。
+
 [有无路缘，原速](pair/normal.mp4) · [五倍慢放](pair/slow.mp4) · [最差外推，原速](stress/normal.mp4) · [失败慢放](stress/slow.mp4) · [网络对照，原速](compare/normal.mp4) · [五倍慢放](compare/slow.mp4)
 
 ![F303 同帧的求解与预测](pair/still.jpg)

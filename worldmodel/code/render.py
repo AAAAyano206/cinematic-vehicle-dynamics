@@ -4,9 +4,10 @@ from draw import *
 cv.setNumThreads(1)
 def movie(kind):
     z=np.load("display.npz")
-    title={'teacher':'01   ENGINE','flat':'02   FLAT GRU','graph':'03   OBJECT ATTENTION',
+    title={'first':'02   ORIGINAL TRAINING','wide':'03   WIDER TRAINING','split':'04   OUTCOME LATENT','teacher':'01   ENGINE','flat':'02   FLAT GRU','graph':'03   OBJECT ATTENTION',
            'memory':'04   DAMAGE MEMORY','factor':'05   CAUSAL BRANCHES','nearest':'NEAREST TRAINING CASE'}
-    specs={'pair':[('teacher',1),('factor',1),('teacher',0),('factor',0)],
+    specs={'fresh':[('teacher',1),('first',1),('wide',1),('split',1)],
+           'edge':[('teacher',2),('first',2),('wide',2),('split',2)],'pair':[('teacher',1),('factor',1),('teacher',0),('factor',0)],
            'compare':[('teacher',1),('flat',1),('graph',1),('memory',1)],
            'stress':[('teacher',2),('factor',2),('graph',2),('nearest',2)]}
     data=[]
@@ -25,7 +26,7 @@ def movie(kind):
         a,b,c,e=[draw(s,i,u,label) for s,u,label in data]
         frame=np.concatenate([np.concatenate([a,b],axis=1),np.concatenate([c,e],axis=1)],axis=0)
         f.stdin.write(frame.tobytes())
-        if i==(479 if kind=='stress' else 303):cv.imwrite(str(d/'still.jpg'),frame,[1,94])
+        if i==(479 if kind in ('edge','stress') else 303):cv.imwrite(str(d/'still.jpg'),frame,[1,94])
     f.stdin.close();assert f.wait()==0
     print(kind,time.time()-t)
 if __name__=='__main__':movie(sys.argv[1])

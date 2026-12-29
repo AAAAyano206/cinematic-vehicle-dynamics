@@ -1,5 +1,7 @@
 # Cinematic Vehicle Dynamics
 
+**第二批 · [全新工况与两个反例](worldmodel/second/README.md)**　[原速](worldmodel/second/fresh/normal.mp4) · [失败慢放](worldmodel/second/edge/slow.mp4)。区间外末态错判从 41 降到 17，区间内从 26 升到 32，拒绝替换。
+
 <!-- world29 -->
 **车辆世界模型第一次留出 · 未通过。** [引擎与预测](https://raw.githubusercontent.com/AAAAyano206/cinematic-vehicle-dynamics/main/worldmodel/pair/normal.mp4) · [五倍慢放](https://raw.githubusercontent.com/AAAAyano206/cinematic-vehicle-dynamics/main/worldmodel/pair/slow.mp4) · [失败工况](https://raw.githubusercontent.com/AAAAyano206/cinematic-vehicle-dynamics/main/worldmodel/stress/normal.mp4) · [报告、代码与权重](worldmodel/README.md)
 

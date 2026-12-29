@@ -11,6 +11,8 @@ class Net(nn.Module):
     def __init__(self,mode):
         super().__init__()
         self.mode=mode
+        if mode=='split':
+            self.fate=nn.Sequential(nn.Linear(4,64),nn.SiLU(),nn.Linear(64,64),nn.SiLU(),nn.Linear(64,1))
         self.register_buffer('scale',T.tensor(S))
         self.register_buffer('event',T.tensor([250.,1000.,500.]))
         self.register_buffer('cent',T.tensor([.3875,.215,30000.,15000.,.5]))
@@ -27,7 +29,7 @@ class Net(nn.Module):
     def forward(self,h,p):
         # A and B, curb and roof material tokens. Ignore all interval force labels.
         n=len(h)
-        if self.mode=='factor':
+        if self.mode in ('factor','split'):
             # Fork the world with no curb, then a curb but neutral roof, then all parameters.
             base=p.clone();base[:,1:4]=self.cent[1:4]
             free=base.clone();free[:,4]=0
@@ -39,6 +41,11 @@ class Net(nn.Module):
         e=T.eye(4,device=p.device)[None].expand(b,-1,-1)
         a=T.cat([cars,F.pad(u[:,4:5,None],(0,19)),F.pad(u[:,None,1:4],(0,17))],1)
         a=T.cat([a[:,:,0:19],F.pad(u[:,0:1,None],(0,0,0,3)),e],2)
+        if self.mode=='split':
+            # Learn an outcome latent only from parameters, with a neutral prefix.
+            aux=self.fate(u[2*n:,:4])
+            self.logit=aux
+            a[2*n:,3,4]=4*T.tanh(aux[:,0]/3)
         a=self.embed(a)
         if self.attn is not None:a=a+self.attn(a,a,a,need_weights=False)[0]
         code=self.encode(a.flatten(1))
@@ -48,7 +55,7 @@ class Net(nn.Module):
         pose=h[:,7:8,:20]+(v[:,None]+o[:,:,:20]*self.scale[:20]/120).cumsum(1)
         ev=o[:,:,25:]-3
         damage=F.relu(o[:,:,20:25])*self.scale[20:]/10
-        if self.mode=='factor':
+        if self.mode in ('factor','split'):
             free,trip,full=o.chunk(3)
             side=free[:,:,25:26]-3
             curb=trip[:,:,26:27]-3
@@ -63,7 +70,7 @@ class Net(nn.Module):
             ev=T.cat([side,curb,T.where(landed,full[:,:,27:]-3,roof)],2)
             damage=F.softplus(T.cat([free[:,:,20:21],full[:,:,21:25]],2)*3-3)*self.scale[20:]/10
             h=h[:n]
-        if self.mode in ('memory','factor'):
+        if self.mode in ('memory','factor','split'):
             hit=(ev>0).to(o.dtype)
             gate=(hit-ev.sigmoid()).detach()+ev.sigmoid()
             gate=F.pad(gate[:,:-1],(0,0,1,0))
@@ -77,11 +84,15 @@ class Net(nn.Module):
         pos=diff.abs().mean()+diff[:,:,5].abs().mean()*.35
         vel=diff.diff(dim=1).abs().mean()*14
         cl=F.binary_cross_entropy_with_logits(ev,target)
-        if self.mode in ('memory','factor'):
+        if self.mode in ('memory','factor','split'):
             inc=(gt[:,1:,20:]-gt[:,:-1,20:])/self.scale[20:]
             per=(diff[:,1:,20:]-diff[:,:-1,20:]).abs()
             local=(per*(inc>.0001)).sum()/((inc>.0001).sum()+1)
-            return pos+vel+.28*cl+.20*local+.5*diff[:,:,20:].abs().mean()
+            base=pos+vel+.28*cl+.20*local+.5*diff[:,:,20:].abs().mean()
+            if self.mode=='split':
+                ce=F.binary_cross_entropy_with_logits(self.logit[:,0],(s[:,-1,5].abs()>2.618).float(),reduction='none')
+                base=base+.024*(ce*p[:,4]).mean()
+            return base
         return pos+vel+.18*cl
 
 @T.no_grad()
@@ -96,9 +107,11 @@ def train(mode,seed,steps,tag):
     T.backends.cudnn.allow_tf32=True
     T.set_float32_matmul_precision('high')
     data=np.load('fit.npz')
-    assert data['g'].min()==24 and data['g'][64]==56
+    assert (data['g'].min(),data['g'][64],data['g'].max()) in ((24,56,287),(288,320,959))
     s,p=[T.tensor(data[k],device='cuda') for k in ('s','p')]
     net=Net(mode).cuda()
+    if data['g'][0]==288:
+        net.span[0]=.0145
     opt=T.optim.AdamW(net.parameters(),lr=.002,fused=True)
     sched=T.optim.lr_scheduler.CosineAnnealingLR(opt,steps,eta_min=.00006)
     best=1e9
