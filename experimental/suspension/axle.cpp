@@ -46,7 +46,7 @@ V bottom(R a,V n,const V* ring){
  return point;
 }
 extern "C" void integrate(const double* ref,const double* par,const V* ring,const V* hub,
- const V* normal,const double* bounds,int faces,int sub,double* out){
+ const V* normal,const double* bounds,int faces,int sub,double* out,double* duty){
  const double dt=1./(1200*sub),mw=par[0],mb=1550-4*mw,k=par[1],cs=par[2],arm=par[3],trip=par[4],mu=par[5],yield=par[6];
  constexpr int start=1770;
  auto initial=ref+start*28;
@@ -57,7 +57,7 @@ extern "C" void integrate(const double* ref,const double* par,const V* ring,cons
  V I={560,1810,2050};
  V L=a({slope(5)*I.x,-slope(4)*I.y,slope(3)*I.z});
  V w={slope(5),-slope(4),slope(3)};
- Wheel wheels[4];double roof[4]={};
+ Wheel wheels[4];double roof[4]={}; V armSet[4];
  for(int j=0;j<4;j++)wheels[j]={p+a(hub[j]),vel+w.cross(a(hub[j])),initial[6+j],slope(6+j)};
  V bp,bv; double byaw=0,bspin=0;
  double peak[6]={},yaw=initial[3],roll=initial[5];
@@ -89,7 +89,14 @@ extern "C" void integrate(const double* ref,const double* par,const V* ring,cons
    V e=a.local(r)-hub[j],v=a.local(h.v-vel-w.cross(r));
    double preload=mb*9.81*(j<2?1.28:1.47)/5.5;
    double stop=drag(e.z-.095,v.z*-1,1800000,9000)-drag(-e.z-.105,v.z,850000,7000);
-   V spring=a({arm*e.x+4800*v.x,arm*e.y+4800*v.y,preload+k*e.z+cs*v.z+stop});
+   // Yield in-plane suspension links only. Store the unloaded rest offset.
+   V bend={e.x-armSet[j].x,e.y-armSet[j].y,0};
+   if(par[12]>0){
+    double inc=max(0.,(bend.norm()*arm-par[12]-360000*armSet[j].norm())/(arm+360000));
+    armSet[j]=armSet[j]+bend.unit()*inc;
+    bend=bend-bend.unit()*inc;
+   }
+   V spring=a({arm*bend.x+4800*v.x,arm*bend.y+4800*v.y,preload+k*e.z+cs*v.z+stop});
    apply(r,spring);
    V fw=grav*mw-spring;
    double load=drag(-h.p.z-low.z,h.v.z+w.cross(low).z,285000,3400);
@@ -111,6 +118,8 @@ extern "C" void integrate(const double* ref,const double* par,const V* ring,cons
     }
     if(gap<0){
      double force=drag(-gap,(h.v+w.cross(pt)).dot(n),trip,par[7]);
+     // A separate progressive rim stop acts only after sidewall crush.
+     if(par[13]>0)force+=drag(-gap-.046,(h.v+w.cross(pt)).dot(n),par[13],17000,.02);
      fw=fw+n*force;T=T+pt.cross(n*force);
      peak[0]=max(peak[0],force);peak[4]=max(peak[4],-gap);
     }
@@ -135,8 +144,9 @@ extern "C" void integrate(const double* ref,const double* par,const V* ring,cons
    double fn=drag(g,v.z,kr,par[10]);top+=fn;
    apply(r,Z*fn+friction(v,fn,mu));
   }
+  duty[(i/10)*3]+=(top>0);duty[(i/10)*3+1]+=top*dt;
   peak[1]=max(peak[1],top);peak[2]=max(peak[2],belly);
-  // Intersect oriented 3-D body envelopes on all Gilbert box axes (SAT).
+  // Intersect oriented 3-D body envelopes on all box axes (SAT).
   V delta=p-b;
   if(par[11]>0 && delta.norm()<5.2){
    double overlap=1e5;V axis;
@@ -152,6 +162,7 @@ extern "C" void integrate(const double* ref,const double* par,const V* ring,cons
     V r=delta*(-.5),rb=r*(-1);
     V vb=V{q[38]-q[10],q[39]-q[11],q[40]-q[12]}*1200+bv+Z.cross(rb)*((q[41]-q[13])*1200+bspin);
     double fn=drag(overlap,(vel+w.cross(r)-vb).dot(axis),900000,17000);
+    duty[(i/10)*3+2]+=fn*dt;
     V f=axis*fn;apply(r,f);bv=bv-V{f.x,f.y,0}*(dt/1550);
     bspin-=dt*rb.cross(f).z/2390;peak[3]=max(peak[3],fn);
    }

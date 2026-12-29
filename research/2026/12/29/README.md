@@ -11,3 +11,5 @@
 [有限宽度接触实验](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-tire) · [胎面](../../../../cinematic_vehicle_dynamics/tread.py) · [表面输出](../../../../cinematic_vehicle_dynamics/footprint.py)。默认入口仍为历史单点模型。
 
 [四秒簧下质量与接触](../../../../experimental/suspension/)。三档频率末帧滚转趋同，前轮仍穿入，研究分支被否决。
+
+[四秒悬架实验](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-suspension) · 四个有质量的轮组、弹塑性支座、轮辋限位与车顶反馈。副车仅平面增量，前轮穿入，转向留出未全部满足滑行要求。首轮与第二轮使用本仓实验内核，第二轮加记子步受力时间。
