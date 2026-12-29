@@ -63,3 +63,18 @@ python examples/verify_media.py
 | [精细档](evidence/base.json) | 1859.80 | −179.78° | 17.39 mm |
 
 [架构与物理模型](docs/architecture.md) · [接口、复跑与反事实](docs/guide.md) · [验证、已知误差与素材来源](docs/validation.md) · [研究迁移索引](docs/migration.md) · [电影制作主仓](https://github.com/AAAAyano206/epic-scene-replication)
+
+## 研究交接 · 2026-12-29
+[日报](research/2026/12/29) · [知识库](knowledge) · [接力计划](roadmap) · [验收基准](baselines) · [同刻视频、慢放与消融](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-refit/shot)
+
+双车求解器产生 480 个采样时刻和接触记录。车顶塑性最大约 16 毫米，尚无同车实测标定。 [五引擎集成验证](https://github.com/AAAAyano206/epic-scene-replication/tree/main/contracts)。下图来自主仓实跑的对照镜头，独立 CPU 示例的能力见上文。
+
+![四秒抽帧](research/2026/12/29/eight.jpg)
+
+### 保留原提交的研究来源
+
+- [differentiable-contact-calibration](heritage/differentiable-contact-calibration) · 37a083f6e2e26938901a3b5e89305cf975ded314
+
+旧脚本按当时环境保存，不随 SDK 执行。原路径和失效引用用[跨仓映射](https://github.com/AAAAyano206/epic-scene-replication/tree/main/docs/refit/migration)查找。原文件许可没有改变。
+
+[epic-scene-replication](https://github.com/AAAAyano206/epic-scene-replication) · [cinematic-evaluation](https://github.com/AAAAyano206/cinematic-evaluation) · [cinematic-neural-rendering](https://github.com/AAAAyano206/cinematic-neural-rendering) · [cinematic-production-engine](https://github.com/AAAAyano206/cinematic-production-engine) · [cinematic-world-model](https://github.com/AAAAyano206/cinematic-world-model)

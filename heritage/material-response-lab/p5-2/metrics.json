@@ -1,0 +1,57 @@
+{
+  "level": 2,
+  "gain": 0.98,
+  "mode": "hold",
+  "stage": 9,
+  "driver": "NVIDIA GeForce RTX 5090",
+  "torch": "2.14.1+cu130",
+  "seconds": 17.19962117099203,
+  "view": 3,
+  "az": 91.0,
+  "height": 1.51,
+  "fill": 0.94,
+  "exposure": 0.00168,
+  "name": "panel",
+  "frames": 480,
+  "sha256": "82b650848ed3f7fa0aece80125299017ad9204096aa53e18a7e90e472702c5ab",
+  "min_visible": [
+    1.0,
+    0.9971565728589008
+  ],
+  "min_visible_frame": [
+    0,
+    215
+  ],
+  "copper_min_px": 671,
+  "min_motion": 2.836267361111111,
+  "max_motion": 6.674618055555555,
+  "edge_px_max": 0.0,
+  "wheel_alignment": {
+    "a0": {
+      "samples": 480,
+      "median": 0.9479962101100423,
+      "p05": 0.9419925843106419
+    },
+    "a1": {
+      "samples": 480,
+      "median": 0.9476174195175727,
+      "p05": 0.940551976126329
+    },
+    "b0": {
+      "samples": 480,
+      "median": 0.9430152468804562,
+      "p05": 0.9289178979252829
+    },
+    "b1": {
+      "samples": 480,
+      "median": 0.940895425552593,
+      "p05": 0.9297507429668583
+    }
+  },
+  "screen_gap": [
+    593.0,
+    -7.0,
+    215,
+    510.0
+  ]
+}

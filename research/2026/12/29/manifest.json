@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-29",
+  "timezone": "Asia/Shanghai",
+  "engine": "cinematic-vehicle-dynamics",
+  "goal": "双车求解器产生 480 个采样时刻和接触记录。",
+  "limitations": "车顶塑性最大约 16 毫米，尚无同车实测标定。",
+  "next": "量出轮胎和车顶点到地面的有符号间距，先解决碰撞代理与扫描车尺寸差异。",
+  "source": {
+    "differentiable-contact-calibration": "37a083f6e2e26938901a3b5e89305cf975ded314"
+  },
+  "media": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-refit/shot/grid",
+  "film_sha256": "3f60e586eb49f25c0e30ad8f414afbb027face61dfd9854bf81f5fa1138d98b9",
+  "stage": "P1",
+  "passed": false
+}

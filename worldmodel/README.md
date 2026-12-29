@@ -53,3 +53,5 @@ for s in 3 4 5; do python code/revise.py "$s"; done
 python code/predict.py challenge && python code/score.py challenge
 for k in pair compare stress; do python code/render.py "$k"; done
 ```
+
+模型维护位置已迁至 [世界模型仓](https://github.com/AAAAyano206/cinematic-world-model/tree/main/wm4)。这里冻结上一轮可复现实验，现行动力学代码只负责求解与状态导出。

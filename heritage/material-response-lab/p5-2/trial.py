@@ -1,0 +1,459 @@
+"""P5. Two vehicle frames in one calibrated world camera, contact before projection."""
+import os,sys,time,json,math,subprocess as sp
+from pathlib import Path
+import numpy as np,cv2 as cv,torch as t,torch.nn.functional as F,imageio_ffmpeg
+d=Path(__file__).resolve().parent
+start=time.monotonic();t.set_grad_enabled(False);t.set_num_threads(1);cv.setNumThreads(1)
+stage=int(sys.argv[1]);name=sys.argv[2];mode=sys.argv[3]
+def gpu(a):return t.as_tensor(a,device='cuda',dtype=t.float32)
+def read(f):return cv.imread(str(d/f),-1)
+def img(a):
+ if a.ndim==2:a=a[...,None]
+ return gpu(np.ascontiguousarray(a)).permute(2,0,1)[None].contiguous()
+def tex(a,u,v,border='border'):
+ h,w=a.shape[2:];return F.grid_sample(a,t.stack((u*(2/(w-1))-1,v*(2/max(h-1,1))-1),-1)[None],align_corners=True,padding_mode=border)[0]
+def sat(x):return x.clamp(0,1)
+def smooth(x):
+ a=sat(x);return a*a*(3-2*a)
+def sq(x):return x*x
+def blur(a,n):return F.avg_pool2d(a,(1,n),1,(0,n//2))
+def plane(f,n):return blur(img(read(f)),n)
+def project(params):
+    a,dist,h,f,aim,shift,roll=params
+    yaw=np.radians(a);tilt=np.arctan2(h-aim,dist)
+    eye=np.array([np.sin(yaw)*dist,h,np.cos(yaw)*dist])
+    r=np.array([np.cos(yaw),0,-np.sin(yaw)])
+    look=np.array([0,aim,0])-eye;look/=np.linalg.norm(look)
+    down=np.cross(look,r);B=np.array([r,down,look])
+    c,s=np.cos(np.radians(roll)),np.sin(np.radians(roll))
+    R=np.array([[c,-s,0],[s,c,0],[0,0,1]])@B
+    K=np.array([[f,0,768+shift],[0,f,512],[0,0,1.]])
+    return K@np.column_stack([R,-R@eye])
+def xy(P,X):
+    y=np.asarray(X)@P[:,:3].T+P[:,3]
+    return y[...,:2]/y[...,2:]
+view=int(sys.argv[4]);az=float(sys.argv[5]);height=float(sys.argv[6]);fill=float(sys.argv[7]);exposure=.00168
+suffix=f'{view:02d}'
+base=json.load(open(d/'cams.json'))[str(view)]
+P0=project(base)
+src=read('car.png');source=img(src)
+if view==3:
+ car=np.zeros((1024,1536,3),np.uint8);car[440:865,150:1390]=src
+ def layer(n):
+    a=np.zeros((1024,1536),np.uint8);a[440:865,150:1390]=read(n+'.png');return a
+ body,glass,paint=map(layer,['body','glass','paint']);lamp=np.zeros_like(body);tire=lamp.copy()
+ cv.fillPoly(lamp,[np.int32([[1307,605],[1341,600],[1346,621],[1322,623]])],255)
+ wheels=[dict(hub=[cx,cy],outer=[cx,cy,89,89,0],ground=[cx,837])for cx,cy in ((399,750),(1139,749))]
+else:
+ car=read('car'+suffix+'.png')
+ body,glass,paint,lamp,tire=[cv.imread(str(d/(k+suffix+'.png')),0) for k in ('body','glass','paint','lamp','tire')]
+ wheels=json.load(open(d/('wheels'+suffix+'.json')))
+cover=img((body.astype('f')/255.)*(1-tire/255.))
+yy,xx=np.mgrid[:1024,:1536]
+bronze=read('bronze'+suffix+'.png')
+for w in wheels:
+ cx,cy,rx,ry,deg=w['outer'];ax=np.radians(deg)
+ u=xx-cx;v=yy-cy;rad=np.hypot((np.cos(ax)*u+np.sin(ax)*v)/rx,(np.cos(ax)*v-np.sin(ax)*u)/ry)
+ cavity=((rad<1.045)|(tire>100))&(yy<cy+.45*ry)&(abs(u)<rx*2)
+ car[cavity]=[19,17,16];body[cavity]=255;bronze[cavity]=[19,17,16]
+# Reflected light on front glass. Hold dark driver silhouette.
+driver=((xx-[0,0,890,789,564][view])**2/46**2+(yy-538)**2/46**2<1)
+glass[driver]=glass[driver]//5
+chassis=img(np.dstack([car,body/255.,glass/255.,paint/255.,lamp/255.,cv.GaussianBlur(lamp,(0,0),7)/255.]).astype('f'))
+coated=img(np.dstack([bronze,body/255.,glass/255.,paint/255.,lamp/255.,cv.GaussianBlur(lamp,(0,0),7)/255.]).astype('f'))
+wall=plane('field.jpg',7);probe=plane('probe.jpg',11)
+a=read('road.jpg');a=np.clip(a[:,:,0:1].astype('f')*.75+a*.25,0,255)
+a[(a[:,:,2]-a[:,:,0])>13]=90
+road=img(a);streets=[blur(road,k) for k in (3,13,23,33)]
+H,W=720,1280
+y,x=t.meshgrid(t.arange(H,device='cuda',dtype=t.float32),t.arange(W,device='cuda',dtype=t.float32),indexing='ij')
+xx,yy=x[:240,:240],y[:240,:240]
+def rays(P):
+ A=np.linalg.inv(P[:,:3]);return -A@P[:,3],[a*x+b*y+c for a,b,c in A.tolist()]
+# Each pad and each permanent channel are evaluated in material coordinates.
+level=int(sys.argv[8]) if len(sys.argv)>8 else 4
+gain=float(sys.argv[9]) if len(sys.argv)>9 else 1.
+pulse=np.loadtxt(d/(str(stage)+'pulse.csv' if stage in (11,12,13) else 'pulse.csv'),delimiter=',',skiprows=1)[::10]
+if stage==4:pulse[:]=0.
+def damage(i,num):
+ row=pulse[i]
+ if stage==13:
+    stroke=plastic=row[1+num];center=row[3+num]-.168;force=0.
+ elif stage in (11,12):
+    stroke=row[6+num];plastic=row[8+num];center=0.;force=row[3]
+ else:
+    stroke=row[2]*(.57 if num else .43);plastic=min(stroke,np.maximum.accumulate(pulse[:,2])[i]*.79*(.57 if num else .43));center=0.;force=row[3]
+ if mode.startswith('heal') and i>216:
+    stroke*=max(0.,1-(i-216)/60);plastic=min(stroke,plastic)
+ if mode.startswith('creep') and i>216:
+    stroke*=1+(i-216)/370;plastic=stroke
+ return float(stroke),float( plastic ),float(center),float(force)
+def material(X,Y,Z,i,num):
+ stroke,plastic,center,force=damage(i,num)
+ if stroke<=0:return X,Y,Z,None
+ # A thin sheet buckles along the chassis, with a pinched hinge at the headlamp.
+ sign=1 if num else -1
+ if stage==13:
+    if not num:return X,Y,Z,None  # A contacted on far side, no near-side scar
+    q=Z-center
+    belt=smooth((Y-.27)/.19)*smooth((.92-Y)/.20)
+    profile=t.exp(-sq(q/.51)-sq((Y-.61)/.235))*belt
+    fold=t.exp(-sq((Y-.62+.071*q)/.048))*t.exp(-sq(q/.42))
+    a=min(1.45,plastic/.074)*gain
+    X=X+stroke*profile
+    Z=Z+.036*a*t.sin(q*11)*profile
+    Y=Y+.033*a*(profile-fold*1.3)
+    return X,Y,Z,(q,Y,profile,fold,a)
+ z=sign*Z
+ core=smooth((z-1.76)/max(.29,.54-stroke))
+ if level<=1:return X,Y,Z+sign*stroke*core*smooth((1.14-Y)/.46),None
+ amp=min(1.36,plastic/(.076 if num else .058))*gain
+ band=smooth((z-1.005)/.61)*smooth((2.32-z)/.29)
+ hood=band*smooth((Y-.60)/.12)*smooth((1.05-Y)/.10)
+ ridge=1.57+.15*(Y-.68)+.035*t.sin(18*Y)
+ buckle=t.exp(-((z-ridge).abs()/.184))*hood
+ lamp=smooth((z-1.76)/.17)*smooth((Y-.36)/.18)*smooth((.79-Y)/.1)
+ # Displace the folded top, lowered trim and returned flange before sampling.
+ F=t.exp(-sq((z-1.96-(Y-.45)*.36)/.064))*smooth((Y-.26)/.21)*smooth((.84-Y)/.13)
+ vertical=((.136 if num else .057)*buckle-(.033 if num else .013)*lamp+.035*F)
+ skin=Y
+ Y=Y-amp*vertical+amp*.041*core*smooth((.39-Y)/.2)
+ Z=Z+sign*(stroke*core*smooth((1.13-Y)/.46)+amp*.026*(F-buckle))
+ return X,Y,Z,(z,skin,band,F,amp)
+def finish(rgb,key,num):
+ if key is None or level<3:return rgb
+ z,y,band,crease,a=key
+ flank=stage==13
+ q=z if flank else z-1.93
+ region=band if flank else smooth((z-1.52)/.36)*smooth((.85-y)/.19)*smooth((y-.17)/.18)
+ valley=(y-.53+.17*q+.013*t.sin(19*q))
+ seam=region*t.exp(-sq(valley/.018))
+ folds=region*(.16*t.sin(q*32+10*y)+.07*t.sin(q*61-27*y))+.19*crease
+ rgb=rgb*(1+a*folds-a*.54*seam)
+ if level<4:return rgb
+ # Body-fixed crease lattice, uncovered primer and broken lens boundaries.
+ noise=t.sin(399*q+240*y)*t.cos(145*q-293*y)+.6*t.sin(105*q+191*y)
+ cut=region*sat((.014+.008*noise-valley.abs())*115)
+ scuff=region*sat((.086-(y-.45+.081*q).abs())*26)*sat((noise-.33)*1.83)
+ tear=region*t.exp(-sq((q+.105+.19*(y-.47)-.017*t.sin(53*y))/.015))
+ rgb=t.lerp(rgb,gpu([145,151,157])[:,None,None],sat(a*(cut*.79+scuff*.74)))
+ if not flank:
+    split=region*smooth((z-1.875)/.07)*smooth((y-.514)/.10)*smooth((.72-y)/.065)
+    glass=split*t.exp(-sq((t.sin(q*81+y*44)+.53*t.cos(y*141+q*65))/.23))
+    rgb=rgb*(1.-.64*split*min(1.,a))+(glass*101)*a
+ return rgb*(1-.58*sat(a*tear))
+
+# Signed vehicle-space stations. +Z forward, +X left. Keep the masks off the wheels.
+def regions(Y,Z):
+ z=Z
+ bumper=(Y<.528)&(Y>.12)&(z.abs()>1.81)
+ hood=(z>.74)&(Y>.681)&(Y<1.03)
+ lamp=(z>1.84)&(Y>.528)&(Y<.681)
+ tail=(z< -1.87)&(Y>.598)&(Y<.83)
+ sill=(z.abs()<1.01)&(Y<.36)&(Y>.12)
+ return (1+bumper.float()+2*hood.float()+3*lamp.float()+4*tail.float()+5*sill.float()+6*((Y>.36)&(Y<=.93)&(z.abs()<.73)).float()).long()
+swatches=gpu([[0,0,0],[84,80,75],[27,106,225],[124,185,53],[240,197,36],[115,70,238],[217,130,70],[151,174,35],[93,76,240],[203,119,45]])
+
+def chart(B,i,num):
+ (cx,cy,cz),(dx,dy,dz)=rays(B)
+ # Flank, roof shoulder and longitudinal end cap share a metric shell.
+ dep=(.885-cx)/dx.clamp_max(-.06)
+ if view!=3:
+    sign=1 if view==2 else -1
+    end=(2.24-cz*sign)/(dz*sign).clamp_max(-.08)
+    dep=t.maximum(dep,end)
+ roof=smooth((cy+dep*dy-.9)/.48);dep=dep+roof*.29
+ X=cx+dep*dx;Y=cy+dep*dy;Z=cz+dep*dz
+ X,Y,Z,key=material(X,Y,Z,i,num)
+ # Side photograph and physics use different bumper overhangs. Register only the
+ # regions beyond the wheel tubs, independently of time and contact. All shots.
+ if view==3:
+    Z=Z-(2.30-2.21649)*smooth((Z-1.764)/.536)+(2.31667-2.30)*smooth((-Z-1.764)/.536)
+ u,v,z=[a*X+b*Y+c*Z+e for a,b,c,e in P0.tolist()]
+ return u/z,v/z,dep,key
+def wheel(frame,P,j,p,omega,occlude,alpha):
+ w=wheels[j];angle=p['steer'] if not j else 0.
+ angle=math.atan2(math.sin(angle),math.cos(angle)-.86/2.8*math.sin(angle))
+ phase=p['phases'][j];load=p['loads'][2*j];susp=(4100-load)/245000.
+ center=np.array([.8655,.34162+susp,1.4-2.8*j])
+ def basis(P,angle):
+    mid=xy(P,center)
+    end=xy(P,center+np.array([[-math.sin(angle),0,-math.cos(angle)],[0,-1,0],[-math.cos(angle),0,math.sin(angle)]])*.335)
+    return mid,(end-mid).T
+ mid,M=basis(P,angle);old,N=basis(P0,0.)
+ cx,cy,rx,ry,deg=w['outer']
+ bias=np.array([cx,cy])-old;ax=np.radians(deg)
+ # Convert angular ellipse to a local down and longitudinal basis.
+ Q=np.array([[np.cos(ax),-np.sin(ax)],[np.sin(ax),np.cos(ax)]])@np.diag([rx,ry])
+ align=np.arctan2(N[1,0],N[0,0])-ax
+ Q=Q@np.array([[np.cos(align),-np.sin(align)],[np.sin(align),np.cos(align)]])
+ L=M[:,:2]@np.linalg.inv(N[:,:2]);A=L@Q
+ wx,wy=mid+L@bias;size=xx.shape[0];ix,iy=max(0,min(W-size,int(wx)-size//2)),max(0,min(H-size,int(wy)-size//2))
+ assert 0<=ix<=W-size and 0<=iy<=H-size,(ix,iy)
+ u=xx+(ix-wx);v=yy+(iy-wy)
+ (a,b),(c,e)=np.linalg.inv(A).tolist();U=u*a+v*b;V=u*c+v*e
+ # Bulge at the bottom of a loaded wheel. Swept tread cylinder behind it.
+ U=U/(1+.031*(load/4100)*sat((V-.62)*3));R=(U*U+V*V+1e-6).sqrt()
+ tx,ty=np.linalg.inv(A)@M[:,2]*.456
+ k=sat((tx*U+ty*V)/max(.0001,tx*tx+ty*ty))
+ rimdist=t.sqrt(sq(U-k*tx)+sq(V-k*ty)+1e-6)
+ radius=1+load/245000/.33*.70
+ mask=sat((radius-rimdist)*58+.37)*sat((1.002-(v/np.linalg.norm(A[1])))*55+.6)
+ n=11;aperture=min(exposure*omega,.118) if exposure<.003 else exposure*omega
+ angles=phase+(t.arange(n,device='cuda')[:,None,None]-(n-1)*.5)*aperture/n
+ ca,sa=t.cos(angles),t.sin(angles)
+ X=U*87.3;G=V*87.3;uu=ca*X-sa*G;vv=sa*X+ca*G
+ cx,cy=[(249.,310.),(989.,309.)][j]
+ rot=tex(source,cx+uu.reshape(-1,size),cy+vv.reshape(-1,size)).reshape(3,n,size,size).mean(1)
+ side=tex(source,cx+X,cy+G)
+ face=smooth((R-.78)/.067)
+ rubber=side*.43+rot*.57
+ rubber=rubber*(1-sat((R-.937)*24))+sat((R-.937)*24)*18.
+ rot=rot*(1-face)+rubber*face
+ rot*=1-.46*sat((-V-.61)*2.6)-.38*sat((V-.73)*3.7)+.066*math.cos(p['X']*.36+j)
+ # Wet shoulder ribs and rain grooves on the exposed tread cylinder.
+ groove=t.exp(-sq(t.sin(k*14.6+.3)/.27))
+ tread=31+3*t.sin(k*32)-11*groove-12*sat(V)-9*sat(-V)-3*k
+ tread+=1.8*t.sin(44*t.atan2(V,U)+phase*44)*t.cos(k*16)
+ tread*=1+.12*math.sin(p['X']*.25)
+ m=smooth((radius-R)*31);col=rot*m+tread*(1-m)
+ mask*=1-occlude[iy:iy+size,ix:ix+size]*smooth((.55-V)*3)*smooth((R-.83)*8)
+ roi=frame[:,iy:iy+size,ix:ix+size];roi.copy_(roi*(1-mask)+col*mask)
+ q=alpha[iy:iy+size,ix:ix+size]
+ q.copy_(q+mask*(1-q))
+ return dict(hub=[wx,wy],axes=A.tolist(),phase=phase,aperture=aperture,steer=angle,foot=(mid+L@bias+A@(A[1]/np.linalg.norm(A[1]))).tolist())
+def load_pair():
+ result=[]
+ for letter in 'ab':
+    extra=("-"+mode) if mode in ("off","straight") else ""
+    raw=np.loadtxt(d/f'{stage}{letter}{extra}.csv',delimiter=',',skiprows=1)
+    assert raw.shape==(4801,19)
+    tr=raw[::10].copy();cs=np.cos(tr[:,3]);sn=np.sin(tr[:,3])
+    tr[:,1]+=.168*cs;tr[:,2]+=.168*sn
+    forces=np.gradient(tr[:,4])*120-tr[:,5]*tr[:,6]
+    brakes=np.convolve(np.clip((-forces-1.4)/2.7,0,1),np.ones(13)/13,'same')
+    # Airfield scars are emitted by the rear contact patches only after slip.
+    trails=[]
+    for l in (-.86,.86):
+        tx=tr[:,1]-1.4*cs-l*sn;ty=tr[:,2]-1.4*sn+l*cs
+        assert mode=='off' or np.all(np.diff(tx)>0)
+        strength=np.clip((abs(tr[:,5]/tr[:,4])-.02)*9,0,1)
+        if max(strength)>.04 and mode!="off":
+            axis=np.arange(20000)/100-16
+            samples=np.stack([np.interp(axis,tx,z,left=0,right=0) for z in (ty,strength)],-1)[None]
+            trails.append((img(samples),tx.tolist()))
+    result.append((tr,brakes,trails))
+ return result
+pair=load_pair()
+events=json.loads((d/'events.json').read_text()).get(str(stage),[]) if (d/'events.json').exists() else []
+if stage in (9,11,12):events=[dict(t=float(pulse[pulse[:,3]>0][0,0]))]
+if stage==13:events=json.loads((d/'side-events.json').read_text())['13']
+if stage==4:pulse[:]=0.
+peak=round(events[0]['t']*120) if events else 220
+trails=pair[0][2]+pair[1][2]
+def local(row,origin,num):
+ T,X,Y,yaw,v,w,rate,steer,fl,fr,rl,rr,pitch,roll,h,*loads=row.tolist()
+ for hit in events if stage==13 else []:
+    if T<hit['t']:continue
+    # Linear damped sprung-body response to impulse below the mass centre.
+    dt=T-hit['t'];jx,jy=hit['impulse_on_a_world_ns' if not num else 'impulse_on_b_world_ns']
+    fx=jx*math.cos(yaw)+jy*math.sin(yaw);fy=jy*math.cos(yaw)-jx*math.sin(yaw)
+    pitch+=fx*.121/2150*math.exp(-5.6*dt)*math.sin(10.1*dt)/10.1
+    roll+=fy*.121/645*math.exp(-6.3*dt)*math.sin(11*dt)/11
+ c,s=math.cos(yaw),math.sin(yaw)
+ G=np.array([[c,0,s,Y-origin[1]],[0,1,0,0],[-s,0,c,X-origin[0]],[0,0,0,1.]])
+ cr,sr=math.cos(roll),math.sin(roll);cp,sp=math.cos(pitch),math.sin(pitch)
+ R=np.array([[cr,-sr,0],[sr,cr,0],[0,0,1]])@np.array([[1,0,0],[0,cp,sp],[0,-sp,cp]])
+ M=np.eye(4);M[:3,:3]=R;M[:3,3]=np.array([0,.48+h,0])-R@[0,.48,0]
+ return G,M,dict(X=X,Y=Y,yaw=yaw,speed=v,beta=math.atan2(w,v),pitch=pitch,roll=roll,steer=steer,phases=[fl,rl],loads=loads)
+def rig():
+ # Frame both projected footprints. Filter the lens trajectory, never vehicle positions.
+ bounds=np.array([[l,u,k] for l in [-.96,.96] for u in [.0,1.45] for k in [-2.36,2.36]])
+ cache=[];extr=[]
+ for i in range(480):
+    T=i/120.
+    center=(pair[0][0][i,1:3]+pair[1][0][i,1:3])*.5
+    cars=[local(q[0][i],center,num)for num,q in enumerate(pair)]
+    heading=az+1.65*math.sin(T*1.18+.3)
+    dist=27+.97*math.cos(T*1.24)
+    eye=height+.13*math.cos(T*1.66+.4)
+    roll=.15*math.sin(1.58*T)+.068*math.sin(T*9)
+    cam=project([heading,dist,eye,dist,.72,-768.,roll]);cam[1]-=512*cam[2]
+    pts=np.vstack([xy(cam@G@M,bounds)for G,M,_ in cars])
+    mid=(pts.max(0)+pts.min(0))*.5
+    sc=min(139,1280*fill/(np.ptp(pts[:,0])+.24),530/(np.ptp(pts[:,1])+.16))
+    cache.append([cam,cars,center]);extr.append([*mid,sc])
+ filt=np.array(extr)
+ kernel=np.exp(-sq(np.arange(-78,79)/38.));kernel/=kernel.sum()
+ smoothcam=np.stack([np.convolve(np.pad(col,(78,78),'edge'),kernel,'valid') for col in filt.T],1)
+ paths=[]
+ for i,((cam,cars,center),(u,v,sc)) in enumerate(zip(cache,smoothcam)):
+    T=i/120.;lead=-10+14*math.cos(T*1.41)
+    if 'close' in mode:
+        z=np.clip(min((T-.08)/1.38,(3.98-T)/1.72),0,1)
+        sc=69+(221-69)*z*z*(3-2*z)
+    # Response to the real impact time only. Small inertial kick with decay.
+    a=T-peak/120;impact=0 if not events or mode=='off' or a<0 else math.exp(-6*a)*math.sin(31*a)
+    K=np.array([[sc,0,640+lead-sc*u+2.0*impact],[0,sc,390-sc*v+8*math.cos(2.4*T)+3.4*impact],[0,0,1.]])
+    P=K@cam
+    paths.append((P,[(P@G,P@G@M,p)for G,M,p in cars],center,sc))
+ return paths
+paths=rig()
+def environment(P,X,Y,v,current):
+ c=1.;s=0.
+ (cx,cy,cz),(dx,dy,dz)=rays(P)
+ ux,uy=c*dz-s*dx,s*dz+c*dx
+ mx,my=X+c*cz-s*cx,Y+s*cz+c*cx
+ D=((-28-my)/uy.clamp_max(-.02)).clamp(9,240)
+ dep=(cy/(-dy).clamp_min(.002)).minimum(D)
+ gx=mx+dep*ux;gy=my+dep*uy
+ localZ=cz+dep*dz;localX=cx+dep*dx
+ # Hangars in world space. Extend the airfield beyond either end of the source plate.
+ fu=(45-(mx+D*ux)+176)*42;fv=896-(cy+D*dy)*56
+ slab=tex(wall,fu,fv.clamp(0,895),'border')
+ sky=tex(probe,1600+ux*370,77+dy*220)
+ slab=t.lerp(slab,sky,smooth((D-65)/130)*.64)
+ ground=smooth((-(cy+D*dy)+.08)/.36)
+ tx=4200-gx*140;ty=630-gy*50
+ q=min(2.999,max(0,(v*.005*140-3)/10));j=int(q)
+ street=t.lerp(tex(streets[j],tx,ty,'reflection'),tex(streets[j+1],tx,ty,'reflection'),q-j)
+ grain=tex(road,tx,ty,'reflection').mean(0)-90
+ street=street+grain*.18
+ fade=sat((dep-11)/38.)
+ street=street*(1-.21*fade)+slab*.21*fade
+ # A weathered white runway stripe and twin taxi markings, fixed in metres.
+ # A fixed lane boundary is required for the merge and the avoidance shot.
+ if stage in (2,3,4,8,13):
+    wear=sat(.69+.019*grain)
+    hashes=smooth((2.6-((gx+4.4)%8.8-4.4).abs())/.24)
+    street+=smooth((.135-(gy-1.70).abs())*20)*(.29+.71*hashes)*wear*119
+    street+=smooth((.114-((gy-1.7).abs()-3.50).abs())*22)*wear*gpu([9.,76.,106.])[:,None,None]
+ line=gy+3.4-.021*gx
+ dash=smooth((2.25-((gx+6)%12-6).abs())/.24)
+ dash*=smooth((.16-line.abs())*23)
+ taxi=smooth((.092-(((gy-3.22+.027*gx)%14-7).abs()-.15).abs())*28)
+ sep=smooth((.14-((gx+.26*gy+4)%8-4).abs())*7)
+ street*=1-.155*sep
+ if trails:
+    for a0,end in trails:
+        off,burn=tex(a0,1600+gx*100,gy*0)
+        lane=t.exp(-sq((gy-off)/.142))
+        street*=1-lane*burn*smooth((end[current]-gx)*7)*.51
+    # Nominal scrub rubber streaks are attached to measured slip, never drawn ahead.
+ stripe=smooth((.077-((gy-1.5+gx*.031)%6-3).abs())*29)
+ street+=stripe*26*sat((30-dep)*.13)
+ street+=((dash*83)[None]+taxi*gpu([4,61,84])[:,None,None])*(.77+.018*grain).clamp(.4,1.)*(1-fade)
+ # Distant reflections and damp contact shadow cast by the same car.
+ street+=(tex(wall,(176+45-gx)*42,802-gy*4,'reflection')-105)*.084
+ for tr,_,_ in pair:
+    _,px,py,th=tr[current,:4].tolist()
+    a=math.cos(th);b=math.sin(th);l=(gx-px)*a+(gy-py)*b;w=-(gx-px)*b+(gy-py)*a
+    shade=t.exp(-sq(sq(l/2.32))-sq(w/1.57))
+    # Long wet penumbra, attenuate toward camera. Ellipses follow the four contacts.
+    street*=1-.24*t.exp(-sq((l.abs()-1.4)/.41)-sq((w.abs()-.99)/.645))
+    street*=1-.71*shade-.40*t.exp(-sq((l.abs()-1.4)/.33)-sq((w.abs()-.86)/.34))
+ back=t.lerp(slab,street,ground)
+ return back,slab,grain
+def vehicle(i,num,P,B,p,back,slab,grain):
+ trace,brakes,_=pair[num]
+ p['brake']=float(brakes[i])
+ p['pad_shortening_m'],p['plastic_m'],p['station_m'],p['normal_force_n']=damage(i,num)
+ if stage in (9,11,12):
+    # Brake application, not the collision-induced derivative, controls lamp current.
+    p['brake']=0. if not num else float(np.clip((i/120-1.81)/.12,0,1)*np.clip((2.75-i/120)/.17,0,1))
+ X=p['X'];yaw=p['yaw'];beta=p['beta'];v=p['speed']
+ U,V,depth,key=chart(B,i,num);obj=tex([chassis,coated][num],U,V,'zeros')
+ rgb,a,gl,paint,lamp,bloom=obj[:3],*obj[3:]
+ env=tex(wall,(176+45-X)*42+(U-770)*1.28+92*t.sin(V*.034),720+82*t.sin(V*.046)+.04*(U-770),'reflection')
+ shine=tex(probe,1450+(U-768)*.54-X*22+700*yaw,114+29*t.sin((V-605)*.068),'reflection')
+ rgb=rgb+paint*((env-97)*.166+(shine-122)*.092)+gl*((slab-90)*.19+(env-95)*.14)
+ rgb*=1+.043*math.sin(X*.29)
+ if view!=2:rgb=rgb+gpu([14,22,192])[:,None,None]*p['brake']*(lamp+bloom*.74)
+ else:rgb+=lamp*53
+ rgb=finish(rgb,key,num)
+ rgb=rgb.clamp(5,255)
+ a=a*.76+.24*F.avg_pool2d(a[None,None],3,1,1)[0,0]
+ # Transfer the lower trim to the damp plane at rough, low specular weight.
+ # Reflect in the world ground, including pitch and heave.
+ mirrored=P@np.diag([1.,-1.,1.,1.])@np.linalg.solve(np.vstack([P,[0,0,0,1]]),np.vstack([B,[0,0,0,1]]))
+ mu,mv,_,_=chart(mirrored,i,num)
+ floorchart=tex([chassis,coated][num],mu+grain*.35,mv+grain*.16,'zeros')
+ tarmac=smooth((mv-570)/205)*floorchart[3]
+ back=t.lerp(back,floorchart[:3],.15*tarmac)
+ out=rgb.clone()
+ occlude=tex(cover,U,V,'zeros')[0]
+ p['wheels']=[]
+ for j in range(2):
+    k=8+j*2;omega=(trace[i+1,k]-trace[i,k])*120
+    wh=wheel(out,P,j,p,float(omega),occlude,a);p['wheels'].append(wh)
+    fx,fy=wh['foot'];rr=wh['axes'][1][1]
+    u=(x-fx)/rr;g=(y-fy)/rr
+    wet=t.exp(-sq((g-.24)/.29)-sq(u/.58))*smooth(g*20)
+    back*=1-.44*wet
+    back+=wet*(.16*grain+1.4)
+    shadow=t.exp(-sq(u/.58)-sq(g/.104))*.5+t.exp(-sq(u/1.03)-sq((g-.24)/.56))*.23
+    back*=1-shadow*smooth((g+.046)*25)
+    aft=sat(u*1.25)*t.exp(-u.clamp_min(0)*.57-sq((g+.105*u)/(.115+.13*u.clamp_min(0))))
+    # Mist leaves the ground along the projected relative air velocity.
+    if j or (num and events):
+        if events and mode!='off':
+            # A short pulse of water from surface scrub. No new contact outside the solver.
+            dt=i/120-events[0]['t']
+            burst=0. if dt<=0 else (1.-math.exp(-46*dt))*math.exp(-5.8*dt)
+            if (num==0 and j==1) or (num==1 and j==0):
+                h1=g+.12*u
+                wetwake=t.exp(-sq(h1/(.16+.12*sat(u*.6))))*sat(u*2)*t.exp(-.65*u.clamp_min(0))
+                back+=(163-back)*wetwake*burst*.44*(1-a)*(.94+.024*grain)
+        anchor=np.array([.86,0,1.40-2.8*j])
+        tail=xy(P,anchor+[-math.sin(beta)*2,.25,-math.cos(beta)*2])-xy(P,anchor)
+        scale=tail[0]/rr;rise=tail[1]/rr
+        zeta=sat(u/max(.1,scale))
+        haze=t.exp(-sq((g-rise*zeta)/(.11+zeta*.48)))*sat(u*1.55)*t.exp(-.47*u.clamp_min(0))
+        back+=(143-back)*haze*min(.47,abs(beta)*1.4+.04)*min(1.,v/13.)*(1-a)*(.95+.018*grain).clamp(.45,1.35)
+    back+=aft*(1-a*.91)*(.65+abs(beta)*9*j)*(v/26)**1.3*29*(.94+.011*grain)
+ # Wet darkening under the sill; contact patches stay in local perspective.
+ return out,a,depth
+def visible(alpha,p):
+ p['witness']=[]
+ for w in p['wheels']:
+    u,v=w['hub'];v=int(v);u=int(u)
+    p['witness'].append(alpha.new_zeros(()) if min(u,v,W-u,H-v)<12 else alpha[max(0,v-11):v+12,max(0,u-11):u+12].mean())
+def render(i):
+ P,cars,(X,Y),sc=paths[i]
+ v=(cars[0][2]['speed']+cars[1][2]['speed'])/2
+ back,slab,grain=environment(P,float(X),float(Y),v,i)
+ col0,a0,z0=vehicle(i,0,*cars[0],back,slab,grain)
+ col1,a1,z1=vehicle(i,1,*cars[1],back,slab,grain)
+ # Z-buffer visibility. No temporal opacity, mesh switching or screen-space translation.
+ front=z0<z1
+ m0=a0*t.where(front,1.,1-a1);m1=a1*t.where(front,1-a0,1.)
+ out=back*(1-m0-m1)+col0*m0+col1*m1
+ p0=cars[0][2];p1=cars[1][2]
+ visible(m0,p0);visible(m1,p1)
+ stat=t.stack([m0.sum(),m1.sum(),a0.sum(),a1.sum(),*(p0.pop('witness')),*(p1.pop('witness')),m0[:,0:3].sum()+m0[:,-3:].sum()+m1[:,0:3].sum()+m1[:,-3:].sum()]).tolist()
+ # Nearest boundary along each row for the trailing witness shot.
+ collision=None
+ if view in (3,4):
+    edge0=t.where(a0>.55,x,-5000.).amax(1)
+    edge1=t.where(a1>.55,x,5000.).amin(1)
+    collision=float((edge1-edge0).min().item())
+ p=dict(edge=collision,time=i/120,scale=sc,a=p0,b=p1,coverage=stat,origin=[X,Y],camera=P.tolist())
+ out=out*(1-.05*(sq((x-640)/640)+sq((y-360)/360)))+1.4+t.randn_like(x)*1.09
+ return out.clamp_(0,255).round().byte().permute(1,2,0).contiguous().cpu().numpy(),p
+def run():
+ t.manual_seed(117)
+ if mode=='test':
+    for i in sorted(set([0,120,peak,240,360,479])):
+        a,p=render(i);cv.imwrite(str(d/f'{name}-{i}.jpg'),a,[1,95])
+    return
+ cmd=[imageio_ffmpeg.get_ffmpeg_exe(),'-loglevel','error','-f','rawvideo','-pixel_format','bgr24','-video_size','1280x720','-framerate','120','-i','-','-an','-c:v','libx264','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-threads','3','-movflags','faststart','-y',str(d/f'{name}.mp4')]
+ proc=sp.Popen(cmd,stdin=sp.PIPE)
+ log=[]
+ try:
+    for i in range(480):
+        a,p=render(i);proc.stdin.write(a.tobytes());log.append(p)
+ finally:proc.stdin.close()
+ assert proc.wait()==0
+ meta=dict(level=level,gain=gain,mode=mode,stage=stage,driver=t.cuda.get_device_name(),torch=t.__version__,seconds=time.monotonic()-start,view=view,az=az,height=height,fill=fill,exposure=exposure,frames=log)
+ (d/f'{name}.json').write_text(json.dumps(meta))
+if __name__=='__main__':run()

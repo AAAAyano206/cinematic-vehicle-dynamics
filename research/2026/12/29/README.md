@@ -1,0 +1,7 @@
+# 车辆运动与接触 · 12 月 29 日
+
+[实测](summary.md) · [决策](decisions.md) · [接力](next.md) · [输入与版本](manifest.json) · [跨仓记录](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026/12/29)
+
+双车求解器产生 480 个采样时刻和接触记录。车顶塑性最大约 16 毫米，尚无同车实测标定。
+
+![检视帧](eight.jpg)
