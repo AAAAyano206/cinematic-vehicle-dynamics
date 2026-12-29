@@ -1,0 +1,51 @@
+{
+  "7": [
+    {
+      "t": 1.6982473500569661,
+      "x": 52.937543811474185,
+      "y": 0.20999999999999996,
+      "jn": 5013.140950201552,
+      "jt": 742.4537613964989,
+      "normal_b_to_a": [
+        1.0,
+        0.0
+      ],
+      "impulse_on_a_world_ns": [
+        5013.140950201552,
+        742.4537613964989
+      ],
+      "impulse_on_b_world_ns": [
+        -5013.140950201552,
+        -742.4537613964989
+      ],
+      "contact_a_body_m": [
+        -2.1319999935315366,
+        -0.7100000000000001
+      ],
+      "contact_b_body_m": [
+        2.467999993531542,
+        0.20999999999999996
+      ],
+      "approach_normal_ms": 5.175706698802394,
+      "relative_lateral_at_contact_ms": 3.481067540250666e-18,
+      "relative_lateral_at_cg_ms": 3.3081365952906703e-18,
+      "separation_normal_after_ms": 1.8114973445808387,
+      "yaw_rate_before_rad_s": [
+        -3.085364787650482e-19,
+        1.9646224758595542e-19
+      ],
+      "yaw_rate_after_rad_s": [
+        0.8269534142879924,
+        -0.3261992798249802
+      ],
+      "relative_lateral_after_at_contact_ms": -3.6625403474728656e-17,
+      "linear_momentum_residual_ns": 1.4014811261250411e-14,
+      "angular_impulse_residual_nms": [
+        0.0,
+        0.0
+      ],
+      "kinetic_energy_dissipated_j": 8432.62783934921
+    }
+  ],
+  "7-off": []
+}

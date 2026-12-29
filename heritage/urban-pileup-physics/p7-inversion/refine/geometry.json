@@ -1,0 +1,410 @@
+{
+  "60": {
+    "geometry": {
+      "ab_outer_after_trip": {
+        "minimum_signed_sat_gap_m": 0.16321956383042036,
+        "minimum_s": 1.5425,
+        "overlap_s": [],
+        "samples_overlap": 0
+      },
+      "ab_shell_after_trip": {
+        "minimum_signed_sat_gap_m": 0.47556229774733794,
+        "minimum_s": 1.5425,
+        "overlap_s": [],
+        "samples_overlap": 0
+      },
+      "ab_inner_after_trip": {
+        "minimum_signed_sat_gap_m": 0.7139983145360382,
+        "minimum_s": 1.5425,
+        "overlap_s": [],
+        "samples_overlap": 0
+      },
+      "b_curb_outer": {
+        "minimum_signed_sat_gap_m": 1.9203287300021934,
+        "minimum_s": 1.886666667,
+        "overlap_s": [],
+        "samples_overlap": 0
+      },
+      "a_curb_outer": {
+        "minimum_signed_sat_gap_m": -0.42662841319651845,
+        "minimum_s": 1.543333333,
+        "overlap_s": [
+          [
+            1.498333333,
+            1.743333333
+          ]
+        ],
+        "samples_overlap": 295
+      }
+    },
+    "roof": {
+      "header": {
+        "highest_loaded_anchor_z_m": -1.9972007817448123e-05,
+        "loaded_samples_above_road": 0,
+        "minimum_anchor_z_m": -0.06304211880445654
+      },
+      "swapped_left_right": {
+        "highest_loaded_anchor_z_m": 1.1196487151727652,
+        "loaded_samples_above_road": 2091,
+        "minimum_anchor_z_m": -0.07142451615106948
+      },
+      "first_permanent_crush_s": 2.485833333,
+      "final_local_crush_m_in_csv_order": [
+        0.0,
+        0.0,
+        0.016237397,
+        0.002537856
+      ]
+    },
+    "old_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "curb": [
+      {
+        "interval_s": [
+          1.5425,
+          1.561666667
+        ],
+        "first_contact_estimate_world_xyz_m": [
+          63.816004101147676,
+          -0.7109764810237666,
+          0.1336640868750107
+        ],
+        "first_proxy": "front_right",
+        "candidate_faces_while_positive": [
+          "bevel",
+          "back"
+        ],
+        "maximum_proxy_penetration_m": 0.16468436889289273
+      },
+      {
+        "interval_s": [
+          1.665,
+          1.683333333
+        ],
+        "first_contact_estimate_world_xyz_m": [
+          64.07222011164541,
+          -0.5780983531430275,
+          0.27870046019994255
+        ],
+        "first_proxy": "rear_right",
+        "candidate_faces_while_positive": [
+          "bevel",
+          "top"
+        ],
+        "maximum_proxy_penetration_m": 0.08699812380786309
+      }
+    ],
+    "ground_frames": 184,
+    "load_tail": 3824.448172145
+  },
+  "61": {
+    "geometry": {
+      "ab_outer_after_trip": {
+        "minimum_signed_sat_gap_m": 0.1631962050713156,
+        "minimum_s": 1.5425,
+        "overlap_s": [],
+        "samples_overlap": 0
+      },
+      "ab_shell_after_trip": {
+        "minimum_signed_sat_gap_m": 0.4755447321331374,
+        "minimum_s": 1.5425,
+        "overlap_s": [],
+        "samples_overlap": 0
+      },
+      "ab_inner_after_trip": {
+        "minimum_signed_sat_gap_m": 0.7139811978623634,
+        "minimum_s": 1.5425,
+        "overlap_s": [],
+        "samples_overlap": 0
+      },
+      "b_curb_outer": {
+        "minimum_signed_sat_gap_m": 1.9203287300021934,
+        "minimum_s": 1.886666667,
+        "overlap_s": [],
+        "samples_overlap": 0
+      },
+      "a_curb_outer": {
+        "minimum_signed_sat_gap_m": -0.42663353513934077,
+        "minimum_s": 1.543333333,
+        "overlap_s": [
+          [
+            1.498333333,
+            1.743333333
+          ]
+        ],
+        "samples_overlap": 295
+      }
+    },
+    "roof": {
+      "header": {
+        "highest_loaded_anchor_z_m": -6.921527426428931e-06,
+        "loaded_samples_above_road": 0,
+        "minimum_anchor_z_m": -0.06313694829532346
+      },
+      "swapped_left_right": {
+        "highest_loaded_anchor_z_m": 1.1206659058153776,
+        "loaded_samples_above_road": 1378,
+        "minimum_anchor_z_m": -0.07175259601884387
+      },
+      "first_permanent_crush_s": 2.480833333,
+      "final_local_crush_m_in_csv_order": [
+        0.0,
+        0.0,
+        0.016504568,
+        0.004446886
+      ]
+    },
+    "old_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "curb": [
+      {
+        "interval_s": [
+          1.5425,
+          1.561666667
+        ],
+        "first_contact_estimate_world_xyz_m": [
+          63.816001487239745,
+          -0.7109822039798974,
+          0.13366759225127609
+        ],
+        "first_proxy": "front_right",
+        "candidate_faces_while_positive": [
+          "bevel",
+          "back"
+        ],
+        "maximum_proxy_penetration_m": 0.16462781523845949
+      },
+      {
+        "interval_s": [
+          1.665,
+          1.683333333
+        ],
+        "first_contact_estimate_world_xyz_m": [
+          64.07188089626901,
+          -0.5780319119722642,
+          0.27823179724796704
+        ],
+        "first_proxy": "rear_right",
+        "candidate_faces_while_positive": [
+          "bevel",
+          "top"
+        ],
+        "maximum_proxy_penetration_m": 0.08806295628134064
+      }
+    ],
+    "ground_frames": 185,
+    "load_tail": 7626.085575676
+  },
+  "62": {
+    "geometry": {
+      "ab_outer_after_trip": {
+        "minimum_signed_sat_gap_m": 0.16318431553331791,
+        "minimum_s": 1.5425,
+        "overlap_s": [],
+        "samples_overlap": 0
+      },
+      "ab_shell_after_trip": {
+        "minimum_signed_sat_gap_m": 0.47553586377461343,
+        "minimum_s": 1.5425,
+        "overlap_s": [],
+        "samples_overlap": 0
+      },
+      "ab_inner_after_trip": {
+        "minimum_signed_sat_gap_m": 0.7139725539825363,
+        "minimum_s": 1.5425,
+        "overlap_s": [],
+        "samples_overlap": 0
+      },
+      "b_curb_outer": {
+        "minimum_signed_sat_gap_m": 1.9203287300021934,
+        "minimum_s": 1.886666667,
+        "overlap_s": [],
+        "samples_overlap": 0
+      },
+      "a_curb_outer": {
+        "minimum_signed_sat_gap_m": -0.42662776924338014,
+        "minimum_s": 1.543333333,
+        "overlap_s": [
+          [
+            1.498333333,
+            1.743333333
+          ]
+        ],
+        "samples_overlap": 295
+      }
+    },
+    "roof": {
+      "header": {
+        "highest_loaded_anchor_z_m": -0.00011705171730702624,
+        "loaded_samples_above_road": 0,
+        "minimum_anchor_z_m": -0.06384085505530102
+      },
+      "swapped_left_right": {
+        "highest_loaded_anchor_z_m": 1.1231725235614642,
+        "loaded_samples_above_road": 2698,
+        "minimum_anchor_z_m": -0.07333368347977798
+      },
+      "first_permanent_crush_s": 2.485,
+      "final_local_crush_m_in_csv_order": [
+        0.0,
+        0.0,
+        0.018491916,
+        0.003728396
+      ]
+    },
+    "old_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "curb": [
+      {
+        "interval_s": [
+          1.5425,
+          1.561666667
+        ],
+        "first_contact_estimate_world_xyz_m": [
+          63.81600039844893,
+          -0.7109850661521552,
+          0.13366959837322814
+        ],
+        "first_proxy": "front_right",
+        "candidate_faces_while_positive": [
+          "bevel",
+          "back"
+        ],
+        "maximum_proxy_penetration_m": 0.16464614970971841
+      },
+      {
+        "interval_s": [
+          1.665,
+          1.683333333
+        ],
+        "first_contact_estimate_world_xyz_m": [
+          64.07200808862379,
+          -0.5780256005701486,
+          0.27837188690734094
+        ],
+        "first_proxy": "rear_right",
+        "candidate_faces_while_positive": [
+          "bevel",
+          "top"
+        ],
+        "maximum_proxy_penetration_m": 0.0877066923208067
+      }
+    ],
+    "ground_frames": 184,
+    "load_tail": 4274.269352921
+  },
+  "63": {
+    "geometry": {
+      "ab_outer_after_trip": {
+        "minimum_signed_sat_gap_m": 0.16317852686060874,
+        "minimum_s": 1.5425,
+        "overlap_s": [],
+        "samples_overlap": 0
+      },
+      "ab_shell_after_trip": {
+        "minimum_signed_sat_gap_m": 0.4755314930170016,
+        "minimum_s": 1.5425,
+        "overlap_s": [],
+        "samples_overlap": 0
+      },
+      "ab_inner_after_trip": {
+        "minimum_signed_sat_gap_m": 0.7139682954355528,
+        "minimum_s": 1.5425,
+        "overlap_s": [],
+        "samples_overlap": 0
+      },
+      "b_curb_outer": {
+        "minimum_signed_sat_gap_m": 1.9203287300021934,
+        "minimum_s": 1.886666667,
+        "overlap_s": [],
+        "samples_overlap": 0
+      },
+      "a_curb_outer": {
+        "minimum_signed_sat_gap_m": -0.42662917821294455,
+        "minimum_s": 1.543333333,
+        "overlap_s": [
+          [
+            1.498333333,
+            1.743333333
+          ]
+        ],
+        "samples_overlap": 295
+      }
+    },
+    "roof": {
+      "header": {
+        "highest_loaded_anchor_z_m": -8.252226975624666e-05,
+        "loaded_samples_above_road": 0,
+        "minimum_anchor_z_m": -0.06344904401195806
+      },
+      "swapped_left_right": {
+        "highest_loaded_anchor_z_m": 1.1205303032478913,
+        "loaded_samples_above_road": 1839,
+        "minimum_anchor_z_m": -0.07245113072072562
+      },
+      "first_permanent_crush_s": 2.483333333,
+      "final_local_crush_m_in_csv_order": [
+        0.0,
+        0.0,
+        0.0173881,
+        0.004637336
+      ]
+    },
+    "old_spans": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "curb": [
+      {
+        "interval_s": [
+          1.5425,
+          1.561666667
+        ],
+        "first_contact_estimate_world_xyz_m": [
+          63.8159996932897,
+          -0.7109864948452863,
+          0.13367041253196624
+        ],
+        "first_proxy": "front_right",
+        "candidate_faces_while_positive": [
+          "bevel",
+          "back"
+        ],
+        "maximum_proxy_penetration_m": 0.16463025229009925
+      },
+      {
+        "interval_s": [
+          1.665,
+          1.683333333
+        ],
+        "first_contact_estimate_world_xyz_m": [
+          64.07192325040879,
+          -0.5780090982969018,
+          0.27825480466369285
+        ],
+        "first_proxy": "rear_right",
+        "candidate_faces_while_positive": [
+          "bevel",
+          "top"
+        ],
+        "maximum_proxy_penetration_m": 0.08792422483338141
+      }
+    ],
+    "ground_frames": 185,
+    "load_tail": 4109.687302144
+  }
+}

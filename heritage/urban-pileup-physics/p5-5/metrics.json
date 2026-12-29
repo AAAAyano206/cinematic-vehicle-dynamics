@@ -1,0 +1,57 @@
+{
+  "level": 4,
+  "gain": 0.98,
+  "mode": "hold",
+  "stage": 11,
+  "driver": "NVIDIA GeForce RTX 5090",
+  "torch": "2.14.1+cu130",
+  "seconds": 24.3206421288196,
+  "view": 3,
+  "az": 91.0,
+  "height": 1.51,
+  "fill": 0.94,
+  "exposure": 0.00168,
+  "name": "hero",
+  "frames": 480,
+  "sha256": "bb86944d723997b281f87964ec62acf9db02189e7d5ab47147d22289bbc3ce28",
+  "min_visible": [
+    1.0,
+    0.9971530635905992
+  ],
+  "min_visible_frame": [
+    0,
+    214
+  ],
+  "copper_min_px": 731,
+  "min_motion": 2.838321759259259,
+  "max_motion": 6.649866898148148,
+  "edge_px_max": 0.0,
+  "wheel_alignment": {
+    "a0": {
+      "samples": 480,
+      "median": 0.9480770299398644,
+      "p05": 0.9419589927440675
+    },
+    "a1": {
+      "samples": 480,
+      "median": 0.9468075015100421,
+      "p05": 0.9405031565816679
+    },
+    "b0": {
+      "samples": 480,
+      "median": 0.9436763196304825,
+      "p05": 0.9312971383765971
+    },
+    "b1": {
+      "samples": 480,
+      "median": 0.9414075329021991,
+      "p05": 0.933220191720596
+    }
+  },
+  "screen_gap": [
+    593.0,
+    -6.0,
+    213,
+    494.0
+  ]
+}
