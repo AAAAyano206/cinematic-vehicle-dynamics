@@ -595,6 +595,12 @@
         "local": "research/2026/12/30/frontier",
         "summary": "主动选样改变一个环境，三代部署不变，双通道切断仍复现全部决策",
         "release": false
+      },
+      "选样敏感性": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-frontier",
+        "local": "research/2026/12/30/frontier",
+        "summary": "56种单环境替换仅一处出现方法分歧，组合式让两批损失同时增加",
+        "release": false
       }
     }
   },
