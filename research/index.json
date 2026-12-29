@@ -233,6 +233,12 @@
         "local": "research/2026/12/30/recall",
         "summary": "力差误差下降仍未学到接触记忆，固定回归53题退步；锁定独立扫描",
         "release": false
+      },
+      "机制锁定": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-recall",
+        "local": "research/2026/12/30/recall",
+        "summary": "受控扫描区分历史峰值与第53和106步回声，冻结差分预测",
+        "release": false
       }
     }
   },
