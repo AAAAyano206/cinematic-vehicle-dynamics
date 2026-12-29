@@ -490,6 +490,12 @@
       "local": "research/2026/12/30/aliasing",
       "summary": "隔离执行修正同名覆盖，144个臂次核实使用有界拟合，保护版出现停滞",
       "release": false
+    },
+    "纠错复测": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-aliasing",
+      "local": "research/2026/12/30/aliasing",
+      "summary": "有界拟合已核实，无偏末代仍有45和48条退步，逐题保护导致停滞",
+      "release": false
     }
   }
 }
