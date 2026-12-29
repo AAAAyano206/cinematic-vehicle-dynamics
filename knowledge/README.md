@@ -7,3 +7,5 @@
 [四秒悬架实验](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-suspension) · 四个有质量的轮组、弹塑性支座、轮辋限位与车顶反馈。副车仅平面增量，前轮穿入，转向留出未全部满足滑行要求。首轮与第二轮使用本仓实验内核，第二轮加记子步受力时间。
 
 [四秒全程双车实验](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-register) · 八个惯性轮心、两车全程自由刚体与扫描顶盖承力。第二轮加局部接触、横向限位与频率复测。轮心仍偏出 544 mm。单轴冲量探针未用于出片。 P1 退回，跨模板待验证。
+
+[四秒摄影纠偏 · Cosmos](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-reframe)　从三个频率档的原始近车轮心重算峰值和单帧增量。右前轮偏移均超 519 mm，原始 Spring 只作时序对照。 [配套证据](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-reframe/gate/spring.json)。P1 退回，跨模板待验证。

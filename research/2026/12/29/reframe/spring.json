@@ -1,0 +1,74 @@
+{
+  "calculated_camera": "d8d3a828a6fc8df16279349c7e9434891a5c7e62387238c611db7ccaaa4bcf0c",
+  "physics": {
+    "spring": {
+      "sha256": "14f36eee59130b16d28dd830927654f5965df1f5aff00dfaad95b5681d97bac5",
+      "offset": {
+        "m": 0.5201543599602588,
+        "wheel": "FR",
+        "frame": 192,
+        "over": true
+      },
+      "step": {
+        "m": 0.11408745733061545,
+        "wheel": "FR",
+        "frame": 194,
+        "over": true
+      },
+      "events": [
+        105,
+        184,
+        309
+      ],
+      "end_roll_deg": -181.19857788085938,
+      "door_range_after_177": 0.0,
+      "peak_set_mm": 24.417985916137695
+    },
+    "double": {
+      "sha256": "cf050447f7a8a3f1134bf773b440e9cf45641e4b2aee6e34804b48e9a8ef3e86",
+      "offset": {
+        "m": 0.5196744123109864,
+        "wheel": "FR",
+        "frame": 192,
+        "over": true
+      },
+      "step": {
+        "m": 0.11393972298598813,
+        "wheel": "FR",
+        "frame": 194,
+        "over": true
+      },
+      "events": [
+        105,
+        184,
+        310
+      ],
+      "end_roll_deg": -181.08212280273438,
+      "door_range_after_177": 0.0,
+      "peak_set_mm": 22.403528213500977
+    },
+    "quad": {
+      "sha256": "26a946d0e53ab33f1aa70ef7e4533be6a9d8c4d313adef5295b171b3eb0500aa",
+      "offset": {
+        "m": 0.5194367541188585,
+        "wheel": "FR",
+        "frame": 192,
+        "over": true
+      },
+      "step": {
+        "m": 0.11386614978759908,
+        "wheel": "FR",
+        "frame": 194,
+        "over": true
+      },
+      "events": [
+        105,
+        184,
+        310
+      ],
+      "end_roll_deg": -181.0261688232422,
+      "door_range_after_177": 0.0,
+      "peak_set_mm": 21.496047973632812
+    }
+  }
+}
