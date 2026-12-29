@@ -564,6 +564,12 @@
       "local": "research/2026/12/30/frontier",
       "summary": "将初始误差与代次拆开后，学习规则优于固定时序，锁定偏差检验",
       "release": false
+    },
+    "偏差否决": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-frontier",
+      "local": "research/2026/12/30/frontier",
+      "summary": "偏差下固定亲代九次全胜，触发可观测残差组合与主动取样",
+      "release": false
     }
   }
 }
