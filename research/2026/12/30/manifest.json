@@ -534,6 +534,12 @@
       "local": "research/2026/12/30/frontier",
       "summary": "两条件解除停滞但切断旧测量同样获益，登记跨机制影子反证",
       "release": false
+    },
+    "跨机制锁定": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-frontier",
+      "local": "research/2026/12/30/frontier",
+      "summary": "rho 分支规则迁移至公开 psi，自动选择恰与固定代次重合，冻结独立试算",
+      "release": false
     }
   }
 }
