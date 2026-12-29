@@ -53,4 +53,6 @@ A0 设计、实现与汇总，A1 [残差](review/residual.md)，A2 [表示空间
 
 使用完整主仓、Python 3、NumPy、单线程 CPU 和 C++17。在临时副本保留所有旧档，另存本目录 results 并新建空目录，以 python3 -B 顺序运行 method.py、exam.py、audit.py、expand.py、replay.py、decision.py。仅检查已有首轮记录可运行 audit.py。重跑计时改变文件摘要。
 
+[独立判决](review/verdict.md)覆盖第一轮。池外生成返工由程序复测，未单独签署。
+
 [主仓完整依赖与历史](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-truststep)。执行请使用主仓相对路径。

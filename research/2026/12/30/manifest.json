@@ -408,6 +408,12 @@
       "local": "research/2026/12/30/truststep",
       "summary": "池外历史提案仍输给仅用当前残差的极值拟合，两轮均自动否决",
       "release": false
+    },
+    "独立否决": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-truststep",
+      "local": "research/2026/12/30/truststep",
+      "summary": "独立复核三代同轨，保留无历史强对照，拒绝晋级",
+      "release": false
     }
   }
 }
