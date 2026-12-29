@@ -1,0 +1,11 @@
+{
+  "mode": "coupled",
+  "severe": true,
+  "rate_hz": 1200,
+  "first_load_s": 1.7058333333333335,
+  "released_clips": 4,
+  "impulse_ns": 8960.465974641396,
+  "rear_set_m": 0.1285835529122491,
+  "front_set_m": 0.1519528190901116,
+  "max_momentum_residual_ns": 2.202749700365332e-11
+}

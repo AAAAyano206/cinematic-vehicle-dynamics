@@ -1,0 +1,96 @@
+{
+  "config": {
+    "substeps": 32,
+    "curb": true,
+    "roof_mu": 0.2,
+    "roof_yield_n": 27500,
+    "roof_damping": 15000,
+    "elastic_feedback": false,
+    "steering_gain": 0.38726
+  },
+  "metrics": {
+    "curb_impulse_ns": 7527.21579962785,
+    "roof_impulse_ns": 25193.913811159244,
+    "curb_roll_angular_impulse_nms": -2631.775109907457,
+    "first_trip_point_world_m": [
+      63.815128286209074,
+      -0.7115374947897235,
+      0.13329021983789557
+    ],
+    "first_roof_point_world_m": [
+      83.70826160996026,
+      4.257241456050455,
+      -2.1618887134589038e-05
+    ],
+    "minimum_shell_z_m": -0.03616264512011158,
+    "minimum_corrected_roof_z_m": -0.06344995207668556,
+    "first_car_load_s": 0.88,
+    "first_curb_load_s": 1.5425,
+    "first_roof_load_s": 2.4575,
+    "maximum_absolute_euler_deg": {
+      "yaw": 15.11521534564843,
+      "pitch": 5.809184921631383,
+      "roll": 181.99836040716792
+    },
+    "final_roll_deg": -179.78094172387475,
+    "peak_roof_set_m": 0.017388099981229813,
+    "peak_roof_load_n": 99947.9384546772,
+    "peak_curb_load_n": 439460.8573669852,
+    "final_speed_m_s": 18.722861905023283,
+    "last_0_7_s_minimum_roof_load_n": 4109.687302144454,
+    "last_0_7_s_travel_m": 13.633602667642217,
+    "minimum_component_margin_m": 0.24325371427831022,
+    "handoff_s": 1.475,
+    "qualified_clearance": true,
+    "rate_hz": 1200,
+    "roll_hz": 38400
+  },
+  "impacts": [
+    {
+      "t": 0.8798111343383791,
+      "x": 44.68365624989936,
+      "y": -0.9106293712775719,
+      "jn": 1859.8020847326777,
+      "jt": 523.9584389874974,
+      "normal_b_to_a": [
+        0.14543458600344808,
+        -0.9893678694974917
+      ],
+      "impulse_on_a_world_ns": [
+        780.9692482971609,
+        -1767.479226070736
+      ],
+      "impulse_on_b_world_ns": [
+        -780.9692482971609,
+        1767.479226070736
+      ],
+      "contact_a_body_m": [
+        -0.7097196066820367,
+        0.9299999091766926
+      ],
+      "contact_b_body_m": [
+        2.2789232636235326,
+        -0.9278157749214285
+      ],
+      "approach_normal_ms": 3.178551407407954,
+      "relative_lateral_at_contact_ms": 3.1630602817992997,
+      "relative_lateral_at_cg_ms": 3.2376458462014575,
+      "separation_normal_after_ms": 1.0188954136811377,
+      "yaw_rate_before_rad_s": [
+        -0.13647792929385458,
+        0.08271464482926562
+      ],
+      "yaw_rate_after_rad_s": [
+        -0.0006224002382555162,
+        0.859834853745678
+      ],
+      "relative_lateral_after_at_contact_ms": -1.019257437346503,
+      "linear_momentum_residual_ns": 1.1438736131693928e-09,
+      "angular_impulse_residual_nms": [
+        8.120309979986473e-13,
+        1.2857243048003397e-11
+      ],
+      "kinetic_energy_dissipated_j": 1509.8087898802962
+    }
+  ]
+}

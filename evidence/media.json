@@ -1,0 +1,50 @@
+{
+  "rear.mp4": {
+    "fps": 120,
+    "frames": 480,
+    "duration_s": 4.0,
+    "sha256": "d623ea6baa01a9443ef9e4793de8f2185a977c9051f9db6d75ef9cfa3517a377"
+  },
+  "rear-slow.mp4": {
+    "fps": 24,
+    "frames": 480,
+    "duration_s": 20.0,
+    "sha256": "0ff5c3b7473780ea2ea9b6e3dac396eb4d4bd76ac2574d96899dff28ed5a6c5d"
+  },
+  "side.mp4": {
+    "fps": 120,
+    "frames": 480,
+    "duration_s": 4.0,
+    "sha256": "8bc49e0d609aa866a53a0f03580273c3f7cfe0089f993156ce2ab35a8d2924f6"
+  },
+  "side-slow.mp4": {
+    "fps": 24,
+    "frames": 480,
+    "duration_s": 20.0,
+    "sha256": "58ef141e29105310b9fa9d6b5723b444d06cf415f8112f56ec6970e367ff046b"
+  },
+  "rollover.mp4": {
+    "fps": 120,
+    "frames": 480,
+    "duration_s": 4.0,
+    "sha256": "b7d36b57fda8e461be67e123097ec31a4ef0611fb97e92785af9e19b2149963e"
+  },
+  "rollover-slow.mp4": {
+    "fps": 24,
+    "frames": 480,
+    "duration_s": 20.0,
+    "sha256": "214122f1493a38b541fb82c998e09d7e04b1ba3643762305febafdc1b80d1a60"
+  },
+  "diagnostic.mp4": {
+    "fps": 120,
+    "frames": 480,
+    "duration_s": 4.0,
+    "sha256": "2c10908dbce28e505b89d31a1aef80aa5deda8d06b1daea033b421dcd9f9299d"
+  },
+  "diagnostic-slow.mp4": {
+    "fps": 24,
+    "frames": 480,
+    "duration_s": 20.0,
+    "sha256": "5a3c59be74ac4752018b40d4f7dd13befe2e3d82a94768ea70c947d220cf41f7"
+  }
+}

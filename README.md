@@ -1,0 +1,58 @@
+# Cinematic Vehicle Dynamics
+
+**从双车驾驶输入，重算侧撞、绊轮、翻覆、车顶压溃和倒扣滑行。** 这是面向电影预演的降阶车辆动力学实验。核心只依赖 Python 和 NumPy，可以断网运行。未按实车碰撞试验标定，不用于车辆安全、事故鉴定或伤害预测。
+
+[翻滚原速](https://raw.githubusercontent.com/AAAAyano206/cinematic-vehicle-dynamics/main/media/rollover.mp4) · [五倍慢放](https://raw.githubusercontent.com/AAAAyano206/cinematic-vehicle-dynamics/main/media/rollover-slow.mp4) · [动力学诊断片](https://raw.githubusercontent.com/AAAAyano206/cinematic-vehicle-dynamics/main/media/diagnostic.mp4) · [诊断慢放](https://raw.githubusercontent.com/AAAAyano206/cinematic-vehicle-dynamics/main/media/diagnostic-slow.mp4)
+
+![四秒侧击、路缘绊轮、倒扣连续滑行的原实验抽帧](media/rollover.jpg)
+
+## 直接看结果
+
+| 工况 | 原速 4 秒 | 五倍慢放 20 秒 | 可复核范围 |
+| --- | --- | --- | --- |
+| 偏置追尾 | [120 fps](https://raw.githubusercontent.com/AAAAyano206/cinematic-vehicle-dynamics/main/media/rear.mp4) | [24 fps](https://raw.githubusercontent.com/AAAAyano206/cinematic-vehicle-dynamics/main/media/rear-slow.mp4) | 两条承力路径、不可逆压溃和四个卡扣断开 |
+| 车门侧撞 | [120 fps](https://raw.githubusercontent.com/AAAAyano206/cinematic-vehicle-dynamics/main/media/side.mp4) | [24 fps](https://raw.githubusercontent.com/AAAAyano206/cinematic-vehicle-dynamics/main/media/side-slow.mp4) | 门梁、立柱、门槛和对车前角反馈，玻璃来自历史渲染 |
+| 侧撞后翻覆 | [120 fps](https://raw.githubusercontent.com/AAAAyano206/cinematic-vehicle-dynamics/main/media/rollover.mp4) | [24 fps](https://raw.githubusercontent.com/AAAAyano206/cinematic-vehicle-dynamics/main/media/rollover-slow.mp4) | 同一镜头内继承旧伤、接地压顶并持续滑行 |
+| 本次独立重算 | [120 fps](https://raw.githubusercontent.com/AAAAyano206/cinematic-vehicle-dynamics/main/media/diagnostic.mp4) | [24 fps](https://raw.githubusercontent.com/AAAAyano206/cinematic-vehicle-dynamics/main/media/diagnostic-slow.mp4) | 一米网格俯视图、滚转截面、三路载荷和两处永久变形 |
+
+前三对是主仓既有的原创研究片，分别来自 P6.6、P6.5r、P7.6c。第四对由新包重新积分并绘制。每对均为相同的 480 个视频包，慢放只改时间戳。影片无声。原实验的侧面摄影投影、背面近似和程序底盘仍可见，电影级视觉验收未通过。车在第 4 秒仍有 18.72 m/s，片中没有滑停。
+
+## 从零运行
+
+使用 Python 3.10 或更高版本。下列命令在仓库外的空目录开始。Windows 可将激活命令换成 `.venv\Scripts\activate`。
+
+```bash
+git clone https://github.com/AAAAyano206/cinematic-vehicle-dynamics.git
+cd cinematic-vehicle-dynamics
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install .
+python -m cinematic_vehicle_dynamics --substeps 32 --dataset --out output/roll
+python -m cinematic_vehicle_dynamics --no-curb --out output/flat
+python -m cinematic_vehicle_dynamics --case rear --out output/rear
+python -m unittest discover -s tests -v
+```
+
+重画诊断片需要 OpenCV 和含 libx264、setts 的 FFmpeg。将 ffmpeg 和 ffprobe 放入 PATH，再执行下面三行。无需显卡、云端凭据、模型权重或主仓目录。
+
+```bash
+python -m pip install '.[video]'
+cvd --substeps 32 --video --out output/review
+python examples/verify_media.py
+```
+
+默认快速档为每个输出数据间隔做 4 个翻滚积分子步。精细档为 32 个子步。两个档位的双车碰撞段均为 1,200 Hz。空路面对照默认运行快速档，请对比同档基线。
+
+## 一次试验能回答什么
+
+用相同驾驶输入，仅移除路缘，侧撞仍然发生，车身回正，车顶载荷降为零。将门部反力换为纯弹性对照，法向冲量改变，末态翻滚角也随之改变。入口与输出之间没有读取轨迹表或视频帧。
+
+| 同一场景 | 侧撞法向冲量 N·s | 末态滚转 | 车顶永久压入峰值 |
+| --- | ---: | ---: | ---: |
+| [快速档](evidence/fast.json) | 1859.80 | −179.75° | 16.24 mm |
+| [仅去掉路缘](evidence/control.json) | 1859.80 | 约 0° | 0 mm |
+| [仅提高顶棚屈服阈值](evidence/hard.json) | 1859.80 | −152.70° | 0 mm |
+| [仅改侧撞反力](evidence/elastic.json) | 2186.86 | −113.63° | 21.01 mm |
+| [精细档](evidence/base.json) | 1859.80 | −179.78° | 17.39 mm |
+
+[架构与物理模型](docs/architecture.md) · [接口、复跑与反事实](docs/guide.md) · [验证、已知误差与素材来源](docs/validation.md) · [研究迁移索引](docs/migration.md) · [电影制作主仓](https://github.com/AAAAyano206/epic-scene-replication)

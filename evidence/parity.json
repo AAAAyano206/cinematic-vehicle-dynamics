@@ -1,0 +1,79 @@
+[
+  {
+    "source": "research/2026-12-28-inversion/refine/63a.csv",
+    "export": "base/a.csv",
+    "shape": [
+      4801,
+      19
+    ],
+    "max_abs_error": 0.0,
+    "source_sha256": "9e9e5a77cea9ea7d18ea42ea596e815f05c0f47fd6d42e6f0009fe4667ffe604",
+    "export_sha256": "9e9e5a77cea9ea7d18ea42ea596e815f05c0f47fd6d42e6f0009fe4667ffe604"
+  },
+  {
+    "source": "research/2026-12-28-inversion/dynamics/42b.csv",
+    "export": "base/b.csv",
+    "shape": [
+      4801,
+      19
+    ],
+    "max_abs_error": 0.0,
+    "source_sha256": "eb5555d328dd2fa9aa8492c056b169fe0fa16b829b72fd69e6ae8648847785bd",
+    "export_sha256": "eb5555d328dd2fa9aa8492c056b169fe0fa16b829b72fd69e6ae8648847785bd"
+  },
+  {
+    "source": "research/2026-12-28-inversion/refine/63structure.csv",
+    "export": "base/damage.csv",
+    "shape": [
+      4801,
+      20
+    ],
+    "max_abs_error": 0.0,
+    "source_sha256": "0b1820b80088bac4f39760431add4ad1918a85f35a4b057cc24ca03906e7389b",
+    "export_sha256": "0b1820b80088bac4f39760431add4ad1918a85f35a4b057cc24ca03906e7389b"
+  },
+  {
+    "source": "research/2026-12-28-rupture/impact/22a.csv",
+    "export": "rear/a.csv",
+    "shape": [
+      4801,
+      19
+    ],
+    "max_abs_error": 0.0,
+    "source_sha256": "50c726a049ff9a933963093bb8b4bacf01c2ce246ddf819efe5ae475369c3b7d",
+    "export_sha256": "50c726a049ff9a933963093bb8b4bacf01c2ce246ddf819efe5ae475369c3b7d"
+  },
+  {
+    "source": "research/2026-12-28-rupture/impact/22b.csv",
+    "export": "rear/b.csv",
+    "shape": [
+      4801,
+      19
+    ],
+    "max_abs_error": 0.0,
+    "source_sha256": "5a79e296b0d8563aa5312acdaa3a627a702b4e90151294a03b7d3cc300aa0f65",
+    "export_sha256": "5a79e296b0d8563aa5312acdaa3a627a702b4e90151294a03b7d3cc300aa0f65"
+  },
+  {
+    "source": "research/2026-12-28-rupture/impact/22pulse.csv",
+    "export": "rear/pulse.csv",
+    "shape": [
+      4801,
+      20
+    ],
+    "max_abs_error": 0.0,
+    "source_sha256": "2278aaf4af8f23c2c72169e4a7fa9ca84a4dde1c3927f194b1f4cd5f55caf9f7",
+    "export_sha256": "2278aaf4af8f23c2c72169e4a7fa9ca84a4dde1c3927f194b1f4cd5f55caf9f7"
+  },
+  {
+    "source": "research/2026-12-28-rupture/impact/22structure.csv",
+    "export": "rear/structure.csv",
+    "shape": [
+      4801,
+      7
+    ],
+    "max_abs_error": 0.0,
+    "source_sha256": "360e701d550d89c866d1f3d6622dc54a257dd4d210feb4293a43bc952e982ae4",
+    "export_sha256": "360e701d550d89c866d1f3d6622dc54a257dd4d210feb4293a43bc952e982ae4"
+  }
+]
