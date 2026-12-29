@@ -215,6 +215,12 @@
       "local": "research/2026/12/29/counter",
       "summary": "六条研究线共3072工况首末代轨迹复算一致，锁定反例学习对照",
       "release": false
+    },
+    "全域删项": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-counter",
+      "local": "research/2026/12/29/counter",
+      "summary": "低激励能查出离面失稳，全域删项新增56题末速度方向错误，冻结局部作用域对照",
+      "release": false
     }
   }
 }
