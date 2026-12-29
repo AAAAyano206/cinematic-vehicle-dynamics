@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-12-30",
+    "timezone": "Asia/Shanghai",
+    "engine": "cinematic-vehicle-dynamics",
+    "goal": "",
+    "limitations": "",
+    "next": "",
+    "source": {},
+    "media": "",
+    "film_sha256": "",
+    "stage": "",
+    "passed": false,
+    "onset": {
+      "预登记": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-onset",
+        "local": "research/2026/12/30/onset",
+        "summary": "冻结7200点与3072题，按首次越界自动选择观测量和条件表达式",
+        "release": false
+      }
+    }
+  },
+  {
     "date": "2026-12-29",
     "timezone": "Asia/Shanghai",
     "engine": "cinematic-vehicle-dynamics",
