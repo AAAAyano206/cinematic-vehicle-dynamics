@@ -55,4 +55,12 @@ A0 设计实现与裁判，A1 测点，A2 [假设](review/hypothesis.md)，A3 [�
 
 完整主仓，Python 3、NumPy、C++17，单线程 CPU。只读归档使用 python3 -B audit.py 与 python3 -B compare.py。重建时在临时副本另存本实验 results 并新建空目录，保留先前依赖，以 python3 -B 顺序执行 observe.py、assess.py、repeat.py、recheck.py、decision.py。执行计时会改变文件摘要。
 
+## 事后测点检查
+
+[离线检查](pairs.py) · [缓存结果](results/pairs.json) · [A1 可辨识性复核](review/design.md)
+
+只用无偏首轮缓存，24 条中仅 6 条两臂脉冲时刻相同。合并三代后，在 0.25 至 15 的频率网格逐点重拟合幅度，主动、随机均选中 5.005。仅在同冲击 6 条中，主动、随机分别选中 4.995 与 5.000。按残差平方和距最低不超过 0.16 的网格跨度，后者分别为 0.020 和 0.025。此为事后诊断，跨度不作置信区间。设计指标提高未转化为稳定的参数或闭环优势。另存复现时可在首轮锁后执行 pairs.py。
+
+[独立判决](review/verdict.md)覆盖首轮。漂移下第二代拒绝历史将平均固定力误差从强制合并的 288.751 N 降至 6.692 N，仍有 1 条查询和 2 个探测点退步。八组噪声返工由程序复核，未另行独立签署。
+
 [主仓完整依赖与历史](https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-abstain)。执行请使用主仓相对路径。
