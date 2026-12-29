@@ -168,6 +168,12 @@
         "local": "research/2026/12/29/rival",
         "summary": "两批全部主动、随机、被动和切断分支预测锁定，尚未生成查询真值",
         "release": false
+      },
+      "双批复验": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-rival",
+        "local": "research/2026/12/29/rival",
+        "summary": "竞争机制末代仅漏报一次，第一代离面发散，继承与随机对照未通过",
+        "release": false
       }
     }
   }

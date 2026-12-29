@@ -1,0 +1,5 @@
+0 chi limits []
+1 psi limits [('start', 1), ('first', 1), ('frozen', 1), ('restart', 1), ('remove2g2', 1), ('old1', 1), ('old2', 1), ('amplitudefirst', 1), ('amplitudesecond', 1), ('disagreefirst', 1), ('distancefirst', 1), ('distancesecond', 1), ('distancethird', 1), ('passivefirst', 1), ('passivesecond', 1), ('passivethird', 1)]
+2 chi limits []
+3 psi limits []
+exact 34.9130358339753

@@ -1,0 +1,16 @@
+chi accepted 4 slots [7, 8, 9, 10, 11] mode change True
+first different proposals 6 decision 14 14 changed forecasts 128
+second different proposals 6 decision 6 0 changed forecasts 128
+third different proposals 6 decision 10 14 changed forecasts 128
+psi accepted 8 slots [11] mode change True
+first different proposals 6 decision 0 0 changed forecasts 0
+second different proposals 6 decision 4 4 changed forecasts 125
+third different proposals 6 decision 12 0 changed forecasts 128
+chi accepted 5 slots [6, 7, 8, 9, 10, 11] mode change True
+first different proposals 6 decision 0 0 changed forecasts 0
+second different proposals 6 decision 4 0 changed forecasts 66
+third different proposals 6 decision 0 0 changed forecasts 66
+psi accepted 6 slots [] mode change False
+first different proposals 0 decision 2 2 changed forecasts 0
+second different proposals 0 decision 0 0 changed forecasts 0
+third different proposals 0 decision 0 0 changed forecasts 0
