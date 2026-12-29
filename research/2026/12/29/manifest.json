@@ -101,6 +101,12 @@
       "local": "research/2026/12/29/probe",
       "summary": "冻结主动干预与随机对照，试验观测响应能否指导新状态生成",
       "release": false
+    },
+    "初次筛查": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-29-probe",
+      "local": "research/2026/12/29/probe",
+      "summary": "主动测量未胜被动，周期驱动发生一次限幅，保留失败",
+      "release": false
     }
   }
 }
