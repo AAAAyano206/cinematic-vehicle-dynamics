@@ -608,6 +608,14 @@
         "summary": "凌晨14项实验、67条执行记录，双通道切断复现全部432次决策，未达L4",
         "release": false
       }
+    },
+    "kernel": {
+      "权重对照": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-kernel",
+        "local": "research/2026/12/30/kernel",
+        "summary": "两台机器12卡完成配对，继承权重没有胜过累计重训",
+        "release": false
+      }
     }
   },
   {
