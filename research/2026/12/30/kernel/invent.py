@@ -195,6 +195,7 @@ def fit(X, R, prior=None):
             "validation_environments": count - first_fold if count > 1 else 0,
             "inherited_prefix": first_fold,
             "validation": scores,
+            "candidates": families,
             "fold_trials": stats,
             "full_trials": final_search,
         },

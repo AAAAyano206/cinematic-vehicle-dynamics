@@ -614,6 +614,12 @@
       "local": "research/2026/12/30/kernel",
       "summary": "两台机器12卡完成配对，继承权重没有胜过累计重训",
       "release": false
+    },
+    "规则否决": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-kernel",
+      "local": "research/2026/12/30/kernel",
+      "summary": "条件规则输给独立简化方法，固定二选一无法形成三代严格改进链",
+      "release": false
     }
   }
 }

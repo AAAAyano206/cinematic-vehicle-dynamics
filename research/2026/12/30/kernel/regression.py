@@ -44,11 +44,11 @@ def load_bank():
 
     records = lock["active"]
     environment_ids = [(record["seed"], record["index"]) for record in records]
-    active_logs = [(log["pool"][i]["seed"], log["pool"][i]["index"])
-                   for log in lock["logs"] for i in log["active"]]
+    selected_records = [log["pool"][i] for log in lock["logs"] for i in log["active"]]
     require(len(records) == len(set(environment_ids)) == 24, "expected 24 active environments")
-    require(environment_ids == active_logs, "active environment order differs from selection logs")
     require([len(log["active"]) for log in lock["logs"]] == [8, 8, 8], "invalid round sizes")
+    require([{k: v for k, v in row.items() if k != "costs"} for row in records] == selected_records,
+            "active environments differ from selection logs")
     features, regret = grammar.arrays(records)
     require(features.shape == (72, 8) and regret.shape == (72, 2), "invalid grammar arrays")
     require(np.isfinite(features).all() and np.isfinite(regret).all(), "non-finite grammar arrays")
@@ -152,7 +152,7 @@ def default_policies(lock, decisions):
 
 
 def load_actions(path, expected_sha, count):
-    data = json.loads(path.read_text())
+    data = json.load(sys.stdin) if path == "-" else json.loads(Path(path).read_text())
     require(data["grammar_sha256"] == expected_sha, "action file is tied to a different grammar lock")
     require(isinstance(data["policies"], dict) and data["policies"], "specify one or more policies")
     for name, actions in data["policies"].items():
@@ -222,7 +222,7 @@ def score_policies(decisions, policies, scores, inactive, comparisons, details=F
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ledger", action="store_true", help="print ordered decisions without replay")
-    parser.add_argument("--actions", type=Path, help="JSON with grammar_sha256 and named 72-action lists")
+    parser.add_argument("--actions", metavar="FILE", help="JSON action manifest, or '-' for stdin")
     parser.add_argument("--details", action="store_true", help="include per-decision physical metrics")
     parser.add_argument("--compare", nargs=2, action="append", default=[], metavar=("POLICY", "BASELINE"))
     args = parser.parse_args()
