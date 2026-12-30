@@ -43,7 +43,7 @@ def predict(model, X):
     return result
 
 
-def _library(x, pivot=None):
+def _library(x, prior=None):
     centers = x.mean(axis=0)
     scales = x.std(axis=0)
     scales[scales < EPSILON] = 1.0
@@ -55,10 +55,12 @@ def _library(x, pivot=None):
         for j in range(i + 1, FEATURES)
     ]
     historical = []
-    if pivot is not None:
-        # Lift an earlier raw split into a new pre-decision interaction. The
-        # pivot stays raw, so expression depth cannot grow with generations.
-        historical = [{"factors": [factor], "margin": pivot} for factor in factors]
+    if prior is not None:
+        # Lift a committed split into a new pre-decision interaction. Reuse
+        # only its first split so expression depth cannot grow with generations.
+        pivot = prior["rules"][0]
+        margin = {"term": pivot["term"], "threshold": pivot["threshold"]}
+        historical = [{"factors": [factor], "margin": margin} for factor in factors]
     return raw, products, historical
 
 
@@ -128,24 +130,19 @@ def _scoped_edits(x, costs, groups, base, terms, stats):
     return max(candidates, key=lambda candidate: candidate[1])[0]
 
 
-def _candidates(x, costs, groups, history, stats, cold=None):
-    raw, products, historical = _library(x, None if history is None else history["pivot"])
-    if cold is None:
-        constant = {"default": int(costs.sum(axis=0).argmin()), "rules": []}
-        baseline = _search(x, costs, groups, constant, raw, None, stats)[0]
-        options = {
-            "constant": constant,
-            "raw_threshold": baseline,
-            "product_threshold": _search(x, costs, groups, constant, products, None, stats)[0],
-            "raw_within_branch": _scoped_edits(x, costs, groups, baseline, raw, stats),
-            "product_within_branch": _scoped_edits(x, costs, groups, baseline, products, stats),
-        }
-    else:
-        options = dict(cold)
-        baseline = options["raw_threshold"]
-    if history is not None:
-        options["prior"] = {"default": history["default"], "rules": history["rules"]}
-    if historical:
+def _candidates(x, costs, groups, ancestor, stats):
+    raw, products, historical = _library(x, ancestor)
+    constant = {"default": int(costs.sum(axis=0).argmin()), "rules": []}
+    baseline = _search(x, costs, groups, constant, raw, None, stats)[0]
+    options = {
+        "constant": constant,
+        "raw_threshold": baseline,
+        "product_threshold": _search(x, costs, groups, constant, products, None, stats)[0],
+        "raw_within_branch": _scoped_edits(x, costs, groups, baseline, raw, stats),
+        "product_within_branch": _scoped_edits(x, costs, groups, baseline, products, stats),
+    }
+    if ancestor is not None:
+        options["prior"] = ancestor
         options["prior_margin_interaction"] = _scoped_edits(
             x, costs, groups, baseline, historical, stats
         )
@@ -200,21 +197,20 @@ def fit(X, R, prior=None):
     regrets = costs - costs.min(axis=1, keepdims=True)
     count = len(x) // GROUP_SIZE
     groups = np.arange(len(x)) // GROUP_SIZE
-    history = None
+    ancestor = None
     prefix = 0
     if prior is not None and prior.get("version") == VERSION:
-        if 0 < prior["environments"] < count:
+        if 0 < prior["environments"] < count and prior["rules"]:
             prefix = prior["environments"]
-            history = prior
+            ancestor = {"default": prior["default"], "rules": prior["rules"]}
 
     fold_trials = {"terms": 0, "thresholds": 0}
     full_trials = {"terms": 0, "thresholds": 0}
     cold_losses = {}
     warm_losses = {}
-    validation_groups = range(count) if count > 1 else ()
-    for group in validation_groups:
+    for group in range(count) if count > 1 else ():
         held = groups == group
-        anchor = history if group >= prefix else None
+        anchor = ancestor if group >= prefix else None
         candidates = _candidates(x[~held], regrets[~held], groups[~held], anchor, fold_trials)
         for name, candidate in candidates.items():
             actions = predict(candidate, x[held])
@@ -225,7 +221,7 @@ def fit(X, R, prior=None):
                 cold_losses.setdefault(name, []).append(loss)
 
     cold = _candidates(x, regrets, groups, None, full_trials)
-    cold_scores = {}
+    cold_scores = {name: _measure(np.asarray(loss)) for name, loss in cold_losses.items()}
     cut = "constant"
     if cold_losses:
         reference = np.asarray(cold_losses["raw_threshold"])
@@ -238,19 +234,17 @@ def fit(X, R, prior=None):
     winner = cut
     paired = {}
     if warm_losses:
-        candidates = _candidates(x, regrets, groups, history, full_trials, cold)
+        warm = _candidates(x, regrets, groups, ancestor, full_trials)
+        candidates = {**cold, **{name: warm[name] for name in warm_losses}}
         reference = np.asarray(cold_losses[cut][prefix:])
         new = {cut: reference, **{name: np.asarray(loss) for name, loss in warm_losses.items()}}
         paired = {name: _measure(loss, reference) for name, loss in new.items()}
         winner = _select(warm_losses.keys(), paired, candidates, cut)
-    splits = cold["raw_threshold"]["rules"]
-    pivot = {key: splits[0][key] for key in ("term", "threshold")} if splits else None
     return {
         **candidates[winner],
         "version": VERSION,
         "environments": count,
         "family": winner,
-        "pivot": pivot,
         "search": {
             "cut_family": cut,
             "cold_grouped_validation": cold_scores,

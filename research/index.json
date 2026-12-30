@@ -627,6 +627,12 @@
         "local": "research/2026/12/30/kernel",
         "summary": "研究代理根据反例重写算法，原主动前缀平均遗憾升至1.90346，拒绝晋级",
         "release": false
+      },
+      "物理反证": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-kernel",
+        "local": "research/2026/12/30/kernel",
+        "summary": "十二卡闭环搜索产生69个部署方程，第三代9个种子改变物理行为，均有逐题退步",
+        "release": false
       }
     }
   },

@@ -2,7 +2,9 @@
 
 import json
 from pathlib import Path
+import sys
 
+sys.dont_write_bytecode = True
 import regression
 
 FROZEN_BRIDGE_SHA = "560eb46cab245b9c64a2ca51437e4562ac0dde7718d4cf0a1696a36fcce9754c"

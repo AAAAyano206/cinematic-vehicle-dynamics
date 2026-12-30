@@ -127,28 +127,12 @@ def _exceeded(states):
     return int(np.any((acc > 100_000) | (states["f"] > 1_000_000), axis=1).sum())
 
 
-def _fit_step(base, reference, derivatives):
-    # Give the three channels their existing development scales and equal time mass.
-    system = []
-    target = []
-    for key, units in zip(FIELDS, UNITS):
-        size = base[key].size
-        scale = units * np.sqrt(size)
-        system.append(derivatives[key].reshape(size, -1) / scale)
-        target.append((reference[key] - base[key]).ravel() / scale)
-    matrix = np.concatenate(system)
-    target = np.concatenate(target)
-    rms = np.maximum(np.linalg.norm(matrix, axis=0), 1e-12)
-    normalized = matrix / rms
-    ridge = 1e-6 * np.eye(len(rms))
-    return np.linalg.solve(normalized.T @ normalized + ridge, normalized.T @ target) / rms
-
-
 def _proposals(parent, x, base, reference, existing, parent_scores):
     q = base["q"][:, :-1]
     shapes = _shapes(q)
+    old_terms = {tuple(term) for term in parent["terms"]}
     shapes = [shape for shape in shapes if all(
-        [center, width] not in parent["terms"] for center, width, _ in shape)]
+        (center, width) not in old_terms for center, width, _ in shape)]
     if not shapes:
         return [], 0
     forces = [_feature(q, shape) for shape in shapes]
@@ -159,6 +143,8 @@ def _proposals(parent, x, base, reference, existing, parent_scores):
     else:
         new = _propagate(parent, x, base, np.stack(forces, axis=-1))
         combined = {key: np.concatenate([existing[key], new[key]], axis=-1) for key in FIELDS}
+    if not all(np.isfinite(combined[key]).all() for key in FIELDS):
+        return [], 0
     n_old = len(parent["weights"])
     # Compress full Jacobians into a shared normal system once per parent.
     gram = np.zeros((n_old + len(shapes), n_old + len(shapes)))
