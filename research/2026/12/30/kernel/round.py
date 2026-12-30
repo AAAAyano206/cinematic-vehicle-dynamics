@@ -9,9 +9,15 @@ def trial(name,approved):
     path=D/(name+'.py')
     if path.is_symlink() or sha(path)!=approved:raise ValueError('unreviewed method version')
     files=[path]+[D/(k+'.py')for k in ['grow','solvercheck','regression']]
-    for node in ast.walk(ast.parse(path.read_text())):
-        if isinstance(node,ast.ImportFrom) and (D/(str(node.module)+'.py')).exists():
-            files.append(D/(node.module+'.py'))
+    for source in files:
+        for node in ast.walk(ast.parse(source.read_text())):
+            modules=([node.module] if isinstance(node,ast.ImportFrom) else
+                     [m.name for m in node.names] if isinstance(node,ast.Import) else [])
+            for module in modules:
+                dep=D/(str(module)+'.py')
+                if dep.is_file() and dep not in files:
+                    if dep.is_symlink():raise ValueError('symbolic dependency')
+                    files.append(dep)
     manifest={f.name:sha(f) for f in files}
     target=D/'results'
     names=[name+s for s in ('.json','-fixed.json','-lock.json')]

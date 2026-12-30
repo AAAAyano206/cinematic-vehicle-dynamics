@@ -1,0 +1,14 @@
+{
+  "method": "20a886aab49943dbe3ed180f280894b72fdbd85966972e1290959db162050b99",
+  "sources": {
+    "echoid.py": "20a886aab49943dbe3ed180f280894b72fdbd85966972e1290959db162050b99",
+    "grow.py": "7eb23d024845a957c2493ffcebfa2c23b9d6ea03c5d53a8419590a7aa54cef58",
+    "solvercheck.py": "21317f7704c949d4f530b74df55d31527ecad38f09a79f721a37f4d36fe841c1",
+    "regression.py": "560eb46cab245b9c64a2ca51437e4562ac0dde7718d4cf0a1696a36fcce9754c",
+    "splitfit.py": "1173732995aceaaac6b589edde51c10ebbe9c216b521a4be9282857e8b60700d"
+  },
+  "outputs": {
+    "echoid.json": "6609478e59d48bae25d91f60a0284c5af4b3eb9e22049e08c0081b339f216947",
+    "echoid-fixed.json": "6317a9631a73188c2798e5bc202994064952e2cf21a1cd7e582a0dce26793d15"
+  }
+}
