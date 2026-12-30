@@ -37,4 +37,4 @@
 
 ## 同四秒复核口径
 
-只读复跑使用 `python3 -W error -B research/2026-12-30-contact/door.py`。脚本依赖 Python 和 NumPy，向标准输出报告四档状态、窗首代理点及渲染掩膜探针。要闭合空间一致性，需在写伤窗保留接触点和法向的 A 车体坐标，并用同一坐标定义左后门的形变锚点，再检查原速可见性。当前只确认一个全程锁存的标量，未重跑动力学或生成、未做实车校准及留出场景。跨模板待验证。 [审计脚本](door.py) · [Retake 验收要求](https://github.com/AAAAyano206/epic-scene-replication/blob/main/research/2026-12-30-retake/criteria.md)
+只读复跑使用 `python3 -W error -B research/2026-12-30-contact/door.py`。脚本依赖 Python 和 NumPy，向标准输出报告四档状态、窗首代理点及渲染掩膜探针。要闭合空间一致性，需在写伤窗保留接触点和法向的 A 车体坐标，并用同一坐标定义左后门的形变锚点，再检查原速可见性。当前只确认一个全程锁存的标量，未重跑动力学或生成、未做实车校准及留出场景。跨模板待验证。 [审计脚本](https://github.com/AAAAyano206/epic-scene-replication/blob/main/research/2026-12-30-contact/door.py) · [Retake 验收要求](https://github.com/AAAAyano206/epic-scene-replication/blob/main/research/2026-12-30-retake/criteria.md)
