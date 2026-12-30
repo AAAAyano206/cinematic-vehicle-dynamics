@@ -650,6 +650,12 @@
       "local": "research/2026/12/30/kernel",
       "summary": "局部恢复力需要扩项，延迟干预使两种方法同时停滞，已触发新机制研究",
       "release": false
+    },
+    "辨识对照": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-kernel",
+      "local": "research/2026/12/30/kernel",
+      "summary": "冻结七种结构反事实和两种简化对照，移位相关性未恢复三种变化延迟",
+      "release": false
     }
   }
 }
