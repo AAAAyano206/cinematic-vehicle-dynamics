@@ -663,6 +663,12 @@
         "local": "research/2026/12/30/kernel",
         "summary": "三种延迟均被恢复，强对照仍复现，离面主动测量不宜无条件部署",
         "release": false
+      },
+      "独立否决": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-kernel",
+        "local": "research/2026/12/30/kernel",
+        "summary": "十二轮研究识别三种延迟，保护后退步计数45降至2，方法继承未过L4",
+        "release": false
       }
     }
   },
