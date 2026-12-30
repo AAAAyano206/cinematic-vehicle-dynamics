@@ -1,0 +1,14 @@
+{
+  "method": "fe883613b6b0a4fa548718a27dbdc25d5d8cb86c76a410ff27562924111833da",
+  "sources": {
+    "compact.py": "fe883613b6b0a4fa548718a27dbdc25d5d8cb86c76a410ff27562924111833da",
+    "grow.py": "7eb23d024845a957c2493ffcebfa2c23b9d6ea03c5d53a8419590a7aa54cef58",
+    "solvercheck.py": "21317f7704c949d4f530b74df55d31527ecad38f09a79f721a37f4d36fe841c1",
+    "regression.py": "560eb46cab245b9c64a2ca51437e4562ac0dde7718d4cf0a1696a36fcce9754c",
+    "splitfit.py": "1173732995aceaaac6b589edde51c10ebbe9c216b521a4be9282857e8b60700d"
+  },
+  "outputs": {
+    "compact.json": "eaac58a31bf556bfccfe91cccdf53cc9031678658beb488e018bde47f5b863d7",
+    "compact-fixed.json": "a8ccd3464e4ba7fa71e191bf30d4c19e2ae2d74ccdeee283b036dd56e6ae5795"
+  }
+}
