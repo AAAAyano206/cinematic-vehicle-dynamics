@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {coordinate} from './coordinate.mjs';
+const {e,receipts}=JSON.parse(readFileSync(new URL('results/dispatch.json',import.meta.url)));
+const sent=new Map();
+const send=async(id,message,key)=>{
+  assert(!sent.has(key));
+  assert(!message.includes('particles-fixed.json'));
+  sent.set(key,{id,message});
+};
+const state={};
+await coordinate(e,send,state);
+assert.deepEqual(state,receipts);
+await coordinate(e,send,state);
+assert.equal(sent.size,6);
+assert.deepEqual(Array.from(sent.values(),v=>v.id),[1,2,3,4,5,6]);
+const broken={};
+await assert.rejects(coordinate(e,async()=>{throw Error('ambiguous receipt');},broken));
+assert.equal(Object.values(broken)[0].status,'reserved');
+const resumed=[];
+await coordinate(e,async id=>resumed.push(id),broken);
+assert.deepEqual(resumed,[2,3,4,5,6]);
+await assert.rejects(coordinate({...e,paired:[1]},send,{}));
+const branch=await coordinate({...e,paired:[0,0,0]},async()=>{}, {});
+assert(Object.values(branch).every(item=>item.phase==='replace'));
+console.log('6 role routes, duplicate suppression, uncertain receipt, malformed input and replacement branch OK');

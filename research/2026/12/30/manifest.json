@@ -632,6 +632,12 @@
       "local": "research/2026/12/30/kernel",
       "summary": "十二卡闭环搜索产生69个部署方程，第三代9个种子改变物理行为，均有逐题退步",
       "release": false
+    },
+    "方程扩展": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-kernel",
+      "local": "research/2026/12/30/kernel",
+      "summary": "物理方程从一项扩展至四项，首代四格严胜，第三代停滞，无继承优势",
+      "release": false
     }
   }
 }

@@ -1,0 +1,13 @@
+{
+  "method": "1173732995aceaaac6b589edde51c10ebbe9c216b521a4be9282857e8b60700d",
+  "sources": {
+    "splitfit.py": "1173732995aceaaac6b589edde51c10ebbe9c216b521a4be9282857e8b60700d",
+    "grow.py": "7eb23d024845a957c2493ffcebfa2c23b9d6ea03c5d53a8419590a7aa54cef58",
+    "solvercheck.py": "21317f7704c949d4f530b74df55d31527ecad38f09a79f721a37f4d36fe841c1",
+    "regression.py": "560eb46cab245b9c64a2ca51437e4562ac0dde7718d4cf0a1696a36fcce9754c"
+  },
+  "outputs": {
+    "splitfit.json": "a0518231cf8beae87da7d7f7c1440f9e9ca0eabebfc56bc06cc4eaa5cb7fd497",
+    "splitfit-fixed.json": "04c3cb2d8c41d10fd947c0870faa4913c0c6dafad802eef288959e8679fc924a"
+  }
+}

@@ -76,10 +76,11 @@ def batches(grammar):
     unions = []
     for g, log in enumerate(grammar["logs"]):
         catalog = {e["index"]: e for e in log["pool"]}
-        require(len(catalog) == 24, f"generation {g + 1}: original pool size")
+        require(log["g"] == g + 1 and len(catalog) == 24, f"generation {g + 1}: original pool")
         union = {}
-        for selection in (active, random):
+        for name, selection in (("active", active), ("random", random)):
             group = selection[g * 8:(g + 1) * 8]
+            require([e["index"] for e in group] == log[name], f"generation {g + 1}: {name} order")
             require(len({e["index"] for e in group}) == 8, "duplicate environment in batch")
             for e in group:
                 index = e["index"]
@@ -341,11 +342,31 @@ def check_gpu(active, raw_dir, output):
     }
 
 
+def check_growth_locks(name, output):
+    path = RESULTS / f"{name}.json"
+    archive = read(path)
+    fixed = read(RESULTS / f"{name}-fixed.json")
+    lock_source(f"{name}.py", archive["code"], output)
+    lock_source("grow.py", archive["runner"], output)
+    lock_source("solvercheck.py", fixed["clock"], output)
+    require(fixed["parent"] == sha(path.read_bytes()) and fixed["frozen"] == digest(F, "jetcheck.json"),
+            f"{name} growth: fixed replay locks")
+    deployed = archive["deployed"]
+    require(len(deployed) == 16 and set(deployed.values()) <= archive["programs"].keys(),
+            f"{name} growth: deployment coverage")
+    output["growth_locks"][name] = {
+        "archive_sha256": fixed["parent"],
+        "full_kept_parent": [deployed[f"full{g}"] == deployed[prior]
+                             for g, prior in enumerate(("start", "full1", "full2"), 1)],
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--raw-dir", type=Path, default=D.parents[1] / ".runtime" / "kernel")
     args = parser.parse_args()
-    output = {"errors": [], "sources": {}, "union": {}, "prefix": {}, "physical": {}, "gpu": {}}
+    output = {"errors": [], "sources": {}, "union": {}, "prefix": {}, "physical": {},
+              "growth_locks": {}, "gpu": {}}
 
     def audit(label, operation, *inputs):
         try:
@@ -356,12 +377,19 @@ def main():
     grammar_path = F / "grammar.json"
     grammar_hash = sha(grammar_path.read_bytes())
     grammar = read(grammar_path)
+    require(grammar["code"] == digest(F.parent, "grammar.py"), "Frontier grammar.py lock")
     active, unions = batches(grammar)
-    for name in ("invent", "revised"):
+    methods = ["invent", "revised"]
+    if (RESULTS / "margin.json").is_file():
+        methods.append("margin")
+    for name in methods:
         audit(f"{name} union", check_union, name, active, unions, grammar["original"]["threshold"], grammar_hash)
         audit(f"{name} physical", check_physical, name, active, grammar_hash)
-    for name in ("invent", "revised", "simple"):
+    for name in (*methods, "simple"):
         audit(f"{name} prefix", check_prefix, name, active, grammar_hash)
+    for name in ("propose", "geometry"):
+        if (RESULTS / f"{name}.json").is_file():
+            audit(f"{name} growth locks", check_growth_locks, name)
     audit("GPU", check_gpu, active, args.raw_dir)
     print(json.dumps(output, indent=2, allow_nan=False))
     return bool(output["errors"])

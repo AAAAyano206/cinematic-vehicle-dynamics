@@ -1,10 +1,7 @@
-"""Repair executable rules using only the development feedback from the caller."""
+"""Grow PSI equations from caller-supplied physical development traces."""
 
-import ast
 import hashlib
 import json
-from functools import lru_cache
-from pathlib import Path
 
 import numpy as np
 
@@ -13,30 +10,30 @@ HZ = 4800
 STEPS = 1536
 FIELDS = ("q", "v", "f")
 UNITS = np.array([0.1, 1.0, 1000.0, 1.0, 10.0])
-RESEARCH = Path(__file__).resolve().parents[1]
 
 
-@lru_cache(maxsize=None)
-def _functions(path, names):
-    """Load numerical functions only; the original entry points read other archives."""
-    tree = ast.parse(path.read_text(), filename=str(path))
-    definitions = {
-        node.name: node for node in tree.body if isinstance(node, ast.FunctionDef)
-    }
-    selected = ast.Module(body=[definitions[name] for name in names], type_ignores=[])
-    scope = {"np": np, "hz": HZ, "HZ": HZ}
-    exec(compile(selected, str(path), "exec"), scope)
-    return tuple(scope[name] for name in names)
-
-
-def _runner():
-    path = RESEARCH / "2026-12-30-switching" / "switch.py"
-    return _functions(path, ("integrate",))[0]
-
-
-def _frontier_jet():
-    path = RESEARCH / "2026-12-30-frontier" / "jet.py"
-    return _functions(path, ("vector", "jet"))[1]
+def _rollout(model, x):
+    """The force-gated, 4800 Hz subset of the deployed Switching integrator."""
+    q = np.zeros((len(x), STEPS + 1))
+    v = np.zeros_like(q)
+    v[:, 0] = 10 * x[:, 2]
+    f = np.empty((len(x), STEPS))
+    memory = np.zeros((model["d"], len(x)))
+    a, b = x[:, :2].T
+    c, e, h, g = model["force"]
+    weights = model["weights"]
+    for step in range(STEPS):
+        p, s = q[:, step], v[:, step]
+        slot = memory[step % len(memory)]
+        force = np.where(p > 0, np.maximum(0, a * p * (c + e * p) + b * (h * s + g * slot)), 0.0)
+        f[:, step] = force
+        slot[:] = np.where(force > 0, s + model["on"] * slot, model["off"] * slot)
+        acceleration = weights[0] + weights[1] * s + model["beta"] * force
+        for (center, width), coefficient in zip(model["terms"], weights[2:]):
+            acceleration += coefficient * np.tanh((p - center) / width)
+        v[:, step + 1] = s + acceleration / HZ
+        q[:, step + 1] = p + v[:, step + 1] / HZ
+    return {"q": q, "v": v, "f": f}
 
 
 def _digest(model):
@@ -140,7 +137,7 @@ def _exceeded(states):
     return int(np.any((acc > 100_000) | (states["f"] > 1_000_000), axis=1).sum())
 
 
-def _proposals(parent, x, base, reference, existing, parent_scores):
+def _proposals(parent, x, base, reference, parent_scores):
     q = base["q"][:, :-1]
     shapes = _shapes(q)
     old_terms = {tuple(term) for term in parent["terms"]}
@@ -148,13 +145,9 @@ def _proposals(parent, x, base, reference, existing, parent_scores):
         (center, width) not in old_terms for center, width, _ in shape)]
     if not shapes:
         return [], 0
+    old_forcing = _parent_forcing(parent, base)
     forces = [_feature(q, shape) for shape in shapes]
-    if existing is None:
-        old_forcing = _parent_forcing(parent, base)
-        combined = _propagate(parent, x, base, np.stack([*old_forcing, *forces], axis=-1))
-    else:
-        new = _propagate(parent, x, base, np.stack(forces, axis=-1))
-        combined = {key: np.concatenate([existing[key], new[key]], axis=-1) for key in FIELDS}
+    combined = _propagate(parent, x, base, np.stack([*old_forcing, *forces], axis=-1))
     if not all(np.isfinite(combined[key]).all() for key in FIELDS):
         return [], 0
     weights = np.asarray(parent["weights"])
@@ -198,30 +191,167 @@ def _proposals(parent, x, base, reference, existing, parent_scores):
     return sorted(found.values(), key=lambda row: row[0]), len(found)
 
 
-def _propose_physics(parent, x, reference, budget):
+def _profile(q, v, target, weights, terms):
+    columns = np.column_stack((np.ones_like(q), v, np.tanh(
+        (q[:, None] - terms[:, 0]) / terms[:, 1])))
+    design = columns * weights[:, None]
+    coeff = np.linalg.lstsq(design, target, rcond=1e-10)[0]
+    residual = target - design @ coeff
+    return design, coeff, residual
+
+
+def _refine_profile(q, v, target, weights, terms):
+    design, coeff, residual = _profile(q, v, target, weights, terms)
+    for _ in range(12):
+        offsets = (q[:, None] - terms[:, 0]) / terms[:, 1]
+        amplitude = weights[:, None] * coeff[2:] * (1 - np.tanh(offsets) ** 2)
+        jacobian = np.stack((-amplitude / terms[:, 1], -amplitude * offsets), axis=-1)
+        jacobian = jacobian.reshape(len(q), -1)
+        jacobian -= design @ np.linalg.lstsq(design, jacobian, rcond=1e-10)[0]
+        scale = np.linalg.norm(jacobian, axis=0)
+        scale = np.maximum(scale, 1e-12)
+        change = np.linalg.lstsq(jacobian / scale, residual, rcond=1e-8)[0] / scale
+        change = change.reshape(terms.shape)
+        change /= max(1.0, float(np.max(abs(change[:, 0]) / terms[:, 1])),
+                      float(np.max(abs(change[:, 1]))))
+        cost = residual @ residual
+        for fraction in (1.0, 0.5, 0.25, 0.125):
+            moved = terms.copy()
+            moved[:, 0] += fraction * change[:, 0]
+            moved[:, 1] = terms[:, 1] * np.exp(fraction * change[:, 1])
+            if np.any(moved[:, 1] < 1e-6) or np.any(moved[:, 1] > 10):
+                continue
+            fit = _profile(q, v, target, weights, moved)
+            if fit[2] @ fit[2] < cost:
+                terms, (design, coeff, residual) = moved, fit
+                break
+        else:
+            break
+    return terms, coeff, float(np.sqrt(np.mean(residual ** 2)))
+
+
+def _fit_contact(parent, x, reference):
+    """Fit four existing force coefficients on observed positive-contact steps."""
+    q, v, f = reference["q"][:, :-1], reference["v"][:, :-1], reference["f"]
+    memory = np.zeros((parent["d"], len(x)))
+    delayed = np.empty_like(f)
+    for step in range(STEPS):
+        slot = memory[step % len(memory)]
+        delayed[:, step] = slot
+        slot[:] = np.where(f[:, step] > 0, v[:, step] + parent["on"] * slot, parent["off"] * slot)
+    a, b = x[:, :2].T
+    loaded = (q > 0) & (f > 0)
+    if not np.any(loaded):
+        return parent["force"]
+    columns = [a[:, None] * q, a[:, None] * q ** 2, b[:, None] * v, b[:, None] * delayed]
+    design = np.column_stack([column[loaded] for column in columns])
+    scale = np.linalg.norm(design, axis=0)
+    scale = np.maximum(scale, 1e-12)
+    old = np.asarray(parent["force"])
+    correction = np.linalg.lstsq(design / scale, f[loaded] - design @ old, rcond=1e-8)[0]
+    return (old + correction / scale).tolist()
+
+
+def _split_profile(terms, coeff, fraction):
+    """Replace the strongest term by two shifted terms with a tied amplitude."""
+    index = int(np.argmax(abs(coeff[2:])))
+    center, width = terms[index]
+    shift = width * fraction
+    if abs(coeff[index + 2]) <= 1e-12 or center - shift == center + shift:
+        return None
+    geometry = terms.tolist()
+    weights = coeff.tolist()
+    geometry[index:index + 1] = [[center - shift, width], [center + shift, width]]
+    half = weights[index + 2] / 2
+    weights[index + 2:index + 3] = [half, half]
+    return geometry, weights
+
+
+def _reference_proposals(parent, x, reference):
+    """Fit acceleration on supplied states, then leave admission to closed loop."""
+    stride = 8
+    q = reference["q"][:, :-1:stride]
+    v = reference["v"][:, :-1:stride]
+    target = (np.diff(reference["v"], axis=1) * HZ - parent["beta"] * reference["f"])[:, ::stride]
+    old_terms = np.asarray(parent["terms"])
+    observed = parent["weights"][0] + parent["weights"][1] * v
+    for (center, width), coeff in zip(old_terms, parent["weights"][2:]):
+        observed += coeff * np.tanh((q - center) / width)
+    env_rms = np.sqrt(np.mean((target - observed) ** 2, axis=1))
+    floor = max(1e-6, float(np.quantile(env_rms, 0.25)))
+    env_weight = floor / np.maximum(env_rms, floor)
+    q, v, target = q.ravel(), v.ravel(), target.ravel()
+    weights = np.repeat(env_weight, (STEPS + stride - 1) // stride)
+    target *= weights
+    incumbent, coeff, _ = _refine_profile(q, v, target, weights, old_terms)
+    corrected = _fit_contact(parent, x, reference)
+    split = []
+    for fraction, contact in ((0.025, corrected), (0.025, parent["force"]),
+                              (0.10, corrected), (0.005, corrected)):
+        equation = _split_profile(incumbent, coeff, fraction)
+        if equation is not None:
+            terms, coeffs = equation
+            candidate = dict(parent, terms=terms, weights=coeffs, force=contact)
+            split.append((candidate, {"method": "reference_acceleration", "structure": "split",
+                                      "width_fraction": fraction,
+                                      "contact_refit": contact != parent["force"]}))
+    seeds = []
+    for shape in _shapes(q):
+        fresh = [(c, w) for c, w, _ in shape]
+        terms = np.vstack((incumbent, fresh))
+        if len(np.unique(terms, axis=0)) != len(terms):
+            continue
+        _, _, residual = _profile(q, v, target, weights, terms)
+        seeds.append((float(residual @ residual), terms, shape))
+    seeds.sort(key=lambda item: item[0])
+    proposals = {}
+    for _, terms, shape in seeds[:6]:
+        terms, coeff, cost = _refine_profile(q, v, target, weights, terms)
+        if np.max(abs(coeff[len(parent["weights"]):])) <= 1e-12:
+            continue
+        model = dict(parent, terms=terms.tolist(), weights=coeff.tolist())
+        proposals[_digest(model)] = (cost, model, shape)
+    return split, sorted(proposals.values(), key=lambda item: item[0]), len(seeds) + len(split)
+
+
+def _propose_physics(parent, x, reference, budget=6):
     """Return JSON candidates and the guarded winner, including a parent fallback."""
     x = np.asarray(x, dtype=float)
     reference = {key: np.asarray(reference[key], dtype=float) for key in FIELDS}
     _validate(parent, x, reference, budget)
-    run = _runner()
-    if len(parent["terms"]) == 1:
-        base, existing = _frontier_jet()(parent, x)
-    else:
-        base = run(parent, x)[0]
-        existing = None
+    base = _rollout(parent, x)
     if not all(np.isfinite(base[key]).all() for key in FIELDS) or _exceeded(base):
         raise ValueError("development parent must have finite, non-exceeding trajectories")
 
     parent_scores = _scores(base, reference)
     parent_cost = float(np.mean(parent_scores / UNITS))
-    proposals, screened = _proposals(parent, x, base, reference, existing, parent_scores)
+    candidates = []
+    screened = 0
+    if parent_cost > 0:
+        split, fitted, seeds = _reference_proposals(parent, x, reference)
+        tangent, axes = _proposals(parent, x, base, reference, parent_scores)
+        screened = seeds + axes
+        profiles = [(model, {"method": "reference_acceleration", "seed_shape": shape,
+                             "proxy_acceleration_rmse": cost}) for cost, model, shape in fitted]
+        jets = [(model, {"method": "branch_tangent", "shape": shape, "step_fraction": fraction,
+                         "proxy_harmed": rank[0], "proxy_cost": rank[1]})
+                for rank, model, shape, fraction in tangent]
+        head = max(1, budget - 2)
+        references = split[:2] + profiles + split[2:]
+        candidates = references[:head] + jets[:1] + references[head:] + jets[1:]
     winner, winner_cost = parent, parent_cost
     trials = []
-    for rank, model, shape, fraction in proposals[:budget - 1]:
-        trial = {"digest": _digest(model), "model": model, "shape": [list(term) for term in shape],
-                 "step_fraction": fraction, "proxy_harmed": rank[0], "proxy_cost": rank[1]}
+    seen = {_digest(parent)}
+    for model, detail in candidates:
+        digest = _digest(model)
+        if digest in seen:
+            continue
+        if len(trials) == budget - 1:
+            break
+        seen.add(digest)
+        trial = dict(detail, digest=digest, model=model)
         try:
-            result = run(model, x)[0]
+            result = _rollout(model, x)
         except (AssertionError, FloatingPointError):
             trial.update(status="nonfinite", admitted=False)
         else:
@@ -244,125 +374,7 @@ def _propose_physics(parent, x, reference, budget):
             "screened": screened, "rollouts": 1 + len(trials)}
 
 
-def _initial_rule():
-    return {"initial": {"term": 0, "threshold": -5.965688809917358, "sign": -1},
-            "patches": []}
-
-
-def _term(term, x):
-    if isinstance(term, int):
-        return x[:, term]
-    op, left, right = term
-    lhs, rhs = _term(left, x), _term(right, x)
-    return {"add": np.add, "sub": np.subtract, "mul": np.multiply}[op](lhs, rhs)
-
-
-def _condition(rule, x):
-    z = _term(rule["term"], x)
-    if rule["sign"] == 1:
-        return z > rule["threshold"]
-    return z < rule["threshold"]
-
-
-def predict(model, X):
-    """Execute a decision program on eight raw features."""
-    x = np.asarray(X, dtype=float)
-    if x.ndim != 2 or x.shape[1] != 8 or not np.isfinite(x).all():
-        raise ValueError("expected eight finite raw features per row")
-    if "initial" not in model:
-        return _condition(model.get("rule", model), x).astype(int)
-    decisions = _condition(model["initial"], x).astype(int)
-    for patch in model["patches"]:
-        cut = _term(patch["term"], x) <= patch["threshold"]
-        decisions[cut if patch["side"] == "left" else ~cut] = patch["action"]
-    return decisions
-
-
-def _grammar_terms():
-    yield from range(8)
-    for left in range(8):
-        for right in range(left + 1, 8):
-            for op in ("add", "sub", "mul"):
-                yield [op, left, right]
-
-
-def _grammar_patches(x, regrets, decisions, costs):
-    """Screen threshold splits by their additive, per-row regret change."""
-    rows = np.arange(len(x))
-    groups = rows // 3
-    gain = regrets[rows, 1 - decisions] - costs
-    found = {}
-    for term in _grammar_terms():
-        values = _term(term, x)
-        if not np.isfinite(values).all():
-            continue
-        order = np.argsort(values, kind="stable")
-        sorted_values = values[order]
-        for boundary in np.flatnonzero(sorted_values[:-1] < sorted_values[1:]) + 1:
-            threshold = float(sorted_values[boundary - 1])
-            for side, selected in (("left", order[:boundary]), ("right", order[boundary:])):
-                for action in (0, 1):
-                    flips = selected[decisions[selected] != action]
-                    improved = flips[gain[flips] < 0]
-                    if not len(improved):
-                        continue
-                    harmed = flips[gain[flips] > 0]
-                    support = len(np.unique(groups[improved]))
-                    rank = (len(harmed), support < 2, float(gain[flips].mean()) * len(flips),
-                            -support, isinstance(term, list))
-                    patch = dict(term=term, threshold=threshold, side=side, action=action)
-                    key = np.sort(flips).tobytes()
-                    if key not in found or rank < found[key][0]:
-                        found[key] = rank, patch
-    return sorted(found.values(), key=lambda item: item[0])
-
-
-def _propose_grammar(parent, x, reference, budget):
-    if type(budget) is not int or not 2 <= budget <= 6:
-        raise ValueError("budget must be an integer from 2 to 6, including the parent")
-    regrets = np.asarray(reference, dtype=float)
-    if (x.ndim != 2 or x.shape[1] != 8 or len(x) not in (24, 48, 72)
-            or regrets.shape != (len(x), 2) or not np.isfinite(regrets).all()
-            or np.any(regrets < 0) or np.any(regrets.min(axis=1) != 0)):
-        raise ValueError("expected 8, 16 or 24 three-row environments and two log regrets per row")
-    if parent is None:
-        parent = _initial_rule()
-    rows = np.arange(len(x))
-    parent_decisions = predict(parent, x)
-    parent_scores = regrets[rows, parent_decisions]
-    parent_cost = float(parent_scores.mean())
-    if "initial" in parent:
-        initial, patches = parent["initial"], parent["patches"]
-    else:
-        initial, patches = parent.get("rule", parent), []
-    proposals = _grammar_patches(x, regrets, parent_decisions, parent_scores)
-    winner, winner_cost = parent, parent_cost
-    trials = []
-    for _, patch in proposals[:budget - 1]:
-        model = dict(initial=initial, patches=[*patches, patch])
-        scores = regrets[rows, predict(model, x)]
-        cost = float(scores.mean())
-        harmed = np.flatnonzero(scores > parent_scores)
-        supported = np.unique(rows[scores < parent_scores] // 3)
-        admitted = not len(harmed) and len(supported) >= 2 and cost < parent_cost
-        trials.append(dict(model=model, digest=_digest(model), cost=cost,
-                           harmed=harmed.tolist(), supported=supported.tolist(),
-                           admitted=admitted))
-        if admitted and cost < winner_cost:
-            winner, winner_cost = model, cost
-    return dict(parent_digest=_digest(parent), parent_cost=parent_cost, winner=winner,
-                winner_digest=_digest(winner), winner_cost=winner_cost, trials=trials,
-                screened=len(proposals), rollouts=1 + len(trials))
-
 
 def propose(parent, x, reference, *, budget=6):
-    """Return the JSON receipt for physics rollouts or grammar evaluations."""
-    x = np.asarray(x, dtype=float)
-    if x.ndim == 2 and x.shape[1] == 8:
-        return _propose_grammar(parent, x, reference, budget)
+    """Run the physical candidate generator with the grow.py operator interface."""
     return _propose_physics(parent, x, reference, budget)
-
-
-def fit(X, R, prior=None):
-    """Fit the next grammar program for the active-prefix runner."""
-    return propose(prior, X, R)["winner"]

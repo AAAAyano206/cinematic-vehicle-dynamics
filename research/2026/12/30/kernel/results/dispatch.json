@@ -1,0 +1,63 @@
+{
+ "e": {
+  "round": "particles",
+  "source": "a1d60a7f849559c8d1c66814892394a861770651d8785fb57ad02b2f5ea9f037",
+  "paired": [
+   0,
+   9,
+   9
+  ],
+  "development": [
+   {
+    "generation": "1",
+    "changed": 0,
+    "accepted": 7,
+    "unsafe_trials": 52,
+    "best_cost": 0.014293941545252088,
+    "worst_cost": 0.10714194064682434
+   },
+   {
+    "generation": "2",
+    "changed": 9,
+    "accepted": 6,
+    "unsafe_trials": 34,
+    "best_cost": 0.0011475922389781064,
+    "worst_cost": 0.10714194064682434
+   },
+   {
+    "generation": "3",
+    "changed": 9,
+    "accepted": 6,
+    "unsafe_trials": 39,
+    "best_cost": 0.000010399107349814845,
+    "worst_cost": 0.10714194064682434
+   }
+  ]
+ },
+ "receipts": {
+  "a1d60a7f849559c8d1c66814892394a861770651d8785fb57ad02b2f5ea9f037/1": {
+   "status": "submitted",
+   "phase": "challenge"
+  },
+  "a1d60a7f849559c8d1c66814892394a861770651d8785fb57ad02b2f5ea9f037/2": {
+   "status": "submitted",
+   "phase": "challenge"
+  },
+  "a1d60a7f849559c8d1c66814892394a861770651d8785fb57ad02b2f5ea9f037/3": {
+   "status": "submitted",
+   "phase": "challenge"
+  },
+  "a1d60a7f849559c8d1c66814892394a861770651d8785fb57ad02b2f5ea9f037/4": {
+   "status": "submitted",
+   "phase": "challenge"
+  },
+  "a1d60a7f849559c8d1c66814892394a861770651d8785fb57ad02b2f5ea9f037/5": {
+   "status": "submitted",
+   "phase": "challenge"
+  },
+  "a1d60a7f849559c8d1c66814892394a861770651d8785fb57ad02b2f5ea9f037/6": {
+   "status": "submitted",
+   "phase": "challenge"
+  }
+ }
+}
