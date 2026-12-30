@@ -620,6 +620,12 @@
       "local": "research/2026/12/30/kernel",
       "summary": "条件规则输给独立简化方法，固定二选一无法形成三代严格改进链",
       "release": false
+    },
+    "跨池否决": {
+      "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-kernel",
+      "local": "research/2026/12/30/kernel",
+      "summary": "研究代理根据反例重写算法，原主动前缀平均遗憾升至1.90346，拒绝晋级",
+      "release": false
     }
   }
 }
