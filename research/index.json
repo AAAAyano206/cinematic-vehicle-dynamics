@@ -645,6 +645,12 @@
         "local": "research/2026/12/30/kernel",
         "summary": "单项校准首代平均力误差3.15e-11 N，拆项并非必要，仍未达L4",
         "release": false
+      },
+      "机制外推": {
+        "report": "https://github.com/AAAAyano206/epic-scene-replication/tree/main/research/2026-12-30-kernel",
+        "local": "research/2026/12/30/kernel",
+        "summary": "局部恢复力需要扩项，延迟干预使两种方法同时停滞，已触发新机制研究",
+        "release": false
       }
     }
   },
