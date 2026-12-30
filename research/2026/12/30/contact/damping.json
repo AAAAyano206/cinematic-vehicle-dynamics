@@ -1,0 +1,58 @@
+[
+  {
+    "ratio": 50,
+    "distance": 9.560411625226179,
+    "start": 418,
+    "permanent": 135.63185196550208,
+    "roof": -0.9260566795603955,
+    "keep": false
+  },
+  {
+    "ratio": 25,
+    "distance": 0.6177839330136313,
+    "start": 475,
+    "permanent": 147.64397454516725,
+    "roof": -1.001118228793953,
+    "keep": false
+  },
+  {
+    "ratio": 10,
+    "distance": 0.0,
+    "start": 480,
+    "permanent": 155.2438286612055,
+    "roof": -1.0501087068272332,
+    "keep": false
+  },
+  {
+    "ratio": 150,
+    "distance": 2.4760123864412895,
+    "start": 463,
+    "permanent": 92.92263134871662,
+    "roof": -0.8987015842498601,
+    "keep": false
+  },
+  {
+    "ratio": 200,
+    "distance": 2.0096304346399636,
+    "start": 466,
+    "permanent": 75.01186491869694,
+    "roof": -0.8918382469951044,
+    "keep": false
+  },
+  {
+    "ratio": 300,
+    "distance": 1.2350905864610129,
+    "start": 471,
+    "permanent": 55.45308627693448,
+    "roof": -0.8786587685550019,
+    "keep": false
+  },
+  {
+    "ratio": 400,
+    "distance": 0.0,
+    "start": 480,
+    "permanent": 47.957739399452514,
+    "roof": -0.8153916472470879,
+    "keep": false
+  }
+]
